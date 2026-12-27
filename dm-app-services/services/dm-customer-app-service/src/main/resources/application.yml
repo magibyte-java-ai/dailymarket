@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: dm-customer-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_customer}
+    username: ${DB_USERNAME:dm_customer_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2                     # database/setup.ps1 applied V1 + V2
+  mvc:
+    problemdetails:
+      # Boot's own ProblemDetailsExceptionHandler would otherwise win over the platform's GlobalExceptionHandler
+      # for MVC exceptions (validation errors came back without code/fields). Platform issue, worked around here.
+      enabled: false
+
+server:
+  port: 8082
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_customer_app}
+  security:
+    public-paths:
+      - PUT /me/cookie-consent              # account.cookies: guests too (device id)
+      - GET /me/export/download             # signed, expiring PDPA export link (local storage); the signature is the credential
+  customer:
+    privacy-policy-version: ${DM_PRIVACY_POLICY_VERSION:privacy-v2}
+    cookie-policy-version: ${DM_COOKIE_POLICY_VERSION:cookies-v1}
+    encryption-key: ${DM_CUSTOMER_ENCRYPTION_KEY:}   # base64 AES-256 key for e-Invoice TIN/ID numbers
+    encryption-required: false
+    admin:
+      max-sort-rows: ${ADMIN_CUSTOMERS_MAX_SORT_ROWS:5000}   # spent/orders/last sorting is done in memory over at most this many
+    export:                                # PDPA data export worker (see ExportProperties)
+      worker-enabled: ${EXPORT_WORKER_ENABLED:true}
+      poll-interval: ${EXPORT_POLL_INTERVAL:PT10S}
+      url-ttl: ${EXPORT_URL_TTL:PT24H}
+      allow-partial: ${EXPORT_ALLOW_PARTIAL:false}
+      storage: ${EXPORT_STORAGE:local}     # local | s3
+      local:
+        dir: ${EXPORT_LOCAL_DIR:}          # default: <java.io.tmpdir>/dm-exports
+        public-base-url: ${EXPORT_PUBLIC_BASE_URL:http://localhost:8080/v1}
+        signing-key: ${EXPORT_SIGNING_KEY:}
+      s3:
+        bucket: ${EXPORT_S3_BUCKET:}
+        region: ${EXPORT_S3_REGION:ap-southeast-1}
+        prefix: ${EXPORT_S3_PREFIX:exports/}
+        endpoint: ${EXPORT_S3_ENDPOINT:}
+        path-style: ${EXPORT_S3_PATH_STYLE:false}
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://localhost:8088}
+    identity:
+      url: ${IDENTITY_SERVICE_URL:http://localhost:8081}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://localhost:8090}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://localhost:8091}
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://localhost:8083}
+  errors:
+    constraints:
+      uq_customer_addresses_label: "LABEL_TAKEN|You already have an address with that name"
+      uq_customer_addresses_one_default: "PREFERRED_TAKEN|Another address is already your preferred one. Please retry."
+      uq_payment_cards_one_default: "DEFAULT_CARD_TAKEN|Another card is already your default. Please retry."
+      cookie_consents_customer_id_key: "ALREADY_SAVED|Your cookie choice was saved at the same time. Please retry."
+      cookie_consents_device_id_key: "ALREADY_SAVED|Your cookie choice was saved at the same time. Please retry."
+      chk_customer_profiles_block_reason: "REASON_REQUIRED|Add the reason for blocking"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      delivery:
+        base-config: default
+        slow-call-duration-threshold: 1s

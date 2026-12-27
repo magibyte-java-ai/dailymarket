@@ -1,0 +1,102 @@
+# dm-catalog-app-service: categories, products, variants, option library, photos, search, admin catalogue, GraphQL.
+# Shared defaults (Jackson, JPA validate, Flyway, Kafka, Resilience4j, actuator) come from platform-core dm-platform*.yml.
+spring:
+  application:
+    name: dm-catalog-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_catalog}
+    username: ${DB_USERNAME:dm_catalog_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3                 # database/catalog has V3__reference_data.sql
+  mvc:
+    problemdetails:
+      enabled: false                    # platform GlobalExceptionHandler must handle MVC errors (see report)
+  servlet:
+    multipart:
+      max-file-size: 6MB                # admin.media.upload: MediaService refuses > dm.media.max-size (5 MB) with a clear message
+      max-request-size: 7MB
+  graphql:
+    graphiql:
+      enabled: false                    # dev only (application-dev.yml)
+    schema:
+      locations: classpath:graphql/
+      printer:
+        enabled: false
+
+server:
+  port: ${PORT:8083}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_catalog_app}   # re-granted DML after each migration
+  security:
+    public-paths:
+      - "GET /categories"
+      - "GET /categories/**"
+      - "GET /products"
+      - "GET /products/*"
+      - "GET /search"
+      - "GET /search/**"
+  clients:
+    review:
+      url: ${REVIEW_SERVICE_URL:http://localhost:8092}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://localhost:8086}   # stock per size (read) and the editor's stock (write)
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://localhost:8085}     # live promotions for the admin products list
+  catalog:
+    low-stock-threshold: ${CATALOG_LOW_STOCK_THRESHOLD:10}
+  media:
+    storage: ${MEDIA_STORAGE:local}            # local | s3 (see MediaStorage)
+    local-dir: ${MEDIA_LOCAL_DIR:./var/media}
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:https://cdn.dailymarket.com.my/}
+    max-size: 5MB
+    s3:
+      bucket: ${MEDIA_S3_BUCKET:}
+      region: ${MEDIA_S3_REGION:ap-southeast-1}
+      endpoint: ${MEDIA_S3_ENDPOINT:}             # optional: MinIO / LocalStack (path-style)
+  graphql:
+    max-depth: 10
+    max-complexity: 500
+  errors:
+    constraints:
+      products_slug_key: "ID_TAKEN|A product with this ID already exists."
+      categories_slug_key: "ID_TAKEN|A category with this ID already exists."
+      categories_name_key: "NAME_TAKEN|A category with this name already exists."
+      uq_subcategories_slug: "NAME_TAKEN|This subcategory already exists in the category."
+      uq_product_variants_code: "VARIANT_TAKEN|Each size needs its own ID."
+      product_variants_sku_key: "SKU_TAKEN|This SKU is already used by another product."
+      option_groups_code_key: "ID_TAKEN|An option group with this ID already exists."
+      uq_option_choices_code: "ID_TAKEN|This choice already exists in the group."
+      uq_option_groups_one_cut_group: "ONE_CUT_GROUP|Only one group can be the cutting type."
+      fk_products_subcategory: "NOT_EMPTY|This subcategory still has products. Move them first."
+      fk_products_category: "NOT_EMPTY|This category still has products. Move or delete them first."
+      fk_product_option_choices_choice: "IN_USE|This choice is offered on products. Untick it on those products first."
+      uq_product_images_position: "PHOTO_ORDER|Two photos have the same position."
+      tags_name_key: "NAME_TAKEN|This tag already exists."
+
+# dm-review-app-service is a read-path dependency: fail fast and fall back (no rating) rather than slow pages down.
+resilience4j:
+  retry:
+    instances:
+      review:
+        base-config: default
+        max-attempts: 2
+        wait-duration: 100ms
+      inventory:
+        base-config: default
+        max-attempts: 2
+        wait-duration: 100ms
+      pricing:
+        base-config: default
+        max-attempts: 2
+        wait-duration: 100ms
+  circuitbreaker:
+    instances:
+      review:
+        base-config: default
+      inventory:
+        base-config: default
+      pricing:
+        base-config: default

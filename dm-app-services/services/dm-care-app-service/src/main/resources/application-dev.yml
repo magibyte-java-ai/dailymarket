@@ -1,0 +1,10 @@
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://localhost:8088}
+  storage:
+    public-base-url: ${DM_MEDIA_BASE_URL:http://localhost:8093/media}
+
+logging:
+  level:
+    com.dailymarket.care: DEBUG

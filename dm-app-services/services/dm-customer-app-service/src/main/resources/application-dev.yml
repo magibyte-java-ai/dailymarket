@@ -1,0 +1,16 @@
+# Local development / docker-compose: localhost defaults from application.yml, verbose SQL off.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+
+dm:
+  customer:
+    export:
+      # other services are often not running locally: write the export with what is reachable ("unavailable" lists the rest)
+      allow-partial: ${EXPORT_ALLOW_PARTIAL:true}
+
+logging:
+  level:
+    com.dailymarket.customer: DEBUG

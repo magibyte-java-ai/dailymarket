@@ -1,0 +1,137 @@
+# DailyMarket storefront catalogue (dm-catalog-app-service). Read-only; names follow Accept-Language (en, zh, ms).
+# Nested fields are batch-loaded (one query per field per request, not per product).
+
+type Query {
+    "One active product by slug (null when it doesn't exist or isn't for sale)."
+    product(slug: ID!): Product
+    "Storefront listing: filters, sort and 1-based paging (pageSize up to 100)."
+    products(filter: ProductFilter, page: Int = 1, pageSize: Int = 20): ProductPage!
+    "Active categories with their subcategories."
+    categories: [Category!]!
+    category(slug: ID!): Category
+    "Search names in any language, description, category, subcategory and tags (every word, or fuzzy name)."
+    search(q: String!, sort: ProductSort, page: Int = 1, pageSize: Int = 20): ProductPage!
+}
+
+input ProductFilter {
+    category: String
+    subcategory: String
+    tag: String
+    sort: ProductSort
+    "Only products with stock (from dm-inventory-app-service)."
+    inStock: Boolean
+    "Only products on sale (compare-at price above the price)."
+    deals: Boolean
+    "Only these slugs (kept in this order when no sort is given)."
+    ids: [ID!]
+    "Leave this slug out."
+    exclude: ID
+}
+
+enum ProductSort { BEST DISCOUNT LATEST PRICE_ASC PRICE_DESC }
+
+type ProductPage {
+    items: [Product!]!
+    page: Int!
+    pageSize: Int!
+    total: Int!
+}
+
+type Product {
+    "The product slug (URL id)."
+    id: ID!
+    slug: ID!
+    name: String!
+    description: String
+    nutrition: String
+    served: String
+    storage: String
+    "Card placeholder emoji and tile tint."
+    emoji: String
+    tint: String
+    "Cover photo URL."
+    image: String
+    "Price of the cheapest active size (MYR)."
+    price: Float
+    compareAt: Float
+    unitLabel: String
+    pricePer100g: Float
+    inStock: Boolean!
+    isNew: Boolean!
+    onSale: Boolean!
+    hasOptions: Boolean!
+    soldByWeight: Boolean!
+    vendorId: String
+    specs: [Spec!]!
+    category: Category
+    subcategory: Subcategory
+    tags: [String!]!
+    images: [String!]!
+    cutImages: [CutImage!]!
+    variants: [Variant!]!
+    optionGroups: [OptionGroup!]!
+    "From dm-review-app-service; empty when it is unavailable."
+    reviewSummary: ReviewSummary!
+    "Latest published reviews (max 20); empty when dm-review-app-service is unavailable."
+    reviews(first: Int = 5): [Review!]!
+}
+
+type Spec { name: String!, value: String }
+type CutImage { cut: String!, url: String! }
+
+type Variant {
+    "Variant code, e.g. 500g."
+    id: ID!
+    label: String!
+    grams: Int
+    price: Float!
+    "This size's was-price."
+    compareAt: Float
+    "Units in stock (dm-inventory-app-service); null when unknown."
+    stock: Int
+    pricePoint: Boolean!
+    sku: String
+}
+
+type OptionGroup {
+    id: ID!
+    label: String!
+    "single | multi"
+    type: String!
+    isCut: Boolean!
+    choices: [OptionChoice!]!
+}
+
+type OptionChoice { id: ID!, label: String!, price: Float! }
+
+type Category {
+    id: ID!
+    label: String!
+    emoji: String
+    image: String
+    tint: String
+    subcategories: [Subcategory!]!
+}
+
+type Subcategory { id: ID!, label: String!, productCount: Int! }
+
+type ReviewSummary {
+    count: Int!
+    average: Float
+    distribution: [RatingBucket!]!
+    withMedia: Int!
+}
+
+type RatingBucket { stars: Int!, count: Int! }
+
+type Review {
+    id: ID!
+    author: String
+    rating: Int
+    title: String
+    text: String
+    photos: [String!]
+    date: String
+    verified: Boolean
+    helpful: Int
+}

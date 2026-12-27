@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: dm-identity-app-service
+  mvc:
+    problemdetails:
+      # platform's GlobalExceptionHandler must handle MVC exceptions (Boot's own handler otherwise wins and drops code/reason)
+      enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_identity}
+    username: ${DB_USERNAME:dm_identity_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3
+  data:
+    redis:
+      # OTP codes and login/OTP rate limits (dm.identity.state-store)
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      connect-timeout: 2s
+      repositories:
+        enabled: false
+
+server:
+  port: ${PORT:8081}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_identity_app}
+  security:
+    # /.well-known/jwks.json is public by platform default
+    public-paths:
+      - "POST /auth/login"
+      - "POST /auth/refresh"
+      - "POST /auth/social/*"
+      - "POST /auth/otp/request"
+      - "POST /auth/otp/verify"
+      - "POST /auth/password/reset"
+      - "POST /auth/password"
+      - "POST /auth/logout"
+  clients:
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+  identity:
+    # redis (default) | auto (Redis if reachable at startup, else in-memory) | memory
+    state-store: ${IDENTITY_STATE_STORE:redis}
+    redis-key-prefix: "dm:identity:"
+    jwt:
+      private-key: ${DM_JWT_PRIVATE_KEY:}          # PKCS#8 PEM (or bare base64); required outside dev
+      allow-ephemeral-key: false
+      access-token-ttl: 15m
+      customer-refresh-ttl: 30d
+      staff-refresh-ttl: 7d
+    otp:
+      ttl: 5m
+      resend-after: 30s
+      max-per-hour: 5
+      max-attempts: 5
+      length: 6
+    login:
+      max-failures: 5
+      window: 15m
+      lockout: 15m
+    password-reset:
+      ttl: 30m
+      link-base: ${DM_PASSWORD_RESET_URL:https://www.dailymarket.com.my/reset-password?token=}
+      invite-link-base: ${DM_STAFF_INVITE_URL:https://www.dailymarket.com.my/reset-password?token=}
+      invite-ttl: 7d
+    social:
+      google:
+        client-id: ${GOOGLE_CLIENT_ID:}
+        client-secret: ${GOOGLE_CLIENT_SECRET:}
+        token-uri: https://oauth2.googleapis.com/token
+        jwk-set-uri: https://www.googleapis.com/oauth2/v3/certs
+      github:
+        client-id: ${GITHUB_CLIENT_ID:}
+        client-secret: ${GITHUB_CLIENT_SECRET:}
+        token-uri: https://github.com/login/oauth/access_token
+        api-base: https://api.github.com
+      connect-timeout: 2s
+      read-timeout: 5s
+  errors:
+    constraints:
+      users_email_key: "EMAIL_TAKEN|That e-mail is already registered."
+      users_phone_key: "PHONE_TAKEN|That mobile number is already registered."
+      staff_members_email_key: "EMAIL_TAKEN|That e-mail is already a staff member."
+      roles_label_key: "NAME_TAKEN|A role with that name already exists."
+      roles_code_key: "NAME_TAKEN|A role with that name already exists."
+      staff_members_role_id_fkey: "IN_USE|Staff members still have this role. Change their role first."
+      uq_user_social_logins_provider_subject: "ALREADY_LINKED|That account is already linked to another user."
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      google:
+        base-config: default
+        minimum-number-of-calls: 5
+      github:
+        base-config: default
+        minimum-number-of-calls: 5
+      customer:
+        base-config: default
+  retry:
+    instances:
+      customer:
+        base-config: default

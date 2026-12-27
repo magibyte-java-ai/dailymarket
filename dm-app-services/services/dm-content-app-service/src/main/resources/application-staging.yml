@@ -1,0 +1,8 @@
+# Staging (Kubernetes). Only what differs.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+dm:
+  content:
+    media-base-url: ${MEDIA_PUBLIC_BASE_URL:https://staging-cdn.dailymarket.com.my/}

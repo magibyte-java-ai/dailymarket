@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DailyMarket design system: the prototype's brand (teal #098080, accent orange #FD5001, DM Sans)
+ * expressed as shadcn/ui tokens, plus the prototype's shared component classes (btn, field, card).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* prototype palette, usable as bg-brand-600, text-deal… */
+  --color-brand-50: #e7f3f3;
+  --color-brand-100: #cde7e7;
+  --color-brand-200: #9bcfcf;
+  --color-brand-600: #098080;
+  --color-brand-700: #066a6a;
+  --color-brand-800: #055454;
+  --color-deal: #fd5001;
+  --color-deal-50: #fff1ea;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(5 84 84 / 7%), 0 8px 20px -16px rgb(5 84 84 / 24%);
+  --shadow-lift: 0 14px 32px -22px rgb(5 84 84 / 34%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #1f2523;
+  --card: #ffffff;
+  --card-foreground: #1f2523;
+  --popover: #ffffff;
+  --popover-foreground: #1f2523;
+  --primary: #098080;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f7f7;
+  --secondary-foreground: #1f2523;
+  --muted: #f3f4f4;
+  --muted-foreground: #66706e;
+  --accent: #e7f3f3;
+  --accent-foreground: #055454;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --border: #e3e7e6;
+  --input: #d7dcdb;
+  --ring: #098080;
+  --chart-1: #098080;
+  --chart-2: #fd5001;
+  --chart-3: #9bcfcf;
+  --chart-4: #f59e0b;
+  --chart-5: #6366f1;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- prototype component classes (same names as prototype/index.html) ---- */
+@layer components {
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply bg-brand-50 text-brand-800 hover:bg-brand-100;
+  }
+  .btn-outline {
+    @apply border border-input bg-white text-foreground hover:bg-muted;
+  }
+  .btn-danger {
+    @apply bg-destructive text-white hover:bg-red-700;
+  }
+  .btn-deal {
+    @apply bg-deal text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply text-foreground hover:bg-muted;
+  }
+  .btn-link {
+    @apply h-auto px-0 text-brand-700 underline-offset-4 hover:underline;
+  }
+  .btn-sm {
+    @apply h-8 rounded-md px-3 text-xs;
+  }
+  .btn-lg {
+    @apply h-12 px-6 text-base;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .field-label {
+    @apply text-sm font-medium text-foreground;
+  }
+  .field-hint {
+    @apply text-xs text-muted-foreground;
+  }
+  .field-error {
+    @apply text-xs font-medium text-destructive;
+  }
+  .input {
+    @apply h-10 w-full rounded-lg border border-input bg-white px-3 text-sm outline-none placeholder:text-muted-foreground focus:border-brand-600 focus:ring-2 focus:ring-brand-100 disabled:bg-muted;
+  }
+  .input-invalid {
+    @apply border-destructive focus:border-destructive focus:ring-red-100;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-card p-4 shadow-card sm:p-5;
+  }
+  .card-title {
+    @apply text-base font-bold text-foreground;
+  }
+  .card-sub {
+    @apply text-sm text-muted-foreground;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium;
+  }
+  .chip-active {
+    @apply border-brand-600 bg-brand-50 text-brand-800;
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  body { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

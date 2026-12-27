@@ -1,0 +1,16 @@
+# Local development: readable logs, every trace sampled, Swagger on.
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:1.0}
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.dailymarket: DEBUG
+
+dm:
+  api:
+    public-url: ${DM_API_PUBLIC_URL:http://localhost:8080/v1}

@@ -1,0 +1,18 @@
+# Staging (Kubernetes). iPay88 sandbox; the merchant key still comes from the environment (Secret).
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+  payment:
+    ipay88:
+      entry-url: ${IPAY88_ENTRY_URL:https://sandbox.ipay88.com.my/epayment/entry.asp}
+      response-url: ${IPAY88_RESPONSE_URL:https://staging-api.dailymarket.com.my/v1/payments/ipay88/response}
+      storefront-return-url: ${IPAY88_STOREFRONT_RETURN_URL:https://staging.dailymarket.com.my/payment/return}
+      requery-url: ${IPAY88_REQUERY_URL:https://sandbox.ipay88.com.my/epayment/enquiry.asp}
+      backend-url: ${IPAY88_BACKEND_URL:https://staging-api.dailymarket.com.my/v1/payments/ipay88/backend}
+      sandbox: ${IPAY88_SANDBOX:true}

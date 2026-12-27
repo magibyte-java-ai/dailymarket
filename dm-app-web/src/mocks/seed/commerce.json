@@ -1,0 +1,165 @@
+{
+ "coupons": {
+  "SAVE10": {
+   "label": "10% off your basket",
+   "type": "percent",
+   "value": 10,
+   "min": 0,
+   "maxUses": 5,
+   "expiresAt": "2026-12-31",
+   "title": "10% Off. Weekly Saver"
+  },
+  "FRESH5": {
+   "label": "RM5 off orders over RM40",
+   "type": "fixed",
+   "value": 5,
+   "min": 40,
+   "maxUses": 3,
+   "expiresAt": "2026-12-15",
+   "title": "RM5 Off. Fresh Pick"
+  },
+  "SEAFOOD15": {
+   "label": "15% off orders over RM80",
+   "type": "percent",
+   "value": 15,
+   "min": 80,
+   "maxUses": 2,
+   "expiresAt": "2027-01-31",
+   "title": "15% Off. Seafood Lover"
+  },
+  "WELCOME20": {
+   "label": "RM20 off your first order over RM100",
+   "type": "fixed",
+   "value": 20,
+   "min": 100,
+   "maxUses": 1,
+   "expiresAt": "2026-12-31",
+   "title": "RM20 Off. Welcome!"
+  },
+  "DEEPAVALI12": {
+   "label": "12% off festive basket",
+   "type": "percent",
+   "value": 12,
+   "min": 0,
+   "maxUses": 3,
+   "expiresAt": "2026-11-10",
+   "title": "12% Off. Deepavali"
+  },
+  "NEWDAILY15": {
+   "title": "15% Off. New Daily!",
+   "label": "15% off orders over RM60",
+   "type": "percent",
+   "value": 15,
+   "min": 60,
+   "maxUses": 2,
+   "expiresAt": "2027-01-31"
+  },
+  "NEWBIE10": {
+   "title": "RM10 Off. Newbie!",
+   "label": "RM10 off orders over RM60",
+   "type": "fixed",
+   "value": 10,
+   "min": 60,
+   "maxUses": 1,
+   "expiresAt": "2027-01-31"
+  },
+  "FREEDEL5": {
+   "title": "5x Free Delivery",
+   "label": "Free delivery on orders over RM50",
+   "type": "freeship",
+   "value": 0,
+   "min": 50,
+   "maxUses": 5,
+   "expiresAt": "2027-02-28"
+  }
+ },
+ "demoCouponUsage": {
+  "SAVE10": 3,
+  "FRESH5": 1,
+  "WELCOME20": 1,
+  "DEEPAVALI12": 2,
+  "FREEDEL5": 2
+ },
+ "paymentMethods": [
+  {
+   "id": "card",
+   "label": "Credit / debit card",
+   "detail": "Visa, Mastercard, Amex"
+  },
+  {
+   "id": "paypal",
+   "label": "PayPal",
+   "detail": "Pay with your PayPal balance"
+  },
+  {
+   "id": "cod",
+   "label": "Pay on delivery",
+   "detail": "Card terminal on the driver's device"
+  }
+ ],
+ "banners": [
+  {
+   "id": "fresh-catch",
+   "title": "Fresh catch, delivered today",
+   "text": "Order before 4 pm for same-day express in KL.",
+   "cta": "Shop fish",
+   "href": "#/shop?cat=fish",
+   "theme": "teal",
+   "image": "/img/products/grouper-whole.png",
+   "active": true,
+   "startsAt": "",
+   "endsAt": ""
+  },
+  {
+   "id": "weekly-deals",
+   "title": "Weekly Deals up to 30% off",
+   "text": "Grouper, salmon, apples and more, this week only.",
+   "cta": "See deals",
+   "href": "#/shop?cat=deals",
+   "theme": "orange",
+   "image": "/img/products/salmon-half-fillet.png",
+   "active": true,
+   "startsAt": "",
+   "endsAt": ""
+  },
+  {
+   "id": "newbie10",
+   "title": "RM10 off your first order",
+   "text": "Use NEWBIE10 on orders over RM60.",
+   "cta": "Start shopping",
+   "href": "#/shop",
+   "theme": "amber",
+   "image": "/img/products/tiger-prawn.png",
+   "active": true,
+   "startsAt": "",
+   "endsAt": ""
+  }
+ ],
+ "bannerThemes": {
+  "teal": {
+   "label": "Teal",
+   "cls": "from-brand-600 to-brand-800",
+   "text": "text-white"
+  },
+  "orange": {
+   "label": "Deal orange",
+   "cls": "from-accent to-rose-500",
+   "text": "text-white"
+  },
+  "amber": {
+   "label": "Amber",
+   "cls": "from-amber-500 to-orange-600",
+   "text": "text-white"
+  },
+  "navy": {
+   "label": "Navy",
+   "cls": "from-slate-700 to-slate-900",
+   "text": "text-white"
+  },
+  "light": {
+   "label": "Light",
+   "cls": "from-brand-50 to-emerald-100",
+   "text": "text-stone-900"
+  }
+ }
+}

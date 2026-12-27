@@ -1,0 +1,50 @@
+# ${API_GATEWAY_URL} is filled in from the environment by the nginx image at startup.
+
+# Behind a TLS load balancer nginx itself sees http: keep the scheme the shopper used.
+map $http_x_forwarded_proto $client_scheme {
+  default $http_x_forwarded_proto;
+  ""      $scheme;
+}
+
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+  server_tokens off;
+
+  # Photos may be up to 5 MB. The services accept 7 MB requests and explain the limit themselves, so stay above that.
+  client_max_body_size 8m;
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+
+  # for load balancer / Kubernetes probes
+  location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  # API → Spring Cloud Gateway (same origin for the browser); it sends its own security headers
+  location /v1/ {
+    proxy_pass ${API_GATEWAY_URL};
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $client_scheme;
+  }
+
+  # nginx drops inherited add_header lines in any location that has its own, so each one includes them.
+
+  # hashed build assets: cache for a year
+  location /assets/ {
+    include /etc/nginx/conf.d/security-headers.inc;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # SPA: every other path serves index.html (never cached, so new deploys load)
+  location / {
+    include /etc/nginx/conf.d/security-headers.inc;
+    add_header Cache-Control "no-cache";
+    try_files $uri /index.html;
+  }
+}

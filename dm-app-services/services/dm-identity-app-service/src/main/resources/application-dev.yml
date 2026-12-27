@@ -1,0 +1,24 @@
+dm:
+  identity:
+    # dev only: Redis when it is running, otherwise in-memory OTP codes and rate limits (single instance)
+    state-store: ${IDENTITY_STATE_STORE:auto}
+    # dev only: sign with a throwaway key when DM_JWT_PRIVATE_KEY is not set (a warning is logged)
+    jwt:
+      allow-ephemeral-key: true
+    # dev only: every OTP is this code and no SMS is requested
+    dev-otp-code: "1234"
+    # dev only: log password-reset and staff-invite links instead of relying on e-mail
+    log-links: true
+    password-reset:
+      link-base: ${DM_PASSWORD_RESET_URL:http://localhost:5173/reset-password?token=}
+      invite-link-base: ${DM_STAFF_INVITE_URL:http://localhost:5173/reset-password?token=}
+
+logging:
+  level:
+    com.dailymarket.identity: DEBUG
+
+management:
+  health:
+    redis:
+      # dev may run without Redis (in-memory fallback): don't report DOWN for it
+      enabled: false

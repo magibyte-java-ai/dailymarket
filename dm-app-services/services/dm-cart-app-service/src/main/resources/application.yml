@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: dm-cart-app-service
+  autoconfigure:
+    # cart has no database: keep JDBC/JPA/Flyway off even if a transitive dependency brings them in
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      repositories:
+        enabled: false
+
+server:
+  port: ${SERVER_PORT:8087}
+
+management:
+  health:
+    redis:
+      enabled: true
+
+dm:
+  security:
+    public-paths:            # "shopper" endpoints: guests use X-Cart-Id, customers their token
+      - "/cart"
+      - "/cart/**"
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://localhost:8083}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://localhost:8086}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://localhost:8085}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://localhost:8091}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://localhost:8090}
+  cart:
+    guest-ttl: 30d
+    customer-ttl: 30d
+    processed-event-ttl: 7d
+    max-qty-per-line: 10
+    max-lines: 100
+    delivery-method: standard
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalog: { base-config: default }
+      inventory: { base-config: default }
+      pricing: { base-config: default }
+      delivery: { base-config: default }
+      loyalty: { base-config: default }
+  retry:
+    instances:
+      catalog: { base-config: default }
+      inventory: { base-config: default }
+      pricing: { base-config: default }
+      delivery: { base-config: default, max-attempts: 2 }
+      loyalty: { base-config: default, max-attempts: 2 }

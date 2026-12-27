@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: dm-notification-app-service
+  mvc:
+    problemdetails:
+      # platform's GlobalExceptionHandler must handle MVC exceptions (Boot's own handler otherwise wins and drops code/reason)
+      enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_notification}
+    username: ${DB_USERNAME:dm_notification_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3
+
+server:
+  port: ${PORT:8094}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_notification_app}
+  security:
+    # notifications.* are customer endpoints and notifications.send is admin-only: nothing is public
+    public-paths: []
+  clients:
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+    order:
+      url: ${ORDER_SERVICE_URL:http://localhost:8088}
+  errors:
+    constraints:
+      uq_notifications_source_event: "ALREADY_NOTIFIED|This notification was already sent"
+  notification:
+    default-language: en
+    # Channel providers (NOTIFY_<CHANNEL>_PROVIDER): log (default: write to the log) | ses | sns | fcm | whatsapp
+    #   email    ses       AWS_REGION, SES_FROM_ADDRESS [, SES_CONFIGURATION_SET]
+    #   sms      sns       AWS_REGION [, SNS_SMS_SENDER_ID, SNS_SMS_TYPE]
+    #   push     fcm       FCM_CREDENTIALS_JSON or FCM_CREDENTIALS_FILE [, FCM_PROJECT_ID], NOTIFY_PUSH_TOKEN_KEY
+    #   whatsapp whatsapp  WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID [, WHATSAPP_API_VERSION]
+    # AWS credentials come from the SDK default chain (env keys, IRSA web identity, instance role); never from this file.
+    channels:
+      push:
+        provider: ${NOTIFY_PUSH_PROVIDER:log}
+      email:
+        provider: ${NOTIFY_EMAIL_PROVIDER:log}
+      sms:
+        provider: ${NOTIFY_SMS_PROVIDER:log}
+      whatsapp:
+        provider: ${NOTIFY_WHATSAPP_PROVIDER:log}
+    # sent after the DB transaction commits; retried in-process, then by the sweeper over queued/failed rows
+    delivery:
+      max-attempts: ${NOTIFY_MAX_ATTEMPTS:4}
+      immediate-attempts: 2
+      backoff: 2s
+      worker-threads: ${NOTIFY_WORKER_THREADS:4}
+      sweeper:
+        enabled: ${NOTIFY_SWEEPER_ENABLED:true}
+        interval: 60s
+        retry-after: 2m
+        max-age: 24h
+        batch-size: 50
+    aws:
+      region: ${AWS_REGION:ap-southeast-1}
+      endpoint: ${AWS_ENDPOINT_URL:}
+    ses:
+      from-address: ${SES_FROM_ADDRESS:}
+      configuration-set: ${SES_CONFIGURATION_SET:}
+    sns:
+      sender-id: ${SNS_SMS_SENDER_ID:}
+      sms-type: ${SNS_SMS_TYPE:Transactional}
+    fcm:
+      project-id: ${FCM_PROJECT_ID:}
+      credentials-json: ${FCM_CREDENTIALS_JSON:}
+      credentials-file: ${FCM_CREDENTIALS_FILE:}
+      token-key: ${NOTIFY_PUSH_TOKEN_KEY:}
+    whatsapp:
+      token: ${WHATSAPP_TOKEN:}
+      phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+      api-version: ${WHATSAPP_API_VERSION:v21.0}
+resilience4j:
+  circuitbreaker:
+    instances:
+      customer:
+        base-config: default
+      order:
+        base-config: default
+  retry:
+    instances:
+      customer:
+        base-config: default
+      order:
+        base-config: default

@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/dm_care}
+
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+  storage:
+    public-base-url: ${DM_MEDIA_BASE_URL:https://cdn.dailymarket.com.my}
+
+logging:
+  level:
+    com.dailymarket.care: INFO

@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+target/
+
+# Local settings and secrets (the .env files inside dm-app-web hold no secrets and are committed)
+*.local
+/.env
+*.pem
+*.key
+*.p12
+*.jks
+
+# Runtime files
+*.log
+/var/
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

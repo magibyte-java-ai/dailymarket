@@ -1,0 +1,19 @@
+# Staging (Kubernetes). Only what differs from application.yml.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:15}
+
+dm:
+  clients:
+    review:
+      url: ${REVIEW_SERVICE_URL:http://dm-review-app-service:8092}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://dm-inventory-app-service:8086}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://dm-pricing-app-service:8085}
+  media:
+    storage: ${MEDIA_STORAGE:s3}            # S3MediaStorage (MEDIA_S3_BUCKET, MEDIA_S3_REGION)
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:https://staging-cdn.dailymarket.com.my/}
+    s3:
+      bucket: ${MEDIA_S3_BUCKET:dm-media-staging}

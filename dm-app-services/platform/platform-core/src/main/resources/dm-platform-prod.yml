@@ -1,0 +1,24 @@
+# Production: structured JSON logs, low trace sampling, no Swagger UI, no Flyway clean, fail fast.
+logging:
+  structured:
+    format:
+      console: ecs
+
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:0.05}
+
+spring:
+  flyway:
+    clean-disabled: true
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:30}
+      minimum-idle: ${DB_POOL_MIN:10}
+
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:false}

@@ -1,0 +1,9 @@
+# Kubernetes production. Secrets (DB_*, DM_INTERNAL_TOKEN, DM_JWT_*) come from the environment only.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:30}
+
+logging:
+  level:
+    com.dailymarket.loyalty: INFO

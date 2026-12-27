@@ -1,0 +1,12 @@
+# Production (Kubernetes). Live iPay88; IPAY88_MERCHANT_KEY must be set (the service refuses to start without it).
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+  payment:
+    ipay88:
+      sandbox: false
+
+logging:
+  level:
+    com.dailymarket.payment: INFO

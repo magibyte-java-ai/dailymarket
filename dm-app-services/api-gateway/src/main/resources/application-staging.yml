@@ -1,0 +1,32 @@
+# Staging (Kubernetes): service DNS names, JSON logs.
+dm:
+  gateway:
+    services:
+      identity: ${IDENTITY_SERVICE_URL:http://dm-identity-app-service:8081}
+      customer: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+      catalog: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+      content: ${CONTENT_SERVICE_URL:http://dm-content-app-service:8084}
+      pricing: ${PRICING_SERVICE_URL:http://dm-pricing-app-service:8085}
+      inventory: ${INVENTORY_SERVICE_URL:http://dm-inventory-app-service:8086}
+      cart: ${CART_SERVICE_URL:http://dm-cart-app-service:8087}
+      order: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+      payment: ${PAYMENT_SERVICE_URL:http://dm-payment-app-service:8089}
+      loyalty: ${LOYALTY_SERVICE_URL:http://dm-loyalty-app-service:8090}
+      delivery: ${DELIVERY_SERVICE_URL:http://dm-delivery-app-service:8091}
+      review: ${REVIEW_SERVICE_URL:http://dm-review-app-service:8092}
+      care: ${CARE_SERVICE_URL:http://dm-care-app-service:8093}
+      notification: ${NOTIFICATION_SERVICE_URL:http://dm-notification-app-service:8094}
+      audit: ${AUDIT_SERVICE_URL:http://dm-audit-app-service:8095}
+    cors-origins: ${CORS_ALLOWED_ORIGINS:https://staging.dailymarket.com.my,https://staging-admin.dailymarket.com.my}
+    jwt:
+      jwk-set-uri: ${DM_JWT_JWKS_URI:http://dm-identity-app-service:8081/.well-known/jwks.json}
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:0.25}

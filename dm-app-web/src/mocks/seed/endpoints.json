@@ -1,0 +1,697 @@
+{
+ "auth.login": {
+  "method": "POST",
+  "path": "/auth/login",
+  "description": "Log in with e-mail and password"
+ },
+ "auth.social": {
+  "method": "POST",
+  "path": "/auth/social/:provider",
+  "description": "Log in with Google or Facebook"
+ },
+ "auth.otpRequest": {
+  "method": "POST",
+  "path": "/auth/otp/request",
+  "description": "Send an OTP code to a mobile number"
+ },
+ "auth.otpVerify": {
+  "method": "POST",
+  "path": "/auth/otp/verify",
+  "description": "Verify the OTP code and log in"
+ },
+ "auth.logout": {
+  "method": "POST",
+  "path": "/auth/logout",
+  "description": "Log out"
+ },
+ "auth.passwordReset": {
+  "method": "POST",
+  "path": "/auth/password/reset",
+  "description": "E-mail a password reset link"
+ },
+ "auth.passwordSet": {
+  "method": "POST",
+  "path": "/auth/password",
+  "description": "Set a new password (from the reset link)"
+ },
+ "catalog.banners": {
+  "method": "GET",
+  "path": "/banners",
+  "description": "Home page banners that are live today"
+ },
+ "catalog.categories": {
+  "method": "GET",
+  "path": "/categories",
+  "description": "Categories and subcategories"
+ },
+ "catalog.products": {
+  "method": "GET",
+  "path": "/products",
+  "description": "Product list (query: category, subcategory, sort, page)"
+ },
+ "catalog.product": {
+  "method": "GET",
+  "path": "/products/:id",
+  "description": "One product with sizes, options and photos"
+ },
+ "catalog.search": {
+  "method": "GET",
+  "path": "/search",
+  "description": "Search products (query: q)"
+ },
+ "catalog.suggestions": {
+  "method": "GET",
+  "path": "/search/suggestions",
+  "description": "Search-as-you-type suggestions (query: q)"
+ },
+ "catalog.reviews": {
+  "method": "GET",
+  "path": "/products/:id/reviews",
+  "description": "Rating summary and reviews for a product (filter by stars / photos, sort)"
+ },
+ "reviews.create": {
+  "method": "POST",
+  "path": "/products/:id/reviews",
+  "description": "Write a review (rating, title, text, photos)"
+ },
+ "reviews.update": {
+  "method": "PATCH",
+  "path": "/reviews/:reviewId",
+  "description": "Edit your own review"
+ },
+ "reviews.uploadPhoto": {
+  "method": "POST",
+  "path": "/reviews/photos",
+  "description": "Upload a review photo (multipart/form-data); returns its URL"
+ },
+ "reviews.helpful": {
+  "method": "POST",
+  "path": "/reviews/:id/helpful",
+  "description": "Mark a review as helpful (once per shopper)"
+ },
+ "reviews.comment": {
+  "method": "POST",
+  "path": "/reviews/:id/comments",
+  "description": "Comment on a review"
+ },
+ "cart.get": {
+  "method": "GET",
+  "path": "/cart",
+  "description": "The shopper's cart"
+ },
+ "cart.addItem": {
+  "method": "POST",
+  "path": "/cart/items",
+  "description": "Add a product (size, cut, add-ons, quantity)"
+ },
+ "cart.updateItem": {
+  "method": "PATCH",
+  "path": "/cart/items/:key",
+  "description": "Change quantity, size or options of a cart line"
+ },
+ "cart.removeItem": {
+  "method": "DELETE",
+  "path": "/cart/items/:key",
+  "description": "Remove a cart line"
+ },
+ "cart.selectItems": {
+  "method": "PATCH",
+  "path": "/cart/selection",
+  "description": "Tick / untick lines for checkout"
+ },
+ "cart.clear": {
+  "method": "DELETE",
+  "path": "/cart",
+  "description": "Empty the cart"
+ },
+ "wishlist.get": {
+  "method": "GET",
+  "path": "/wishlist",
+  "description": "Saved products"
+ },
+ "wishlist.toggle": {
+  "method": "PUT",
+  "path": "/wishlist/:productId",
+  "description": "Save or unsave a product"
+ },
+ "promos.list": {
+  "method": "GET",
+  "path": "/promotions",
+  "description": "Promo codes available to the shopper, with usage"
+ },
+ "promos.apply": {
+  "method": "POST",
+  "path": "/cart/promo",
+  "description": "Apply a promo code to the cart"
+ },
+ "promos.remove": {
+  "method": "DELETE",
+  "path": "/cart/promo",
+  "description": "Remove the applied promo code"
+ },
+ "delivery.locations": {
+  "method": "GET",
+  "path": "/locations",
+  "description": "Location search for the delivery area (query: q)"
+ },
+ "delivery.setLocation": {
+  "method": "PUT",
+  "path": "/me/location",
+  "description": "Save the shopper's delivery location"
+ },
+ "delivery.quote": {
+  "method": "GET",
+  "path": "/delivery/quote",
+  "description": "Delivery options and fees for a postcode (query: postcode)"
+ },
+ "delivery.calendar": {
+  "method": "GET",
+  "path": "/delivery/calendar",
+  "description": "Available dates for a zone and option (query: postcode, method, month)"
+ },
+ "delivery.slots": {
+  "method": "GET",
+  "path": "/delivery/slots",
+  "description": "Time slots and availability for a date (query: postcode, method, date)"
+ },
+ "delivery.pickupStores": {
+  "method": "GET",
+  "path": "/pickup-stores",
+  "description": "Self-pickup stores and times"
+ },
+ "checkout.validate": {
+  "method": "POST",
+  "path": "/checkout/validate",
+  "description": "Check address, delivery choice and totals before review"
+ },
+ "orders.create": {
+  "method": "POST",
+  "path": "/orders",
+  "description": "Place an order"
+ },
+ "payments.start": {
+  "method": "POST",
+  "path": "/payments/ipay88",
+  "description": "Start an iPay88 payment for an order"
+ },
+ "payments.update": {
+  "method": "PATCH",
+  "path": "/orders/:id/payment",
+  "description": "Payment result (paid / unpaid)"
+ },
+ "account.me": {
+  "method": "GET",
+  "path": "/me",
+  "description": "Logged-in shopper profile"
+ },
+ "account.update": {
+  "method": "PATCH",
+  "path": "/me",
+  "description": "Update name, e-mail, mobile or password"
+ },
+ "account.addresses": {
+  "method": "GET",
+  "path": "/me/addresses",
+  "description": "Address book"
+ },
+ "account.saveAddress": {
+  "method": "PUT",
+  "path": "/me/addresses/:id",
+  "description": "Add or edit an address (or make it the preferred one)"
+ },
+ "account.deleteAddress": {
+  "method": "DELETE",
+  "path": "/me/addresses/:id",
+  "description": "Delete an address"
+ },
+ "orders.mine": {
+  "method": "GET",
+  "path": "/me/orders",
+  "description": "The shopper's orders"
+ },
+ "orders.get": {
+  "method": "GET",
+  "path": "/orders/:id",
+  "description": "One order with items and status"
+ },
+ "orders.reorder": {
+  "method": "POST",
+  "path": "/orders/:id/reorder",
+  "description": "Add an old order's items to the cart"
+ },
+ "orders.track": {
+  "method": "GET",
+  "path": "/orders/:id/tracking",
+  "description": "Tracking: steps, estimate, driver, live location, timeline (guests add ?contact=)"
+ },
+ "orders.cancel": {
+  "method": "POST",
+  "path": "/orders/:id/cancel",
+  "description": "Cancel an order before it is packed (refund if paid)"
+ },
+ "orders.receipt": {
+  "method": "GET",
+  "path": "/orders/:id/receipt",
+  "description": "Receipt / tax invoice as PDF"
+ },
+ "contact.send": {
+  "method": "POST",
+  "path": "/contact",
+  "description": "Contact form message"
+ },
+ "cart.substitution": {
+  "method": "PATCH",
+  "path": "/cart/items/:key/substitution",
+  "description": "If this item is unavailable: similar / call / refund"
+ },
+ "cart.subDefault": {
+  "method": "PUT",
+  "path": "/cart/substitution-default",
+  "description": "Default substitution choice for the whole order"
+ },
+ "checkout.applyRewards": {
+  "method": "PATCH",
+  "path": "/cart/rewards",
+  "description": "Use points and/or wallet credit on this order"
+ },
+ "payments.methods": {
+  "method": "GET",
+  "path": "/payment-methods",
+  "description": "Available payment methods for this order (FPX banks, cards, e-wallets, cash on delivery)"
+ },
+ "stock.notify": {
+  "method": "POST",
+  "path": "/products/:id/stock-alerts",
+  "description": "Notify me when back in stock"
+ },
+ "stock.unnotify": {
+  "method": "DELETE",
+  "path": "/products/:id/stock-alerts",
+  "description": "Cancel a back-in-stock alert"
+ },
+ "catalog.promotions": {
+  "method": "GET",
+  "path": "/promotions/automatic",
+  "description": "Automatic promotions live today (for badges and cart savings)"
+ },
+ "content.faq": {
+  "method": "GET",
+  "path": "/faq",
+  "description": "Help centre questions and answers"
+ },
+ "content.page": {
+  "method": "GET",
+  "path": "/pages/:slug",
+  "description": "Policy page (privacy, terms, refunds, delivery)"
+ },
+ "notifications.list": {
+  "method": "GET",
+  "path": "/me/notifications",
+  "description": "The shopper's notifications"
+ },
+ "notifications.read": {
+  "method": "POST",
+  "path": "/me/notifications/read",
+  "description": "Mark notifications as read"
+ },
+ "notifications.prefs": {
+  "method": "PUT",
+  "path": "/me/notification-preferences",
+  "description": "Channels per notification type (e-mail, SMS, WhatsApp, push)"
+ },
+ "notifications.send": {
+  "method": "POST",
+  "path": "/internal/notifications",
+  "description": "System: send a notification on the chosen channels (server side)"
+ },
+ "claims.create": {
+  "method": "POST",
+  "path": "/orders/:id/claims",
+  "description": "Report a problem with delivered items (reason, qty, photos, wanted resolution)"
+ },
+ "claims.uploadPhoto": {
+  "method": "POST",
+  "path": "/claims/photos",
+  "description": "Upload a problem-report photo (multipart/form-data)"
+ },
+ "claims.mine": {
+  "method": "GET",
+  "path": "/me/claims",
+  "description": "The shopper's problem reports and their status"
+ },
+ "wallet.get": {
+  "method": "GET",
+  "path": "/me/wallet",
+  "description": "Store-credit balance and history"
+ },
+ "points.get": {
+  "method": "GET",
+  "path": "/me/points",
+  "description": "Loyalty points balance, history and rules"
+ },
+ "referral.get": {
+  "method": "GET",
+  "path": "/me/referral",
+  "description": "Referral code, invites and rewards"
+ },
+ "referral.invite": {
+  "method": "POST",
+  "path": "/me/referral/invites",
+  "description": "Invite a friend by e-mail or phone"
+ },
+ "referral.redeem": {
+  "method": "POST",
+  "path": "/me/referral/redeem",
+  "description": "Use a friend's referral code (adds wallet credit)"
+ },
+ "account.consents": {
+  "method": "PUT",
+  "path": "/me/consents",
+  "description": "PDPA consent and marketing opt-in"
+ },
+ "account.cookies": {
+  "method": "PUT",
+  "path": "/me/cookie-consent",
+  "description": "Cookie choice (essential / analytics / marketing)"
+ },
+ "account.einvoiceProfile": {
+  "method": "PUT",
+  "path": "/me/einvoice-profile",
+  "description": "Saved e-Invoice details (name, TIN, ID / BRN, e-mail, address)"
+ },
+ "account.cards": {
+  "method": "GET",
+  "path": "/me/cards",
+  "description": "Saved cards (tokens from iPay88, masked)"
+ },
+ "account.removeCard": {
+  "method": "DELETE",
+  "path": "/me/cards/:id",
+  "description": "Remove a saved card"
+ },
+ "account.export": {
+  "method": "GET",
+  "path": "/me/export",
+  "description": "Download my data (PDPA access request)"
+ },
+ "account.delete": {
+  "method": "DELETE",
+  "path": "/me",
+  "description": "Delete my account (orders kept anonymously)"
+ },
+ "admin.orders.get": {
+  "method": "GET",
+  "path": "/admin/orders/:id",
+  "description": "Full order for staff: items, weights, substitutions, payments, refunds, notes"
+ },
+ "admin.orders.adjust": {
+  "method": "POST",
+  "path": "/admin/orders/:id/adjustments",
+  "description": "Packing result: actual weights, substitutions, unavailable items → price difference"
+ },
+ "admin.orders.refund": {
+  "method": "POST",
+  "path": "/admin/orders/:id/refunds",
+  "description": "Refund an amount to the original payment or the wallet"
+ },
+ "admin.orders.note": {
+  "method": "POST",
+  "path": "/admin/orders/:id/notes",
+  "description": "Internal staff note"
+ },
+ "admin.orders.einvoice": {
+  "method": "POST",
+  "path": "/admin/orders/:id/einvoice",
+  "description": "Issue the requested e-Invoice (LHDN MyInvois)"
+ },
+ "admin.orders.packingSlip": {
+  "method": "GET",
+  "path": "/admin/orders/:id/packing-slip",
+  "description": "Packing slip PDF"
+ },
+ "admin.claims.list": {
+  "method": "GET",
+  "path": "/admin/claims",
+  "description": "Problem reports (query: status)"
+ },
+ "admin.claims.resolve": {
+  "method": "PATCH",
+  "path": "/admin/claims/:id",
+  "description": "Approve (with refund) or reject a problem report"
+ },
+ "admin.inventory.list": {
+  "method": "GET",
+  "path": "/admin/inventory",
+  "description": "Stock per product / size (query: show=low|out)"
+ },
+ "admin.inventory.update": {
+  "method": "PATCH",
+  "path": "/admin/inventory/:productId",
+  "description": "Set stock (triggers back-in-stock alerts)"
+ },
+ "admin.customers.list": {
+  "method": "GET",
+  "path": "/admin/customers",
+  "description": "Customers with order count and spend (query: q)"
+ },
+ "admin.customers.get": {
+  "method": "GET",
+  "path": "/admin/customers/:id",
+  "description": "One customer with orders, wallet, points, notes"
+ },
+ "admin.customers.update": {
+  "method": "PATCH",
+  "path": "/admin/customers/:id",
+  "description": "Block / unblock ordering"
+ },
+ "admin.customers.note": {
+  "method": "POST",
+  "path": "/admin/customers/:id/notes",
+  "description": "Add a staff-only note (also shown on the customer's orders)"
+ },
+ "admin.customers.deleteNote": {
+  "method": "DELETE",
+  "path": "/admin/customers/:id/notes/:index",
+  "description": "Remove a staff note"
+ },
+ "admin.customers.wallet": {
+  "method": "POST",
+  "path": "/admin/customers/:id/wallet",
+  "description": "Add (positive) or remove (negative) store credit with a reason the customer sees"
+ },
+ "admin.promotions.list": {
+  "method": "GET",
+  "path": "/admin/promotions",
+  "description": "Automatic promotions"
+ },
+ "admin.promotions.save": {
+  "method": "PUT",
+  "path": "/admin/promotions/:id",
+  "description": "Create or update: % off, buy X get Y, spend threshold"
+ },
+ "admin.promotions.delete": {
+  "method": "DELETE",
+  "path": "/admin/promotions/:id",
+  "description": "Delete a promotion"
+ },
+ "admin.reports.sales": {
+  "method": "GET",
+  "path": "/admin/reports/sales",
+  "description": "Revenue, orders, AOV, refunds, SST, top products (query: days)"
+ },
+ "admin.reports.export": {
+  "method": "GET",
+  "path": "/admin/reports/:type/export",
+  "description": "CSV export (orders, products)"
+ },
+ "admin.content.save": {
+  "method": "PUT",
+  "path": "/admin/pages/:slug",
+  "description": "Save a policy page"
+ },
+ "admin.faq.save": {
+  "method": "PUT",
+  "path": "/admin/faq",
+  "description": "Save the help centre FAQ"
+ },
+ "admin.staff.list": {
+  "method": "GET",
+  "path": "/admin/staff",
+  "description": "Staff members and roles"
+ },
+ "admin.staff.save": {
+  "method": "PUT",
+  "path": "/admin/staff/:id",
+  "description": "Invite or update a staff member"
+ },
+ "admin.staff.delete": {
+  "method": "DELETE",
+  "path": "/admin/staff/:id",
+  "description": "Remove a staff member"
+ },
+ "admin.roles.list": {
+  "method": "GET",
+  "path": "/admin/roles",
+  "description": "Roles and their permissions"
+ },
+ "admin.roles.save": {
+  "method": "PUT",
+  "path": "/admin/roles/:id",
+  "description": "Create, rename a role or change its permissions (Owner is locked)"
+ },
+ "admin.roles.delete": {
+  "method": "DELETE",
+  "path": "/admin/roles/:id",
+  "description": "Delete a role nobody uses"
+ },
+ "admin.audit.list": {
+  "method": "GET",
+  "path": "/admin/audit-log",
+  "description": "Who changed what, when"
+ },
+ "admin.dashboard": {
+  "method": "GET",
+  "path": "/admin/dashboard",
+  "description": "Dashboard figures: orders today, revenue, low stock, active coupons"
+ },
+ "admin.coupons.list": {
+  "method": "GET",
+  "path": "/admin/coupons",
+  "description": "All coupons with usage"
+ },
+ "admin.options.get": {
+  "method": "GET",
+  "path": "/admin/product-options",
+  "description": "Option groups and their default prices"
+ },
+ "admin.delivery.get": {
+  "method": "GET",
+  "path": "/admin/delivery-settings",
+  "description": "Current delivery settings"
+ },
+ "admin.products.list": {
+  "method": "GET",
+  "path": "/admin/products",
+  "description": "Products with search, filters and sort (q, category, subcategory, stock, source, flag, sort)"
+ },
+ "admin.products.save": {
+  "method": "PUT",
+  "path": "/admin/products/:id",
+  "description": "Create or update a product"
+ },
+ "admin.products.delete": {
+  "method": "DELETE",
+  "path": "/admin/products/:id",
+  "description": "Delete a product"
+ },
+ "admin.products.bulkImport": {
+  "method": "POST",
+  "path": "/admin/products/import",
+  "description": "Bulk CSV import"
+ },
+ "admin.media.upload": {
+  "method": "POST",
+  "path": "/admin/media",
+  "description": "Upload a product photo (multipart/form-data); returns its URL"
+ },
+ "admin.categories.save": {
+  "method": "PUT",
+  "path": "/admin/categories/:id",
+  "description": "Create or update a category"
+ },
+ "admin.categories.delete": {
+  "method": "DELETE",
+  "path": "/admin/categories/:id",
+  "description": "Delete an empty category"
+ },
+ "admin.subcategories.save": {
+  "method": "POST",
+  "path": "/admin/categories/:id/subcategories",
+  "description": "Add a subcategory"
+ },
+ "admin.subcategories.delete": {
+  "method": "DELETE",
+  "path": "/admin/categories/:id/subcategories/:subId",
+  "description": "Remove an empty subcategory"
+ },
+ "admin.banners.list": {
+  "method": "GET",
+  "path": "/admin/banners",
+  "description": "All banners, including inactive and scheduled"
+ },
+ "admin.banners.save": {
+  "method": "PUT",
+  "path": "/admin/banners/:id",
+  "description": "Create or update a home banner"
+ },
+ "admin.banners.delete": {
+  "method": "DELETE",
+  "path": "/admin/banners/:id",
+  "description": "Delete a home banner"
+ },
+ "admin.banners.reorder": {
+  "method": "PUT",
+  "path": "/admin/banners/order",
+  "description": "Change the order of the home banners"
+ },
+ "admin.options.save": {
+  "method": "PUT",
+  "path": "/admin/product-options",
+  "description": "Option groups (cutting, packaging, sauces …) and default prices"
+ },
+ "admin.coupons.save": {
+  "method": "PUT",
+  "path": "/admin/coupons/:code",
+  "description": "Create or update a coupon"
+ },
+ "admin.coupons.delete": {
+  "method": "DELETE",
+  "path": "/admin/coupons/:code",
+  "description": "Delete a coupon"
+ },
+ "admin.delivery.save": {
+  "method": "PUT",
+  "path": "/admin/delivery-settings",
+  "description": "Delivery options, slots, zones, holidays, pickup"
+ },
+ "admin.orders.list": {
+  "method": "GET",
+  "path": "/admin/orders",
+  "description": "Orders with search and filters (q, stage, payment, method, from, to, sort)"
+ },
+ "admin.orders.updateStatus": {
+  "method": "PATCH",
+  "path": "/admin/orders/:id/status",
+  "description": "Move an order to the next stage (ordered → confirmed → packed → in_transit → delivered, or canceled)"
+ },
+ "admin.orders.assignDriver": {
+  "method": "PUT",
+  "path": "/admin/orders/:id/driver",
+  "description": "Assign or change the delivery driver"
+ },
+ "admin.reviews.list": {
+  "method": "GET",
+  "path": "/admin/reviews",
+  "description": "All reviews for moderation (query: show, q)"
+ },
+ "admin.reviews.update": {
+  "method": "PATCH",
+  "path": "/admin/reviews/:id",
+  "description": "Publish or hide a review"
+ },
+ "admin.reviews.reply": {
+  "method": "PUT",
+  "path": "/admin/reviews/:id/reply",
+  "description": "Public reply from DailyMarket (empty text removes it)"
+ },
+ "admin.reviews.delete": {
+  "method": "DELETE",
+  "path": "/admin/reviews/:id",
+  "description": "Delete a review"
+ },
+ "admin.reviews.deleteComment": {
+  "method": "DELETE",
+  "path": "/admin/reviews/:id/comments/:commentId",
+  "description": "Remove a comment"
+ }
+}

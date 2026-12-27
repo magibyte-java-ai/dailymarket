@@ -1,0 +1,69 @@
+# dm-payment-app-service: payment methods, iPay88 payments, captures, voids and refunds.
+# Shared defaults: platform-core dm-platform*.yml. Secrets come only from the environment.
+spring:
+  application:
+    name: dm-payment-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_payment}
+    username: ${DB_USERNAME:dm_payment_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3                 # V3__reference_data.sql (providers, settings) was applied by setup.ps1
+  jpa:
+    properties:
+      hibernate:
+        hbm2ddl:
+          extra_physical_table_types: "PARTITIONED TABLE"   # gateway_messages is partitioned
+
+server:
+  port: 8089
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_payment_app}
+  security:
+    public-paths:                       # "shopper" endpoints: guests too
+      - "GET /payment-methods"
+      - "POST /payments/ipay88"
+      - "PATCH /orders/*/payment"
+      - "POST /payments/ipay88/response"  # iPay88 ResponseURL (browser form POST)
+      - "POST /payments/ipay88/backend"   # iPay88 BackendURL (server form POST, signature-checked)
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+  payment:
+    ipay88:
+      merchant-code: ${IPAY88_MERCHANT_CODE:M0000}
+      merchant-key: ${IPAY88_MERCHANT_KEY:}
+      entry-url: ${IPAY88_ENTRY_URL:https://payment.ipay88.com.my/epayment/entry.asp}
+      response-url: ${IPAY88_RESPONSE_URL:https://api.dailymarket.com.my/v1/payments/ipay88/response}
+      backend-url: ${IPAY88_BACKEND_URL:https://api.dailymarket.com.my/v1/payments/ipay88/backend}
+      storefront-return-url: ${IPAY88_STOREFRONT_RETURN_URL:https://www.dailymarket.com.my/payment/return}
+      requery-url: ${IPAY88_REQUERY_URL:https://payment.ipay88.com.my/epayment/enquiry.asp}
+      capture-url: ${IPAY88_CAPTURE_URL:}
+      void-url: ${IPAY88_VOID_URL:}
+      refund-url: ${IPAY88_REFUND_URL:}
+      sandbox: ${IPAY88_SANDBOX:false}
+      card-payment-id: ${IPAY88_CARD_PAYMENT_ID:2}
+  errors:
+    constraints:
+      uq_refunds_reference: "ALREADY_REFUNDED|This was already refunded"
+      refunds_refund_number_key: "RETRY|Please retry the refund"
+      uq_payment_transactions_reference: "DUPLICATE_TRANSACTION|This payment step was already recorded"
+      payment_intents_gateway_transaction_id_key: "DUPLICATE_TRANSACTION|This gateway transaction belongs to another order"
+      payment_intents_order_id_key: "ALREADY_EXISTS|This order already has a payment"
+      chk_payment_intents_provider: "PROVIDER_REQUIRED|Choose a bank or e-wallet"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      order:
+        base-config: default
+      customer:
+        base-config: default
+  retry:
+    instances:
+      order:
+        base-config: default

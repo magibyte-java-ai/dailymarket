@@ -1,0 +1,4 @@
+# Local development and docker-compose.
+dm:
+  content:
+    media-base-url: ${MEDIA_PUBLIC_BASE_URL:http://localhost:8083/media/}   # dm-catalog-app-service serves local uploads in dev

@@ -1,0 +1,8 @@
+# Included by every location that serves the web app.
+# ${CSP_IMG_SRC}: where product photos may load from. ${CSP_FORM_ACTION}: the payment page the browser posts to.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: ${CSP_IMG_SRC}; connect-src 'self'; form-action 'self' ${CSP_FORM_ACTION}; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" always;
+add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header X-Frame-Options DENY always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self)" always;

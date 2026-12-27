@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: dm-audit-app-service
+  mvc:
+    problemdetails:
+      # platform's GlobalExceptionHandler must handle MVC exceptions (Boot's own handler otherwise wins and drops code/reason)
+      enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_audit}
+    username: ${DB_USERNAME:dm_audit_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2
+
+server:
+  port: ${PORT:8095}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_audit_app}
+  security:
+    # admin.audit.list is admin-only; nothing is public here
+    public-paths: []
+  errors:
+    constraints:
+      uq_audit_events_event_id: "DUPLICATE_EVENT|This event was already recorded"

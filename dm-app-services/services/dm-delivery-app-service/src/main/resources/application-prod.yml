@@ -1,0 +1,17 @@
+# Production (Kubernetes): service DNS names; DB_URL and secrets come from the environment.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/dm_delivery}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:30}
+
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+
+logging:
+  level:
+    com.dailymarket.delivery: INFO

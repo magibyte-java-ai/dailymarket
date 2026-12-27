@@ -1,0 +1,17 @@
+# Kubernetes production: in-cluster service names; secrets from the environment only.
+dm:
+  customer:
+    encryption-required: true
+  clients:
+    identity:
+      url: ${IDENTITY_SERVICE_URL:http://dm-identity-app-service:8081}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://dm-loyalty-app-service:8090}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://dm-delivery-app-service:8091}
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+
+logging:
+  level:
+    com.dailymarket.customer: INFO

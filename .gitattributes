@@ -1,0 +1,8 @@
+* text=auto
+# run inside Linux containers: must keep LF, also on Windows
+*.sh text eol=lf
+*.sql text eol=lf
+*.lua text eol=lf
+*.template text eol=lf
+Dockerfile text eol=lf
+*.imports text eol=lf

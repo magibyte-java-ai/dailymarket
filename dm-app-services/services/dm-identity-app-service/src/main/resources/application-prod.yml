@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:30}
+
+dm:
+  clients:
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+
+logging:
+  level:
+    com.dailymarket.identity: INFO

@@ -1,0 +1,15 @@
+# Staging (Kubernetes). Service URLs are the cluster DNS names (defaults in application.yml); secrets from Secrets.
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+
+dm:
+  order:
+    documents:
+      storage: ${DM_DOCUMENTS_STORAGE:s3}
+      public-base-url: ${DM_DOCUMENTS_PUBLIC_BASE_URL:https://staging-api.dailymarket.com.my/v1}
+
+logging:
+  level:
+    com.dailymarket.order: INFO

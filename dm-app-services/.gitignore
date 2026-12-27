@@ -1,0 +1,7 @@
+# Maven build output
+target/
+# Local secrets for docker compose (copy from .env.example)
+.env
+# Local media uploads in dev
+/media/
+*.pem

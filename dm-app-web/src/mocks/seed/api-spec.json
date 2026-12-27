@@ -1,0 +1,6316 @@
+{
+ "endpoints": {
+  "auth.login": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "email": "dailymart@gmail.com",
+     "password": "********"
+    }
+   },
+   "res": {
+    "user": {
+     "id": "usr_1001",
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720",
+     "lang": "en",
+     "createdAt": "2026-01-12T09:00:00+08:00"
+    },
+    "token": "eyJhbGciOiJIUzI1NiJ9.placeholder.signature",
+    "expiresAt": "2026-12-23T10:15:00+08:00"
+   },
+   "errors": [
+    [
+     401,
+     "INVALID_CREDENTIALS",
+     "Enter a valid password"
+    ]
+   ]
+  },
+  "auth.social": {
+   "auth": "public",
+   "req": {
+    "params": {
+     "provider": "google"
+    },
+    "body": {
+     "idToken": "<token from Google / Facebook SDK>"
+    }
+   },
+   "res": {
+    "user": {
+     "id": "usr_1001",
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720",
+     "lang": "en",
+     "createdAt": "2026-01-12T09:00:00+08:00"
+    },
+    "token": "eyJhbGciOiJIUzI1NiJ9.placeholder.signature",
+    "expiresAt": "2026-12-23T10:15:00+08:00"
+   }
+  },
+  "auth.otpRequest": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "phone": "+60123456789"
+    }
+   },
+   "res": {
+    "sent": true,
+    "resendAfterSeconds": 30,
+    "expiresInSeconds": 300
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Enter a valid Malaysian mobile number"
+    ],
+    [
+     429,
+     "RATE_LIMITED",
+     "Too many codes. Try again in 1 minute."
+    ]
+   ]
+  },
+  "auth.otpVerify": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "phone": "+60123456789",
+     "code": "1234"
+    }
+   },
+   "res": {
+    "user": {
+     "id": "usr_1001",
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720",
+     "lang": "en",
+     "createdAt": "2026-01-12T09:00:00+08:00"
+    },
+    "token": "eyJhbGciOiJIUzI1NiJ9.placeholder.signature",
+    "expiresAt": "2026-12-23T10:15:00+08:00",
+    "isNewUser": false
+   },
+   "errors": [
+    [
+     400,
+     "OTP_INVALID",
+     "Your verification code is incorrect"
+    ]
+   ]
+  },
+  "auth.logout": {
+   "auth": "customer",
+   "req": {},
+   "status": 204,
+   "res": null
+  },
+  "auth.passwordReset": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "email": "dailymart@gmail.com"
+    }
+   },
+   "status": 202,
+   "res": {
+    "sent": true
+   }
+  },
+  "auth.passwordSet": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "resetToken": "<token from the e-mail link>",
+     "password": "********"
+    }
+   },
+   "res": {
+    "updated": true
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Password must be at least 8 characters"
+    ],
+    [
+     410,
+     "TOKEN_EXPIRED",
+     "This reset link has expired"
+    ]
+   ]
+  },
+  "catalog.banners": {
+   "auth": "public",
+   "req": {},
+   "res": [
+    {
+     "id": "fresh-catch",
+     "title": "Fresh catch, delivered today",
+     "text": "Order before 4 pm for same-day express in KL.",
+     "cta": "Shop fish",
+     "href": "#/shop?cat=fish",
+     "theme": "teal",
+     "image": "https://cdn.dailymarket.com.my/banners/fresh-catch.png",
+     "active": true,
+     "startsAt": "",
+     "endsAt": "",
+     "sort": 1
+    }
+   ]
+  },
+  "catalog.categories": {
+   "auth": "public",
+   "req": {},
+   "res": [
+    {
+     "id": "fish",
+     "label": "Fish",
+     "emoji": "🐟",
+     "image": "https://cdn.dailymarket.com.my/categories/fish.png",
+     "subcategories": [
+      {
+       "id": "whole-fish",
+       "label": "Whole fish",
+       "productCount": 24
+      }
+     ]
+    }
+   ]
+  },
+  "catalog.products": {
+   "auth": "public",
+   "req": {
+    "query": {
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "sort": "best | discount | latest | price-asc | price-desc",
+     "deals": "true",
+     "page": 1,
+     "pageSize": 20
+    }
+   },
+   "res": [
+    {
+     "id": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "price": 39,
+     "compareAt": 44,
+     "unitLabel": "500 g",
+     "pricePer100g": 7.8,
+     "inStock": true,
+     "isNew": false,
+     "rating": 4.8,
+     "reviewCount": 64,
+     "hasOptions": true
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 45
+   }
+  },
+  "catalog.product": {
+   "auth": "public",
+   "req": {
+    "params": {
+     "id": "wild-grouper"
+    }
+   },
+   "res": {
+    "id": "wild-grouper",
+    "name": "Wild Grouper | Kerapu Liar",
+    "category": "fish",
+    "subcategory": "whole-fish",
+    "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+    "price": 39,
+    "compareAt": 44,
+    "unitLabel": "500 g",
+    "pricePer100g": 7.8,
+    "inStock": true,
+    "isNew": false,
+    "rating": 4.8,
+    "reviewCount": 64,
+    "hasOptions": true,
+    "description": "Wild-caught grouper with firm, sweet flesh. Pick whole, cutlet, fillet, slice or baby cut.",
+    "images": [
+     "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+    ],
+    "cutImages": {
+     "Cutlet": "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+    },
+    "tags": [
+     "Wild Caught",
+     "Local coast"
+    ],
+    "specs": {
+     "Origin": "Local coast",
+     "Storage": "Keep chilled 0–4 °C",
+     "Shelf life": "1 day",
+     "Packing": "Chilled tray"
+    },
+    "info": {
+     "nutrition": "High in protein and omega-3 fatty acids.",
+     "served": "Steamed with ginger and soy."
+    },
+    "variants": [
+     {
+      "id": "500g",
+      "label": "500 g",
+      "grams": 500,
+      "price": 39,
+      "stock": 12
+     },
+     {
+      "id": "550g",
+      "label": "550 g",
+      "grams": 550,
+      "price": 42.9,
+      "stock": 12
+     }
+    ],
+    "optionGroups": [
+     {
+      "id": "cutting",
+      "label": "Cutting Type",
+      "type": "single",
+      "choices": [
+       {
+        "label": "Whole Fish",
+        "price": 2
+       },
+       {
+        "label": "Fillet",
+        "price": 6
+       },
+       {
+        "label": "Slice",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "id": "packaging",
+      "label": "Packaging Type",
+      "type": "multi",
+      "choices": [
+       {
+        "label": "Vacuum Pack",
+        "price": 0
+       }
+      ]
+     }
+    ],
+    "vendorId": "v-daily"
+   },
+   "errors": [
+    [
+     404,
+     "NOT_FOUND",
+     "Product not found"
+    ]
+   ]
+  },
+  "catalog.search": {
+   "auth": "public",
+   "req": {
+    "query": {
+     "q": "salmon",
+     "page": 1,
+     "pageSize": 20
+    }
+   },
+   "res": [
+    {
+     "id": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "price": 39,
+     "compareAt": 44,
+     "unitLabel": "500 g",
+     "pricePer100g": 7.8,
+     "inStock": true,
+     "isNew": false,
+     "rating": 4.8,
+     "reviewCount": 64,
+     "hasOptions": true
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 6
+   }
+  },
+  "catalog.suggestions": {
+   "auth": "public",
+   "req": {
+    "query": {
+     "q": "sal"
+    }
+   },
+   "res": {
+    "terms": [
+     "Salmon",
+     "Salmon fillet",
+     "Salmon head"
+    ],
+    "recent": [
+     "Coffee",
+     "Apple"
+    ],
+    "popular": [
+     "Salmon",
+     "Prawns"
+    ]
+   }
+  },
+  "catalog.reviews": {
+   "auth": "public",
+   "req": {
+    "params": {
+     "id": "wild-grouper"
+    },
+    "query": {
+     "sort": "recent | helpful | high | low",
+     "stars": "5 (optional, 1–5)",
+     "photos": "true (optional)",
+     "page": 1,
+     "pageSize": 5
+    }
+   },
+   "res": {
+    "summary": {
+     "count": 12,
+     "avg": 4.6,
+     "dist": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "5": 8
+     },
+     "withPhotos": 2
+    },
+    "reviews": [
+     {
+      "id": "rev_2001",
+      "productId": "wild-grouper",
+      "author": "Priya S.",
+      "rating": 5,
+      "title": "Very fresh",
+      "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+      "photos": [
+       "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+      ],
+      "date": "2026-11-23T10:15:00+08:00",
+      "verified": true,
+      "helpful": 7,
+      "status": "published",
+      "reply": {
+       "text": "Thank you, Priya! Enjoy your meal.",
+       "at": "2026-11-23T10:15:00+08:00",
+       "by": "DailyMarket"
+      },
+      "comments": [
+       {
+        "id": "cmt_1795",
+        "author": "Mei L.",
+        "text": "Did you steam it whole?",
+        "at": "2026-11-23T10:15:00+08:00",
+        "staff": false
+       }
+      ],
+      "mine": false,
+      "votedHelpful": false
+     }
+    ],
+    "myReview": null,
+    "canReview": true,
+    "verifiedBuyer": true
+   },
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 12
+   }
+  },
+  "reviews.create": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "wild-grouper"
+    },
+    "body": {
+     "rating": 5,
+     "title": "Very fresh",
+     "text": "Very fresh, no fishy smell at all.",
+     "photos": [
+      "https://cdn.dailymarket.com.my/reviews/tmp_93kd.jpg"
+     ]
+    }
+   },
+   "status": 201,
+   "res": {
+    "review": {
+     "id": "rev_2001",
+     "productId": "wild-grouper",
+     "author": "Priya S.",
+     "rating": 5,
+     "title": "Very fresh",
+     "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+     "photos": [
+      "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+     ],
+     "date": "2026-11-23T10:15:00+08:00",
+     "verified": true,
+     "helpful": 0,
+     "status": "published",
+     "reply": null,
+     "comments": [],
+     "mine": true,
+     "votedHelpful": false
+    },
+    "summary": {
+     "count": 12,
+     "avg": 4.6,
+     "dist": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "5": 8
+     },
+     "withPhotos": 2
+    }
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Write at least 10 characters."
+    ],
+    [
+     409,
+     "ALREADY_REVIEWED",
+     "You already reviewed this product. Edit your review instead."
+    ]
+   ]
+  },
+  "reviews.update": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "reviewId": "rev_2001"
+    },
+    "body": {
+     "rating": 4,
+     "title": "Fresh, a little small",
+     "text": "Updated after my second order.",
+     "photos": []
+    }
+   },
+   "res": {
+    "review": {
+     "id": "rev_2001",
+     "productId": "wild-grouper",
+     "author": "Priya S.",
+     "rating": 4,
+     "title": "Very fresh",
+     "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+     "photos": [
+      "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+     ],
+     "date": "2026-11-23T10:15:00+08:00",
+     "verified": true,
+     "helpful": 7,
+     "status": "published",
+     "reply": {
+      "text": "Thank you, Priya! Enjoy your meal.",
+      "at": "2026-11-23T10:15:00+08:00",
+      "by": "DailyMarket"
+     },
+     "comments": [
+      {
+       "id": "cmt_1795",
+       "author": "Mei L.",
+       "text": "Did you steam it whole?",
+       "at": "2026-11-23T10:15:00+08:00",
+       "staff": false
+      }
+     ],
+     "mine": true,
+     "votedHelpful": false
+    },
+    "summary": {
+     "count": 12,
+     "avg": 4.6,
+     "dist": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "5": 8
+     },
+     "withPhotos": 2
+    }
+   },
+   "errors": [
+    [
+     403,
+     "FORBIDDEN",
+     "You can only edit your own review."
+    ]
+   ]
+  },
+  "reviews.uploadPhoto": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "file (multipart)": "<image/jpeg|png|webp, max 5 MB>"
+    }
+   },
+   "status": 201,
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/reviews/tmp_93kd.jpg",
+    "width": 900,
+    "height": 900
+   }
+  },
+  "reviews.helpful": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "id": "rev_2001"
+    }
+   },
+   "res": {
+    "id": "rev_2001",
+    "helpful": 8,
+    "votedHelpful": true
+   },
+   "errors": [
+    [
+     409,
+     "ALREADY_VOTED",
+     "You already found this helpful."
+    ]
+   ]
+  },
+  "reviews.comment": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "rev_2001"
+    },
+    "body": {
+     "text": "Did you steam it whole?"
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "cmt_1795",
+    "author": "Mei L.",
+    "text": "Did you steam it whole?",
+    "at": "2026-11-23T10:15:00+08:00",
+    "staff": false
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Write a comment first."
+    ]
+   ]
+  },
+  "cart.get": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "postcode": "50480 (optional, for delivery estimate)"
+    }
+   },
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "cart.addItem": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "productId": "wild-grouper",
+     "variantId": "500g",
+     "qty": 2,
+     "cut": "Fillet",
+     "addons": [
+      "Vacuum Pack"
+     ]
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   },
+   "errors": [
+    [
+     422,
+     "OUT_OF_STOCK",
+     "Sorry, out of stock."
+    ],
+    [
+     422,
+     "MAX_QTY",
+     "You already have the maximum (10) of this item."
+    ]
+   ]
+  },
+  "cart.updateItem": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "key": "wild-grouper|500g|Fillet|Vacuum Pack"
+    },
+    "body": {
+     "qty": 3,
+     "variantId": "500g",
+     "cut": "Cutlet",
+     "addons": []
+    }
+   },
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   },
+   "errors": [
+    [
+     404,
+     "NOT_FOUND",
+     "That item is no longer in your cart."
+    ]
+   ]
+  },
+  "cart.removeItem": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "key": "wild-grouper|500g|Fillet|Vacuum Pack"
+    }
+   },
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "cart.selectItems": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "keys": [
+      "wild-grouper|500g|Fillet|Vacuum Pack"
+     ],
+     "selected": true,
+     "all": false
+    }
+   },
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "cart.clear": {
+   "auth": "shopper",
+   "req": {},
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [],
+    "coupon": null,
+    "totals": {
+     "itemCount": 0,
+     "subtotal": 0,
+     "discount": 0,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 0,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "wishlist.get": {
+   "auth": "customer",
+   "req": {},
+   "res": [
+    {
+     "id": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "price": 39,
+     "compareAt": 44,
+     "unitLabel": "500 g",
+     "pricePer100g": 7.8,
+     "inStock": true,
+     "isNew": false,
+     "rating": 4.8,
+     "reviewCount": 64,
+     "hasOptions": true
+    }
+   ]
+  },
+  "wishlist.toggle": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "productId": "wild-grouper"
+    },
+    "body": {
+     "saved": true
+    }
+   },
+   "res": {
+    "productId": "wild-grouper",
+    "saved": true
+   }
+  },
+  "promos.list": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "state": "active | used-up | expired (optional)"
+    }
+   },
+   "res": [
+    {
+     "code": "SAVE10",
+     "title": "10% Off. Weekly Saver",
+     "label": "10% off your basket",
+     "type": "percent",
+     "value": 10,
+     "min": 0,
+     "maxUses": 5,
+     "used": 3,
+     "remaining": 2,
+     "expiresAt": "2026-12-31",
+     "state": "active"
+    }
+   ]
+  },
+  "promos.apply": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "code": "SAVE10"
+    }
+   },
+   "res": {
+    "cart": {
+     "id": "cart_7f3a",
+     "lines": [
+      {
+       "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+       "productId": "wild-grouper",
+       "variantId": "500g",
+       "cut": "Fillet",
+       "addons": [
+        "Vacuum Pack"
+       ],
+       "qty": 2,
+       "selected": true,
+       "unitPrice": 45,
+       "optionsExtra": 6,
+       "lineTotal": 90,
+       "soldByWeight": true,
+       "estGrams": 1000,
+       "substitution": "similar | call | refund",
+       "promotion": null,
+       "stock": 12,
+       "product": {
+        "id": "wild-grouper",
+        "name": "Wild Grouper | Kerapu Liar",
+        "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+        "variantLabel": "500 g",
+        "maxQty": 10
+       }
+      }
+     ],
+     "coupon": "SAVE10",
+     "totals": {
+      "itemCount": 3,
+      "subtotal": 108.8,
+      "discount": 10.88,
+      "promotions": [
+       {
+        "id": "flash-shellfish",
+        "name": "Flash sale: 15% off shellfish",
+        "amount": 4.35
+       }
+      ],
+      "promoTotal": 4.35,
+      "shipping": 0,
+      "shippingSaved": 0,
+      "sst": 0.45,
+      "taxRate": 0.05,
+      "pointsUsed": 1200,
+      "pointsAmount": 12,
+      "walletAmount": 15,
+      "total": 67.02,
+      "weightHold": 7.67,
+      "pointsToEarn": 67,
+      "freeOver": 120,
+      "amountToFreeShipping": 0,
+      "currency": "MYR"
+     },
+     "updatedAt": "2026-11-23T10:15:00+08:00"
+    },
+    "promo": {
+     "code": "SAVE10",
+     "title": "10% Off. Weekly Saver",
+     "label": "10% off your basket",
+     "type": "percent",
+     "value": 10,
+     "min": 0,
+     "maxUses": 5,
+     "used": 3,
+     "remaining": 2,
+     "expiresAt": "2026-12-31",
+     "state": "active"
+    },
+    "message": "10% Off. Weekly Saver applied. Use 4 of 5."
+   },
+   "errors": [
+    [
+     404,
+     "PROMO_NOT_FOUND",
+     "That promo code is not valid."
+    ],
+    [
+     422,
+     "PROMO_EXPIRED",
+     "DEEPAVALI12 expired on 2026-11-10."
+    ],
+    [
+     422,
+     "PROMO_USED_UP",
+     "You have used WELCOME20 1/1 times — no uses left."
+    ],
+    [
+     422,
+     "PROMO_MIN_SPEND",
+     "Add RM12.00 more to use FRESH5."
+    ]
+   ]
+  },
+  "promos.remove": {
+   "auth": "shopper",
+   "req": {},
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "delivery.locations": {
+   "auth": "public",
+   "req": {
+    "query": {
+     "q": "mont"
+    }
+   },
+   "res": [
+    {
+     "name": "Mont Kiara",
+     "area": "Kuala Lumpur",
+     "postcode": "50480",
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     },
+     "available": true
+    }
+   ]
+  },
+  "delivery.setLocation": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "name": "Mont Kiara",
+     "area": "Kuala Lumpur",
+     "postcode": "50480"
+    }
+   },
+   "res": {
+    "name": "Mont Kiara",
+    "postcode": "50480",
+    "zone": {
+     "id": "A",
+     "name": "KL City Centre"
+    },
+    "standardFee": 8
+   },
+   "errors": [
+    [
+     422,
+     "OUT_OF_AREA",
+     "Sorry, we are not available at this location yet."
+    ]
+   ]
+  },
+  "delivery.quote": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "postcode": "50480"
+    }
+   },
+   "res": {
+    "postcode": "50480",
+    "zone": {
+     "id": "A",
+     "name": "KL City Centre"
+    },
+    "methods": [
+     {
+      "id": "standard",
+      "label": "Normal Delivery",
+      "group": "delivery",
+      "fee": 8,
+      "available": true,
+      "freeOver": 120,
+      "note": "Arrives Tue 24 Nov, 9 am – 6 pm"
+     },
+     {
+      "id": "express",
+      "label": "Express Delivery",
+      "group": "delivery",
+      "fee": 18,
+      "available": true,
+      "freeOver": null,
+      "note": "Arrives today, within 4 hours"
+     },
+     {
+      "id": "pickup",
+      "label": "Self Pickup",
+      "group": "collect",
+      "fee": 0,
+      "available": true,
+      "freeOver": 120,
+      "note": "DailyMart Ara Damansara"
+     }
+    ]
+   },
+   "errors": [
+    [
+     422,
+     "OUT_OF_AREA",
+     "We don't deliver to 99999 yet."
+    ]
+   ]
+  },
+  "delivery.calendar": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "postcode": "50480",
+     "method": "scheduled | special",
+     "month": "2026-11"
+    }
+   },
+   "res": {
+    "firstBookable": "2026-11-24",
+    "lastBookable": "2027-01-07",
+    "days": [
+     {
+      "date": "2026-11-24",
+      "state": "available",
+      "reason": "Available"
+     },
+     {
+      "date": "2026-12-25",
+      "state": "holiday",
+      "reason": "Christmas Day"
+     },
+     {
+      "date": "2026-11-29",
+      "state": "full",
+      "reason": "Fully booked"
+     }
+    ]
+   }
+  },
+  "delivery.slots": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "postcode": "50480",
+     "method": "scheduled",
+     "date": "2026-11-25"
+    }
+   },
+   "res": [
+    {
+     "slot": "Morning (9 am – 1 pm)",
+     "state": "available"
+    },
+    {
+     "slot": "Afternoon (1 pm – 6 pm)",
+     "state": "full"
+    }
+   ]
+  },
+  "delivery.pickupStores": {
+   "auth": "public",
+   "req": {},
+   "res": {
+    "stores": [
+     {
+      "id": "ara-damansara",
+      "name": "DailyMart Ara Damansara",
+      "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+      "hours": "Mon – Sun, 10am – 8pm"
+     }
+    ],
+    "slots": [
+     "10am – 12pm",
+     "12pm – 2pm"
+    ],
+    "dates": [
+     "2026-11-24",
+     "2026-11-25"
+    ]
+   }
+  },
+  "checkout.validate": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "fulfilment": {
+      "type": "delivery",
+      "method": "scheduled",
+      "date": "2026-11-25",
+      "slot": "Morning (9 am – 1 pm)",
+      "addressId": "home",
+      "handling": [],
+      "notes": ""
+     },
+     "contact": {
+      "fullName": "John Daily",
+      "email": "dailymart@gmail.com",
+      "phone": "0102486720"
+     },
+     "note": "Call me at the lobby"
+    }
+   },
+   "res": {
+    "valid": true,
+    "cart": {
+     "id": "cart_7f3a",
+     "lines": [
+      {
+       "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+       "productId": "wild-grouper",
+       "variantId": "500g",
+       "cut": "Fillet",
+       "addons": [
+        "Vacuum Pack"
+       ],
+       "qty": 2,
+       "selected": true,
+       "unitPrice": 45,
+       "optionsExtra": 6,
+       "lineTotal": 90,
+       "soldByWeight": true,
+       "estGrams": 1000,
+       "substitution": "similar | call | refund",
+       "promotion": null,
+       "stock": 12,
+       "product": {
+        "id": "wild-grouper",
+        "name": "Wild Grouper | Kerapu Liar",
+        "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+        "variantLabel": "500 g",
+        "maxQty": 10
+       }
+      }
+     ],
+     "coupon": "SAVE10",
+     "totals": {
+      "itemCount": 3,
+      "subtotal": 108.8,
+      "discount": 10.88,
+      "promotions": [
+       {
+        "id": "flash-shellfish",
+        "name": "Flash sale: 15% off shellfish",
+        "amount": 4.35
+       }
+      ],
+      "promoTotal": 4.35,
+      "shipping": 0,
+      "shippingSaved": 0,
+      "sst": 0.45,
+      "taxRate": 0.05,
+      "pointsUsed": 1200,
+      "pointsAmount": 12,
+      "walletAmount": 15,
+      "total": 67.02,
+      "weightHold": 7.67,
+      "pointsToEarn": 67,
+      "freeOver": 120,
+      "amountToFreeShipping": 0,
+      "currency": "MYR"
+     },
+     "updatedAt": "2026-11-23T10:15:00+08:00"
+    },
+    "fulfilment": {
+     "type": "delivery",
+     "method": "scheduled",
+     "date": "2026-11-25",
+     "slot": "Morning (9 am – 1 pm)",
+     "address": {
+      "id": "home",
+      "label": "My Home",
+      "fullName": "John Daily",
+      "phone": "0102486720",
+      "line1": "D10, Daily Residences",
+      "line2": "Jalan Sri Daily 1",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "postcode": "50480",
+      "preferred": true,
+      "zone": {
+       "id": "A",
+       "name": "KL City Centre"
+      }
+     },
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     },
+     "handling": [],
+     "notes": "",
+     "note": "Call me at the lobby"
+    }
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Postcode must be 5 digits."
+    ],
+    [
+     422,
+     "SLOT_FULL",
+     "Choose an available time slot for Scheduled Delivery."
+    ]
+   ]
+  },
+  "orders.create": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "fulfilment": {
+      "type": "delivery",
+      "method": "scheduled",
+      "date": "2026-11-25",
+      "slot": "Morning (9 am – 1 pm)",
+      "addressId": "home",
+      "address": {
+       "label": "My Home",
+       "fullName": "John Daily",
+       "phone": "0102486720",
+       "line1": "D10, Daily Residences",
+       "line2": "Jalan Sri Daily 1",
+       "city": "Kuala Lumpur",
+       "state": "Kuala Lumpur",
+       "postcode": "50480",
+       "preferred": true
+      }
+     },
+     "contact": {
+      "fullName": "John Daily",
+      "email": "dailymart@gmail.com",
+      "phone": "0102486720"
+     },
+     "note": "",
+     "coupon": "SAVE10",
+     "lineKeys": [
+      "wild-grouper|500g|Fillet|Vacuum Pack"
+     ],
+     "substitutionDefault": "similar",
+     "payment": {
+      "type": "fpx",
+      "bank": "Maybank2u"
+     },
+     "usePoints": true,
+     "useWallet": true,
+     "einvoice": {
+      "name": "Daily Trading Sdn Bhd",
+      "tin": "C1234567890",
+      "idNo": "202301012345",
+      "email": "accounts@daily.com.my",
+      "address": "D10, Daily Residences, 50480 KL",
+      "saveProfile": true
+     },
+     "consent": {
+      "pdpa": true,
+      "marketing": false
+     },
+     "idempotencyKey": "a3f1c2e4-uuid"
+    }
+   },
+   "status": 201,
+   "res": {
+    "order": {
+     "id": "DM-888805",
+     "status": "in_transit",
+     "statusLabel": "Out for delivery",
+     "customerStatus": "shipping",
+     "payment": {
+      "status": "paid",
+      "method": "iPay88 · Online Banking",
+      "paidAt": "2026-11-23T10:15:00+08:00"
+     },
+     "createdAt": "2026-11-23T10:15:00+08:00",
+     "items": [
+      {
+       "productId": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variant": "500 g",
+       "cut": "Fillet",
+       "addons": [
+        "Vacuum Pack"
+       ],
+       "qty": 2,
+       "unitPrice": 45,
+       "unitExtra": 6,
+       "lineTotal": 90,
+       "weighed": true,
+       "estGrams": 1000,
+       "actualGrams": 960,
+       "substitution": "similar",
+       "outcome": "as-ordered | substituted | unavailable",
+       "substituteName": "",
+       "finalTotal": 86.4
+      }
+     ],
+     "totals": {
+      "itemCount": 3,
+      "subtotal": 108.8,
+      "discount": 10.88,
+      "promotions": [
+       {
+        "id": "flash-shellfish",
+        "name": "Flash sale: 15% off shellfish",
+        "amount": 4.35
+       }
+      ],
+      "promoTotal": 4.35,
+      "shipping": 10,
+      "shippingSaved": 0,
+      "sst": 0.45,
+      "taxRate": 0.05,
+      "pointsUsed": 1200,
+      "pointsAmount": 12,
+      "walletAmount": 15,
+      "total": 67.02,
+      "weightHold": 7.67,
+      "pointsToEarn": 67,
+      "freeOver": 120,
+      "amountToFreeShipping": 0,
+      "currency": "MYR"
+     },
+     "coupon": "SAVE10",
+     "fulfilment": {
+      "type": "delivery",
+      "method": "scheduled",
+      "date": "2026-11-25",
+      "slot": "Morning (9 am – 1 pm)",
+      "address": {
+       "id": "home",
+       "label": "My Home",
+       "fullName": "John Daily",
+       "phone": "0102486720",
+       "line1": "D10, Daily Residences",
+       "line2": "Jalan Sri Daily 1",
+       "city": "Kuala Lumpur",
+       "state": "Kuala Lumpur",
+       "postcode": "50480",
+       "preferred": true,
+       "zone": {
+        "id": "A",
+        "name": "KL City Centre"
+       }
+      },
+      "zone": {
+       "id": "A",
+       "name": "KL City Centre"
+      },
+      "handling": [],
+      "notes": "",
+      "note": "Call me at the lobby"
+     },
+     "contact": {
+      "fullName": "John Daily",
+      "email": "dailymart@gmail.com",
+      "phone": "0102486720"
+     },
+     "tracking": {
+      "number": "DMX00888805",
+      "carrier": "DailyMarket Fleet",
+      "driver": {
+       "name": "Ahmad Faizal",
+       "phone": "012-338 4471",
+       "vehicle": "Van · VKL 4821",
+       "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+      },
+      "collectionCode": null
+     },
+     "canCancel": false,
+     "refund": null,
+     "paymentMethod": {
+      "type": "fpx",
+      "bank": "Maybank2u"
+     },
+     "hold": 7.67,
+     "holdReleased": false,
+     "pointsToEarn": 67,
+     "pointsCredited": 0,
+     "einvoice": {
+      "name": "Daily Trading Sdn Bhd",
+      "tin": "C1234567890",
+      "idNo": "202301012345",
+      "email": "accounts@daily.com.my",
+      "address": "D10, Daily Residences, 50480 KL",
+      "status": "requested | issued",
+      "uin": "LHDN-1795466123",
+      "issuedAt": null
+     },
+     "adjustments": [
+      {
+       "at": "2026-11-23T10:15:00+08:00",
+       "amount": -3.6,
+       "by": "Kumar S.",
+       "note": "Weighed / items changed: refund",
+       "charged": 0
+      }
+     ],
+     "refunds": [
+      {
+       "id": "RF-466123",
+       "amount": 3.6,
+       "to": "original | wallet",
+       "reason": "Weight / item adjustment",
+       "at": "2026-11-23T10:15:00+08:00",
+       "status": "processing | completed"
+      }
+     ],
+     "notes": [
+      {
+       "text": "Customer asked for extra ice.",
+       "by": "Mei Ling",
+       "at": "2026-11-23T10:15:00+08:00"
+      }
+     ],
+     "consent": {
+      "pdpa": true,
+      "marketing": false
+     },
+     "history": [
+      {
+       "status": "ordered",
+       "at": "2026-11-23T08:02:00+08:00",
+       "by": "customer"
+      },
+      {
+       "status": "confirmed",
+       "at": "2026-11-23T08:20:00+08:00",
+       "by": "staff"
+      },
+      {
+       "status": "packed",
+       "at": "2026-11-23T09:05:00+08:00",
+       "by": "staff"
+      },
+      {
+       "status": "in_transit",
+       "at": "2026-11-23T09:40:00+08:00",
+       "by": "staff"
+      }
+     ]
+    },
+    "payment": {
+     "next": "redirect",
+     "url": "https://payment.ipay88.com.my/epayment/entry.asp",
+     "formFields": {
+      "MerchantCode": "M0000",
+      "RefNo": "DM-888801",
+      "Amount": "97.92",
+      "Currency": "MYR",
+      "Signature": "<sha256>"
+     }
+    }
+   },
+   "errors": [
+    [
+     400,
+     "CONSENT_REQUIRED",
+     "Please agree to the Terms and Privacy policy to place your order."
+    ],
+    [
+     400,
+     "EINVOICE_INVALID",
+     "Tax ID (TIN) looks wrong."
+    ],
+    [
+     422,
+     "PRICE_CHANGED",
+     "Prices changed since you added these items. Please review your cart."
+    ],
+    [
+     422,
+     "OUT_OF_STOCK",
+     "Wild Grouper (500 g): only 1 left. Update your cart."
+    ],
+    [
+     422,
+     "COD_LIMIT",
+     "Cash on delivery is for orders up to RM300."
+    ],
+    [
+     403,
+     "CUSTOMER_BLOCKED",
+     "Ordering is paused on this account. Please contact us."
+    ]
+   ]
+  },
+  "payments.start": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "orderId": "DM-888801",
+     "method": "fpx | card | grabpay | tng"
+    }
+   },
+   "res": {
+    "url": "https://payment.ipay88.com.my/epayment/entry.asp",
+    "formFields": {
+     "MerchantCode": "M0000",
+     "RefNo": "DM-888801",
+     "Amount": "97.92",
+     "Signature": "<sha256>"
+    }
+   }
+  },
+  "payments.update": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "id": "DM-888801"
+    },
+    "body": {
+     "status": "paid | unpaid",
+     "transactionId": "T123456789",
+     "signature": "<iPay88 response signature>"
+    }
+   },
+   "res": {
+    "orderId": "DM-888801",
+    "payment": {
+     "status": "paid",
+     "paidAt": "2026-11-23T10:15:00+08:00"
+    }
+   }
+  },
+  "account.me": {
+   "auth": "customer",
+   "req": {},
+   "res": {
+    "id": "usr_1001",
+    "name": "John Daily",
+    "email": "dailymart@gmail.com",
+    "phone": "0102486720",
+    "lang": "en",
+    "createdAt": "2026-01-12T09:00:00+08:00",
+    "preferredAddressId": "home",
+    "location": {
+     "name": "Mont Kiara",
+     "postcode": "50480"
+    }
+   }
+  },
+  "account.update": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720",
+     "currentPassword": "******** (only when changing password)",
+     "password": "********"
+    }
+   },
+   "res": {
+    "id": "usr_1001",
+    "name": "John Daily",
+    "email": "dailymart@gmail.com",
+    "phone": "0102486720",
+    "lang": "en",
+    "createdAt": "2026-01-12T09:00:00+08:00"
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Enter a valid email address"
+    ],
+    [
+     403,
+     "WRONG_PASSWORD",
+     "Current password is incorrect"
+    ],
+    [
+     409,
+     "EMAIL_TAKEN",
+     "That e-mail is already registered"
+    ]
+   ]
+  },
+  "account.addresses": {
+   "auth": "customer",
+   "req": {},
+   "res": [
+    {
+     "id": "home",
+     "label": "My Home",
+     "fullName": "John Daily",
+     "phone": "0102486720",
+     "line1": "D10, Daily Residences",
+     "line2": "Jalan Sri Daily 1",
+     "city": "Kuala Lumpur",
+     "state": "Kuala Lumpur",
+     "postcode": "50480",
+     "preferred": true,
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     }
+    }
+   ]
+  },
+  "account.saveAddress": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "home (or \"new\" to create)"
+    },
+    "body": {
+     "label": "My Home",
+     "fullName": "John Daily",
+     "phone": "0102486720",
+     "line1": "D10, Daily Residences",
+     "line2": "Jalan Sri Daily 1",
+     "city": "Kuala Lumpur",
+     "state": "Kuala Lumpur",
+     "postcode": "50480",
+     "preferred": true
+    }
+   },
+   "res": {
+    "id": "home",
+    "label": "My Home",
+    "fullName": "John Daily",
+    "phone": "0102486720",
+    "line1": "D10, Daily Residences",
+    "line2": "Jalan Sri Daily 1",
+    "city": "Kuala Lumpur",
+    "state": "Kuala Lumpur",
+    "postcode": "50480",
+    "preferred": true,
+    "zone": {
+     "id": "A",
+     "name": "KL City Centre"
+    }
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Postcode should be 5 digits"
+    ],
+    [
+     409,
+     "LABEL_TAKEN",
+     "You already have an address called “My Home”"
+    ]
+   ]
+  },
+  "account.deleteAddress": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "office"
+    }
+   },
+   "res": {
+    "deleted": "office",
+    "preferredAddressId": "home"
+   }
+  },
+  "orders.mine": {
+   "auth": "customer",
+   "req": {
+    "query": {
+     "status": "processing | unpaid | shipping | delivered | canceled (optional)",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "DM-888801",
+     "createdAt": "2026-11-23T10:15:00+08:00",
+     "status": "delivered",
+     "customerStatus": "delivered",
+     "payment": {
+      "status": "paid"
+     },
+     "itemCount": 3,
+     "total": 84.9,
+     "deliveredAt": "2026-11-15T15:20:00+08:00"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 5
+   }
+  },
+  "orders.get": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "DM-888801"
+    }
+   },
+   "res": {
+    "id": "DM-888805",
+    "status": "in_transit",
+    "statusLabel": "Out for delivery",
+    "customerStatus": "shipping",
+    "payment": {
+     "status": "paid",
+     "method": "iPay88 · Online Banking",
+     "paidAt": "2026-11-23T10:15:00+08:00"
+    },
+    "createdAt": "2026-11-23T10:15:00+08:00",
+    "items": [
+     {
+      "productId": "wild-grouper",
+      "name": "Wild Grouper | Kerapu Liar",
+      "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+      "variant": "500 g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "unitPrice": 45,
+      "unitExtra": 6,
+      "lineTotal": 90,
+      "weighed": true,
+      "estGrams": 1000,
+      "actualGrams": 960,
+      "substitution": "similar",
+      "outcome": "as-ordered | substituted | unavailable",
+      "substituteName": "",
+      "finalTotal": 86.4
+     }
+    ],
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 10,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "coupon": "SAVE10",
+    "fulfilment": {
+     "type": "delivery",
+     "method": "scheduled",
+     "date": "2026-11-25",
+     "slot": "Morning (9 am – 1 pm)",
+     "address": {
+      "id": "home",
+      "label": "My Home",
+      "fullName": "John Daily",
+      "phone": "0102486720",
+      "line1": "D10, Daily Residences",
+      "line2": "Jalan Sri Daily 1",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "postcode": "50480",
+      "preferred": true,
+      "zone": {
+       "id": "A",
+       "name": "KL City Centre"
+      }
+     },
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     },
+     "handling": [],
+     "notes": "",
+     "note": "Call me at the lobby"
+    },
+    "contact": {
+     "fullName": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720"
+    },
+    "tracking": {
+     "number": "DMX00888805",
+     "carrier": "DailyMarket Fleet",
+     "driver": {
+      "name": "Ahmad Faizal",
+      "phone": "012-338 4471",
+      "vehicle": "Van · VKL 4821",
+      "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+     },
+     "collectionCode": null
+    },
+    "canCancel": false,
+    "refund": null,
+    "paymentMethod": {
+     "type": "fpx",
+     "bank": "Maybank2u"
+    },
+    "hold": 7.67,
+    "holdReleased": false,
+    "pointsToEarn": 67,
+    "pointsCredited": 0,
+    "einvoice": {
+     "name": "Daily Trading Sdn Bhd",
+     "tin": "C1234567890",
+     "idNo": "202301012345",
+     "email": "accounts@daily.com.my",
+     "address": "D10, Daily Residences, 50480 KL",
+     "status": "requested | issued",
+     "uin": "LHDN-1795466123",
+     "issuedAt": null
+    },
+    "adjustments": [
+     {
+      "at": "2026-11-23T10:15:00+08:00",
+      "amount": -3.6,
+      "by": "Kumar S.",
+      "note": "Weighed / items changed: refund",
+      "charged": 0
+     }
+    ],
+    "refunds": [
+     {
+      "id": "RF-466123",
+      "amount": 3.6,
+      "to": "original | wallet",
+      "reason": "Weight / item adjustment",
+      "at": "2026-11-23T10:15:00+08:00",
+      "status": "processing | completed"
+     }
+    ],
+    "notes": [
+     {
+      "text": "Customer asked for extra ice.",
+      "by": "Mei Ling",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ],
+    "consent": {
+     "pdpa": true,
+     "marketing": false
+    },
+    "history": [
+     {
+      "status": "ordered",
+      "at": "2026-11-23T08:02:00+08:00",
+      "by": "customer"
+     },
+     {
+      "status": "confirmed",
+      "at": "2026-11-23T08:20:00+08:00",
+      "by": "staff"
+     },
+     {
+      "status": "packed",
+      "at": "2026-11-23T09:05:00+08:00",
+      "by": "staff"
+     },
+     {
+      "status": "in_transit",
+      "at": "2026-11-23T09:40:00+08:00",
+      "by": "staff"
+     }
+    ]
+   },
+   "errors": [
+    [
+     404,
+     "NOT_FOUND",
+     "Order not found"
+    ]
+   ]
+  },
+  "orders.reorder": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "DM-888801"
+    }
+   },
+   "res": {
+    "added": 2,
+    "skipped": [
+     {
+      "productId": "red-snapper",
+      "reason": "OUT_OF_STOCK"
+     }
+    ],
+    "cart": {
+     "id": "cart_7f3a",
+     "lines": [
+      {
+       "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+       "productId": "wild-grouper",
+       "variantId": "500g",
+       "cut": "Fillet",
+       "addons": [
+        "Vacuum Pack"
+       ],
+       "qty": 2,
+       "selected": true,
+       "unitPrice": 45,
+       "optionsExtra": 6,
+       "lineTotal": 90,
+       "soldByWeight": true,
+       "estGrams": 1000,
+       "substitution": "similar | call | refund",
+       "promotion": null,
+       "stock": 12,
+       "product": {
+        "id": "wild-grouper",
+        "name": "Wild Grouper | Kerapu Liar",
+        "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+        "variantLabel": "500 g",
+        "maxQty": 10
+       }
+      }
+     ],
+     "coupon": "SAVE10",
+     "totals": {
+      "itemCount": 3,
+      "subtotal": 108.8,
+      "discount": 10.88,
+      "promotions": [
+       {
+        "id": "flash-shellfish",
+        "name": "Flash sale: 15% off shellfish",
+        "amount": 4.35
+       }
+      ],
+      "promoTotal": 4.35,
+      "shipping": 0,
+      "shippingSaved": 0,
+      "sst": 0.45,
+      "taxRate": 0.05,
+      "pointsUsed": 1200,
+      "pointsAmount": 12,
+      "walletAmount": 15,
+      "total": 67.02,
+      "weightHold": 7.67,
+      "pointsToEarn": 67,
+      "freeOver": 120,
+      "amountToFreeShipping": 0,
+      "currency": "MYR"
+     },
+     "updatedAt": "2026-11-23T10:15:00+08:00"
+    }
+   }
+  },
+  "orders.track": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    },
+    "query": {
+     "contact": "dailymart@gmail.com or 0102486720 (required for guests; logged-in owners can omit)"
+    }
+   },
+   "res": {
+    "orderId": "DM-888805",
+    "status": "in_transit",
+    "fulfilmentType": "delivery",
+    "estimate": {
+     "title": "Arriving today",
+     "date": "2026-11-23",
+     "window": "9 am – 1 pm"
+    },
+    "steps": [
+     {
+      "id": "ordered",
+      "label": "Order placed",
+      "done": true,
+      "at": "2026-11-23T08:02:00+08:00"
+     },
+     {
+      "id": "confirmed",
+      "label": "Confirmed",
+      "done": true,
+      "at": "2026-11-23T08:20:00+08:00"
+     },
+     {
+      "id": "packed",
+      "label": "Packed",
+      "done": true,
+      "at": "2026-11-23T09:05:00+08:00"
+     },
+     {
+      "id": "in_transit",
+      "label": "Out for delivery",
+      "done": true,
+      "current": true,
+      "at": "2026-11-23T09:40:00+08:00"
+     },
+     {
+      "id": "delivered",
+      "label": "Delivered",
+      "done": false,
+      "at": null
+     }
+    ],
+    "tracking": {
+     "number": "DMX00888805",
+     "carrier": "DailyMarket Fleet",
+     "driver": {
+      "name": "Ahmad Faizal",
+      "phone": "012-338 4471",
+      "vehicle": "Van · VKL 4821",
+      "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+     },
+     "collectionCode": null
+    },
+    "live": {
+     "lat": 3.1706,
+     "lng": 101.6542,
+     "distanceKm": 2.4,
+     "etaMinutes": 10,
+     "updatedAt": "2026-11-23T10:15:00+08:00"
+    },
+    "events": [
+     {
+      "status": "in_transit",
+      "title": "Out for delivery",
+      "text": "Ahmad Faizal (Van · VKL 4821) is on the way.",
+      "at": "2026-11-23T09:40:00+08:00"
+     },
+     {
+      "status": "packed",
+      "title": "Packed",
+      "text": "Your items were cut, cleaned and packed at DailyMart Mont Kiara.",
+      "at": "2026-11-23T09:05:00+08:00"
+     }
+    ],
+    "canCancel": false,
+    "help": {
+     "whatsapp": "https://wa.me/60123456789",
+     "phone": "+60 3-1234 5678"
+    }
+   },
+   "errors": [
+    [
+     404,
+     "NOT_FOUND",
+     "We couldn't find order DM-888805. Check the number in your confirmation e-mail."
+    ],
+    [
+     403,
+     "CONTACT_MISMATCH",
+     "The e-mail or mobile number doesn't match this order."
+    ]
+   ]
+  },
+  "orders.cancel": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "DM-888802"
+    },
+    "body": {
+     "reason": "Ordered by mistake | Want to change items or size | Delivery time doesn't suit me | Found a better price | Other"
+    }
+   },
+   "res": {
+    "order": {
+     "id": "DM-888802",
+     "status": "canceled",
+     "statusLabel": "Canceled",
+     "customerStatus": "shipping",
+     "payment": {
+      "status": "paid",
+      "method": "iPay88 · Online Banking",
+      "paidAt": "2026-11-23T10:15:00+08:00"
+     },
+     "createdAt": "2026-11-23T10:15:00+08:00",
+     "items": [
+      {
+       "productId": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variant": "500 g",
+       "cut": "Fillet",
+       "addons": [
+        "Vacuum Pack"
+       ],
+       "qty": 2,
+       "unitPrice": 45,
+       "unitExtra": 6,
+       "lineTotal": 90,
+       "weighed": true,
+       "estGrams": 1000,
+       "actualGrams": 960,
+       "substitution": "similar",
+       "outcome": "as-ordered | substituted | unavailable",
+       "substituteName": "",
+       "finalTotal": 86.4
+      }
+     ],
+     "totals": {
+      "itemCount": 3,
+      "subtotal": 108.8,
+      "discount": 10.88,
+      "promotions": [
+       {
+        "id": "flash-shellfish",
+        "name": "Flash sale: 15% off shellfish",
+        "amount": 4.35
+       }
+      ],
+      "promoTotal": 4.35,
+      "shipping": 10,
+      "shippingSaved": 0,
+      "sst": 0.45,
+      "taxRate": 0.05,
+      "pointsUsed": 1200,
+      "pointsAmount": 12,
+      "walletAmount": 15,
+      "total": 67.02,
+      "weightHold": 7.67,
+      "pointsToEarn": 67,
+      "freeOver": 120,
+      "amountToFreeShipping": 0,
+      "currency": "MYR"
+     },
+     "coupon": "SAVE10",
+     "fulfilment": {
+      "type": "delivery",
+      "method": "scheduled",
+      "date": "2026-11-25",
+      "slot": "Morning (9 am – 1 pm)",
+      "address": {
+       "id": "home",
+       "label": "My Home",
+       "fullName": "John Daily",
+       "phone": "0102486720",
+       "line1": "D10, Daily Residences",
+       "line2": "Jalan Sri Daily 1",
+       "city": "Kuala Lumpur",
+       "state": "Kuala Lumpur",
+       "postcode": "50480",
+       "preferred": true,
+       "zone": {
+        "id": "A",
+        "name": "KL City Centre"
+       }
+      },
+      "zone": {
+       "id": "A",
+       "name": "KL City Centre"
+      },
+      "handling": [],
+      "notes": "",
+      "note": "Call me at the lobby"
+     },
+     "contact": {
+      "fullName": "John Daily",
+      "email": "dailymart@gmail.com",
+      "phone": "0102486720"
+     },
+     "tracking": {
+      "number": "DMX00888805",
+      "carrier": "DailyMarket Fleet",
+      "driver": {
+       "name": "Ahmad Faizal",
+       "phone": "012-338 4471",
+       "vehicle": "Van · VKL 4821",
+       "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+      },
+      "collectionCode": null
+     },
+     "canCancel": false,
+     "refund": {
+      "status": "pending",
+      "amount": 97.92,
+      "method": "Original payment method",
+      "requestedAt": "2026-11-23T10:15:00+08:00"
+     },
+     "paymentMethod": {
+      "type": "fpx",
+      "bank": "Maybank2u"
+     },
+     "hold": 7.67,
+     "holdReleased": false,
+     "pointsToEarn": 67,
+     "pointsCredited": 0,
+     "einvoice": {
+      "name": "Daily Trading Sdn Bhd",
+      "tin": "C1234567890",
+      "idNo": "202301012345",
+      "email": "accounts@daily.com.my",
+      "address": "D10, Daily Residences, 50480 KL",
+      "status": "requested | issued",
+      "uin": "LHDN-1795466123",
+      "issuedAt": null
+     },
+     "adjustments": [
+      {
+       "at": "2026-11-23T10:15:00+08:00",
+       "amount": -3.6,
+       "by": "Kumar S.",
+       "note": "Weighed / items changed: refund",
+       "charged": 0
+      }
+     ],
+     "refunds": [
+      {
+       "id": "RF-466123",
+       "amount": 3.6,
+       "to": "original | wallet",
+       "reason": "Weight / item adjustment",
+       "at": "2026-11-23T10:15:00+08:00",
+       "status": "processing | completed"
+      }
+     ],
+     "notes": [
+      {
+       "text": "Customer asked for extra ice.",
+       "by": "Mei Ling",
+       "at": "2026-11-23T10:15:00+08:00"
+      }
+     ],
+     "consent": {
+      "pdpa": true,
+      "marketing": false
+     },
+     "history": [
+      {
+       "status": "ordered",
+       "at": "2026-11-23T08:02:00+08:00",
+       "by": "customer"
+      },
+      {
+       "status": "confirmed",
+       "at": "2026-11-23T08:20:00+08:00",
+       "by": "staff"
+      },
+      {
+       "status": "canceled",
+       "at": "2026-11-23T10:15:00+08:00",
+       "by": "customer",
+       "note": "Ordered by mistake"
+      }
+     ]
+    },
+    "refund": {
+     "status": "pending",
+     "amount": 97.92,
+     "method": "Original payment method",
+     "requestedAt": "2026-11-23T10:15:00+08:00"
+    },
+    "message": "Order DM-888802 canceled. Your refund of RM97.92 is on its way (3–7 working days)."
+   },
+   "errors": [
+    [
+     409,
+     "CANNOT_CANCEL",
+     "This order is already packed, so it can't be canceled online. Please contact us."
+    ]
+   ]
+  },
+  "orders.receipt": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "DM-888801"
+    },
+    "query": {
+     "format": "pdf"
+    }
+   },
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/receipts/DM-888801.pdf",
+    "expiresAt": "2026-11-23T11:15:00+08:00"
+   }
+  },
+  "contact.send": {
+   "auth": "public",
+   "req": {
+    "body": {
+     "name": "Aina",
+     "email": "aina@example.com",
+     "message": "Do you deliver to Cyberjaya on Sundays?"
+    }
+   },
+   "status": 202,
+   "res": {
+    "ticketId": "CS-20261123-0042"
+   }
+  },
+  "admin.dashboard": {
+   "auth": "admin",
+   "req": {},
+   "res": {
+    "ordersToday": 5,
+    "revenue7d": 628.8,
+    "lowStock": 2,
+    "openClaims": 1,
+    "activeCoupons": 6,
+    "stages": [
+     {
+      "id": "ordered",
+      "count": 3,
+      "lagging": 2
+     },
+     {
+      "id": "confirmed",
+      "count": 3,
+      "lagging": 1
+     }
+    ]
+   }
+  },
+  "cart.substitution": {
+   "auth": "shopper",
+   "req": {
+    "params": {
+     "key": "wild-grouper|500g|Fillet|Vacuum Pack"
+    },
+    "body": {
+     "substitution": "similar | call | refund"
+    }
+   },
+   "res": {
+    "id": "cart_7f3a",
+    "lines": [
+     {
+      "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+      "productId": "wild-grouper",
+      "variantId": "500g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "selected": true,
+      "unitPrice": 45,
+      "optionsExtra": 6,
+      "lineTotal": 90,
+      "soldByWeight": true,
+      "estGrams": 1000,
+      "substitution": "similar | call | refund",
+      "promotion": null,
+      "stock": 12,
+      "product": {
+       "id": "wild-grouper",
+       "name": "Wild Grouper | Kerapu Liar",
+       "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+       "variantLabel": "500 g",
+       "maxQty": 10
+      }
+     }
+    ],
+    "coupon": "SAVE10",
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "cart.subDefault": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "substitution": "similar | call | refund"
+    }
+   },
+   "res": {
+    "substitutionDefault": "similar"
+   }
+  },
+  "checkout.applyRewards": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "usePoints": true,
+     "useWallet": true
+    }
+   },
+   "res": {
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 0,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "points": {
+     "balance": 1240,
+     "usable": 1200
+    },
+    "wallet": {
+     "balance": 15
+    }
+   },
+   "errors": [
+    [
+     422,
+     "POINTS_TOO_FEW",
+     "You can use points from 500."
+    ]
+   ]
+  },
+  "payments.methods": {
+   "auth": "shopper",
+   "req": {
+    "query": {
+     "total": 67.02,
+     "fulfilment": "delivery"
+    }
+   },
+   "res": {
+    "fpxBanks": [
+     "Maybank2u",
+     "CIMB Clicks",
+     "Public Bank"
+    ],
+    "cards": [
+     {
+      "id": "card_1",
+      "brand": "Visa",
+      "last4": "4242",
+      "exp": "08/28"
+     }
+    ],
+    "eWallets": [
+     {
+      "id": "tng",
+      "label": "Touch 'n Go eWallet"
+     },
+     {
+      "id": "grabpay",
+      "label": "GrabPay"
+     }
+    ],
+    "cod": {
+     "available": true,
+     "max": 300
+    }
+   }
+  },
+  "stock.notify": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "red-snapper"
+    },
+    "body": {
+     "channels": [
+      "email",
+      "push"
+     ]
+    }
+   },
+   "status": 201,
+   "res": {
+    "productId": "red-snapper",
+    "subscribed": true
+   }
+  },
+  "stock.unnotify": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "red-snapper"
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "catalog.promotions": {
+   "auth": "public",
+   "req": {},
+   "res": [
+    {
+     "id": "flash-shellfish",
+     "name": "Flash sale: 15% off shellfish",
+     "type": "percent",
+     "category": "shellfish",
+     "productIds": [],
+     "value": 15,
+     "endsAt": "2026-11-26",
+     "badge": "-15% Flash"
+    },
+    {
+     "id": "bogo-kembung",
+     "name": "Buy 2 Kembung, get 1 free",
+     "type": "bxgy",
+     "productIds": [
+      "kembung"
+     ],
+     "buy": 2,
+     "get": 1,
+     "badge": "Buy 2 get 1"
+    }
+   ]
+  },
+  "content.faq": {
+   "auth": "public",
+   "req": {},
+   "res": [
+    {
+     "q": "Why is my final price different?",
+     "a": "Fresh items are weighed when packed; you only pay for the actual weight."
+    }
+   ]
+  },
+  "content.page": {
+   "auth": "public",
+   "req": {
+    "params": {
+     "slug": "privacy | terms | refunds | delivery"
+    }
+   },
+   "res": {
+    "slug": "privacy",
+    "title": "Privacy policy (PDPA)",
+    "body": "DailyMarket Sdn Bhd respects your privacy…",
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "notifications.list": {
+   "auth": "customer",
+   "req": {
+    "query": {
+     "unread": "true (optional)",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "nt_1",
+     "type": "order | promo | stock",
+     "title": "Out for delivery",
+     "body": "Order DM-888805 is on the way.",
+     "link": "#/account/orders/DM-888805",
+     "orderId": "DM-888805",
+     "at": "2026-11-23T10:15:00+08:00",
+     "read": false,
+     "channels": [
+      "push",
+      "whatsapp"
+     ]
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 3,
+    "unread": 2
+   }
+  },
+  "notifications.read": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "ids": [
+      "nt_1"
+     ],
+     "all": false
+    }
+   },
+   "res": {
+    "unread": 1
+   }
+  },
+  "notifications.prefs": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "order": {
+      "email": true,
+      "sms": false,
+      "whatsapp": true,
+      "push": true
+     },
+     "promo": {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": true
+     },
+     "stock": {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": true
+     }
+    }
+   },
+   "res": {
+    "saved": true
+   }
+  },
+  "notifications.send": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "userId": "usr_1001",
+     "type": "order",
+     "template": "order.out_for_delivery",
+     "channels": [
+      "push",
+      "whatsapp"
+     ],
+     "data": {
+      "orderId": "DM-888805",
+      "driver": "Lee Wei Ming"
+     }
+    }
+   },
+   "status": 202,
+   "res": {
+    "queued": true,
+    "ids": [
+     "msg_1",
+     "msg_2"
+    ]
+   }
+  },
+  "claims.create": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "DM-888801"
+    },
+    "body": {
+     "items": [
+      {
+       "index": 0,
+       "qty": 1,
+       "reason": "Not fresh / spoiled"
+      }
+     ],
+     "note": "One grouper smelled off.",
+     "photos": [
+      "https://cdn.dailymarket.com.my/claims/tmp_1.jpg"
+     ],
+     "resolution": "wallet | original | replace"
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "CLM-466123",
+    "orderId": "DM-888801",
+    "status": "open",
+    "amount": 31.2,
+    "createdAt": "2026-11-23T10:15:00+08:00"
+   },
+   "errors": [
+    [
+     409,
+     "WINDOW_CLOSED",
+     "Problems can be reported within 3 days of delivery."
+    ]
+   ]
+  },
+  "claims.uploadPhoto": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "file (multipart)": "<image, max 5 MB>"
+    }
+   },
+   "status": 201,
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/claims/tmp_1.jpg"
+   }
+  },
+  "claims.mine": {
+   "auth": "customer",
+   "req": {},
+   "res": [
+    {
+     "id": "CLM-466123",
+     "orderId": "DM-888801",
+     "status": "open | approved | rejected",
+     "amount": 31.2,
+     "refundAmount": 31.2,
+     "resolution": "wallet",
+     "reply": "Sorry about that! Refunded to your wallet.",
+     "createdAt": "2026-11-23T10:15:00+08:00"
+    }
+   ]
+  },
+  "wallet.get": {
+   "auth": "customer",
+   "req": {},
+   "res": {
+    "balance": 15,
+    "currency": "MYR",
+    "txns": [
+     {
+      "id": "wt_1",
+      "type": "refund | referral | credit | debit | spend",
+      "amount": 15,
+      "note": "Refund for canceled order DM-888804",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ]
+   }
+  },
+  "points.get": {
+   "auth": "customer",
+   "req": {},
+   "res": {
+    "balance": 1240,
+    "valueRM": 12.4,
+    "rules": {
+     "earnPerRM": 1,
+     "redeemPointsPerRM": 100,
+     "minRedeem": 500,
+     "maxShareOfItems": 0.5
+    },
+    "txns": [
+     {
+      "id": "pt_1",
+      "type": "earn | redeem | restore",
+      "points": 84,
+      "note": "Order DM-888801 delivered",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ]
+   }
+  },
+  "referral.get": {
+   "auth": "customer",
+   "req": {},
+   "res": {
+    "code": "JOHNDAILY10",
+    "reward": 10,
+    "minOrder": 60,
+    "redeemed": null,
+    "invites": [
+     {
+      "name": "Aina R.",
+      "status": "invited | joined | completed",
+      "reward": 10,
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ]
+   }
+  },
+  "referral.invite": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "to": "friend@example.com"
+    }
+   },
+   "status": 201,
+   "res": {
+    "name": "friend@example.com",
+    "status": "invited",
+    "at": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "referral.redeem": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "code": "AINA10"
+    }
+   },
+   "res": {
+    "wallet": {
+     "balance": 25
+    },
+    "message": "RM10.00 added to your wallet."
+   },
+   "errors": [
+    [
+     409,
+     "ALREADY_REDEEMED",
+     "You already used a referral code."
+    ],
+    [
+     400,
+     "OWN_CODE",
+     "You can't use your own code."
+    ],
+    [
+     404,
+     "NOT_FOUND",
+     "That referral code is not valid."
+    ]
+   ]
+  },
+  "account.consents": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "pdpa": true,
+     "marketing": false
+    }
+   },
+   "res": {
+    "pdpa": true,
+    "marketing": false,
+    "at": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "account.cookies": {
+   "auth": "shopper",
+   "req": {
+    "body": {
+     "essential": true,
+     "analytics": false,
+     "marketing": false
+    }
+   },
+   "res": {
+    "saved": true,
+    "at": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "account.einvoiceProfile": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "name": "Daily Trading Sdn Bhd",
+     "tin": "C1234567890",
+     "idNo": "202301012345",
+     "email": "accounts@daily.com.my",
+     "address": "D10, Daily Residences, 50480 KL"
+    }
+   },
+   "res": {
+    "name": "Daily Trading Sdn Bhd",
+    "tin": "C1234567890",
+    "idNo": "202301012345",
+    "email": "accounts@daily.com.my",
+    "address": "D10, Daily Residences, 50480 KL"
+   }
+  },
+  "account.cards": {
+   "auth": "customer",
+   "req": {},
+   "res": [
+    {
+     "id": "card_1",
+     "brand": "Visa",
+     "last4": "4242",
+     "exp": "08/28",
+     "default": true
+    }
+   ]
+  },
+  "account.removeCard": {
+   "auth": "customer",
+   "req": {
+    "params": {
+     "id": "card_1"
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "account.export": {
+   "auth": "customer",
+   "req": {},
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/exports/usr_1001.json",
+    "expiresAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "account.delete": {
+   "auth": "customer",
+   "req": {
+    "body": {
+     "reason": "I don't use it any more",
+     "password": "******** (re-confirm)"
+    }
+   },
+   "status": 202,
+   "res": {
+    "deleted": true,
+    "ordersAnonymised": 6
+   }
+  },
+  "admin.orders.get": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    }
+   },
+   "res": {
+    "id": "DM-888805",
+    "status": "in_transit",
+    "statusLabel": "Out for delivery",
+    "customerStatus": "shipping",
+    "payment": {
+     "status": "paid",
+     "method": "iPay88 · Online Banking",
+     "paidAt": "2026-11-23T10:15:00+08:00"
+    },
+    "createdAt": "2026-11-23T10:15:00+08:00",
+    "items": [
+     {
+      "productId": "wild-grouper",
+      "name": "Wild Grouper | Kerapu Liar",
+      "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+      "variant": "500 g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "unitPrice": 45,
+      "unitExtra": 6,
+      "lineTotal": 90,
+      "weighed": true,
+      "estGrams": 1000,
+      "actualGrams": 960,
+      "substitution": "similar",
+      "outcome": "as-ordered | substituted | unavailable",
+      "substituteName": "",
+      "finalTotal": 86.4
+     }
+    ],
+    "totals": {
+     "itemCount": 3,
+     "subtotal": 108.8,
+     "discount": 10.88,
+     "promotions": [
+      {
+       "id": "flash-shellfish",
+       "name": "Flash sale: 15% off shellfish",
+       "amount": 4.35
+      }
+     ],
+     "promoTotal": 4.35,
+     "shipping": 10,
+     "shippingSaved": 0,
+     "sst": 0.45,
+     "taxRate": 0.05,
+     "pointsUsed": 1200,
+     "pointsAmount": 12,
+     "walletAmount": 15,
+     "total": 67.02,
+     "weightHold": 7.67,
+     "pointsToEarn": 67,
+     "freeOver": 120,
+     "amountToFreeShipping": 0,
+     "currency": "MYR"
+    },
+    "coupon": "SAVE10",
+    "fulfilment": {
+     "type": "delivery",
+     "method": "scheduled",
+     "date": "2026-11-25",
+     "slot": "Morning (9 am – 1 pm)",
+     "address": {
+      "id": "home",
+      "label": "My Home",
+      "fullName": "John Daily",
+      "phone": "0102486720",
+      "line1": "D10, Daily Residences",
+      "line2": "Jalan Sri Daily 1",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "postcode": "50480",
+      "preferred": true,
+      "zone": {
+       "id": "A",
+       "name": "KL City Centre"
+      }
+     },
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     },
+     "handling": [],
+     "notes": "",
+     "note": "Call me at the lobby"
+    },
+    "contact": {
+     "fullName": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720"
+    },
+    "tracking": {
+     "number": "DMX00888805",
+     "carrier": "DailyMarket Fleet",
+     "driver": {
+      "name": "Ahmad Faizal",
+      "phone": "012-338 4471",
+      "vehicle": "Van · VKL 4821",
+      "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+     },
+     "collectionCode": null
+    },
+    "canCancel": false,
+    "refund": null,
+    "paymentMethod": {
+     "type": "fpx",
+     "bank": "Maybank2u"
+    },
+    "hold": 7.67,
+    "holdReleased": false,
+    "pointsToEarn": 67,
+    "pointsCredited": 0,
+    "einvoice": {
+     "name": "Daily Trading Sdn Bhd",
+     "tin": "C1234567890",
+     "idNo": "202301012345",
+     "email": "accounts@daily.com.my",
+     "address": "D10, Daily Residences, 50480 KL",
+     "status": "requested | issued",
+     "uin": "LHDN-1795466123",
+     "issuedAt": null
+    },
+    "adjustments": [
+     {
+      "at": "2026-11-23T10:15:00+08:00",
+      "amount": -3.6,
+      "by": "Kumar S.",
+      "note": "Weighed / items changed: refund",
+      "charged": 0
+     }
+    ],
+    "refunds": [
+     {
+      "id": "RF-466123",
+      "amount": 3.6,
+      "to": "original | wallet",
+      "reason": "Weight / item adjustment",
+      "at": "2026-11-23T10:15:00+08:00",
+      "status": "processing | completed"
+     }
+    ],
+    "notes": [
+     {
+      "text": "Customer asked for extra ice.",
+      "by": "Mei Ling",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ],
+    "consent": {
+     "pdpa": true,
+     "marketing": false
+    },
+    "history": [
+     {
+      "status": "ordered",
+      "at": "2026-11-23T08:02:00+08:00",
+      "by": "customer"
+     },
+     {
+      "status": "confirmed",
+      "at": "2026-11-23T08:20:00+08:00",
+      "by": "staff"
+     },
+     {
+      "status": "packed",
+      "at": "2026-11-23T09:05:00+08:00",
+      "by": "staff"
+     },
+     {
+      "status": "in_transit",
+      "at": "2026-11-23T09:40:00+08:00",
+      "by": "staff"
+     }
+    ],
+    "customer": {
+     "id": "usr_1001",
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "orders": 6,
+     "blocked": false
+    }
+   }
+  },
+  "admin.orders.adjust": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    },
+    "body": {
+     "items": [
+      {
+       "index": 0,
+       "actualGrams": 960,
+       "outcome": "as-ordered"
+      },
+      {
+       "index": 1,
+       "outcome": "substituted",
+       "substituteName": "Tiger Prawns Large"
+      },
+      {
+       "index": 2,
+       "outcome": "unavailable"
+      }
+     ]
+    }
+   },
+   "res": {
+    "id": "DM-888805",
+    "difference": -3.6,
+    "final": 63.42,
+    "refund": {
+     "id": "RF-466123",
+     "amount": 3.6,
+     "to": "original | wallet",
+     "reason": "Weight / item adjustment",
+     "at": "2026-11-23T10:15:00+08:00",
+     "status": "processing | completed"
+    },
+    "chargedFromHold": 0,
+    "items": [
+     {
+      "productId": "wild-grouper",
+      "name": "Wild Grouper | Kerapu Liar",
+      "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+      "variant": "500 g",
+      "cut": "Fillet",
+      "addons": [
+       "Vacuum Pack"
+      ],
+      "qty": 2,
+      "unitPrice": 45,
+      "unitExtra": 6,
+      "lineTotal": 90,
+      "weighed": true,
+      "estGrams": 1000,
+      "actualGrams": 960,
+      "substitution": "similar",
+      "outcome": "as-ordered | substituted | unavailable",
+      "substituteName": "",
+      "finalTotal": 86.4
+     }
+    ]
+   },
+   "errors": [
+    [
+     409,
+     "LOCKED",
+     "This order is already out for delivery."
+    ]
+   ]
+  },
+  "admin.orders.refund": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    },
+    "body": {
+     "amount": 5,
+     "to": "original | wallet",
+     "reason": "Goodwill"
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "RF-466123",
+    "amount": 3.6,
+    "to": "original | wallet",
+    "reason": "Weight / item adjustment",
+    "at": "2026-11-23T10:15:00+08:00",
+    "status": "processing | completed"
+   },
+   "errors": [
+    [
+     422,
+     "OVER_REFUND",
+     "You can refund up to RM62.02."
+    ]
+   ]
+  },
+  "admin.orders.note": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    },
+    "body": {
+     "text": "Customer asked for extra ice."
+    }
+   },
+   "status": 201,
+   "res": {
+    "text": "Customer asked for extra ice.",
+    "by": "Mei Ling",
+    "at": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "admin.orders.einvoice": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    },
+    "body": {
+     "action": "issue"
+    }
+   },
+   "res": {
+    "name": "Daily Trading Sdn Bhd",
+    "tin": "C1234567890",
+    "idNo": "202301012345",
+    "email": "accounts@daily.com.my",
+    "address": "D10, Daily Residences, 50480 KL",
+    "status": "issued",
+    "uin": "LHDN-1795466123",
+    "issuedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "admin.orders.packingSlip": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-888805"
+    }
+   },
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/slips/DM-888805.pdf"
+   }
+  },
+  "admin.claims.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "status": "open | approved | rejected | all"
+    }
+   },
+   "res": [
+    {
+     "id": "CLM-466123",
+     "orderId": "DM-888801",
+     "customer": "John Daily",
+     "items": [
+      {
+       "index": 0,
+       "qty": 1,
+       "reason": "Not fresh / spoiled"
+      }
+     ],
+     "note": "One grouper smelled off.",
+     "photos": [],
+     "resolution": "wallet",
+     "amount": 31.2,
+     "status": "open",
+     "createdAt": "2026-11-23T10:15:00+08:00"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+   }
+  },
+  "admin.claims.resolve": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "CLM-466123"
+    },
+    "body": {
+     "decision": "approved | rejected",
+     "amount": 31.2,
+     "to": "wallet | original",
+     "note": "Sorry about that!"
+    }
+   },
+   "res": {
+    "id": "CLM-466123",
+    "status": "approved",
+    "refundAmount": 31.2,
+    "refund": {
+     "id": "RF-466123",
+     "amount": 31.2,
+     "to": "wallet",
+     "reason": "Weight / item adjustment",
+     "at": "2026-11-23T10:15:00+08:00",
+     "status": "processing | completed"
+    }
+   }
+  },
+  "admin.inventory.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "show": "low | out (optional)",
+     "q": ""
+    }
+   },
+   "res": [
+    {
+     "productId": "red-snapper",
+     "name": "Red Snapper Steaks",
+     "soldByWeight": true,
+     "stock": 0,
+     "lowStock": true,
+     "waiting": 3,
+     "variants": [
+      {
+       "id": "1kg",
+       "label": "1 kg",
+       "stock": 0
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 103,
+    "lowThreshold": 10
+   }
+  },
+  "admin.inventory.update": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "productId": "red-snapper"
+    },
+    "body": {
+     "stock": 15,
+     "variantId": "all (weighed) or a size id",
+     "reason": "Restock from supplier"
+    }
+   },
+   "res": {
+    "productId": "red-snapper",
+    "stock": 15,
+    "alertsSent": 3
+   }
+  },
+  "admin.customers.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "q": "john",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "usr_1001",
+     "name": "John Daily",
+     "email": "dailymart@gmail.com",
+     "phone": "0102486720",
+     "orders": 6,
+     "spent": 412.3,
+     "last": "2026-11-23T10:15:00+08:00",
+     "blocked": false
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 12
+   }
+  },
+  "admin.customers.get": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "usr_1001"
+    }
+   },
+   "res": {
+    "id": "usr_1001",
+    "name": "John Daily",
+    "email": "dailymart@gmail.com",
+    "orders": [
+     {
+      "id": "DM-888801",
+      "createdAt": "2026-11-23T10:15:00+08:00",
+      "status": "delivered",
+      "customerStatus": "delivered",
+      "payment": {
+       "status": "paid"
+      },
+      "itemCount": 3,
+      "total": 84.9,
+      "deliveredAt": "2026-11-15T15:20:00+08:00"
+     }
+    ],
+    "wallet": 15,
+    "walletTxns": [
+     {
+      "id": "wt_1",
+      "type": "refund",
+      "amount": 15,
+      "note": "Refund for canceled order DM-888804",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ],
+    "points": 1240,
+    "notes": [
+     {
+      "text": "Prefers morning slots.",
+      "by": "Mei Ling",
+      "at": "2026-11-23T10:15:00+08:00"
+     }
+    ],
+    "blocked": false
+   }
+  },
+  "admin.customers.update": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "usr_1001"
+    },
+    "body": {
+     "blocked": true
+    }
+   },
+   "res": {
+    "id": "usr_1001",
+    "blocked": true
+   }
+  },
+  "admin.customers.note": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "usr_1001"
+    },
+    "body": {
+     "text": "Allergic to shellfish. Call before delivery."
+    }
+   },
+   "status": 201,
+   "res": {
+    "text": "Allergic to shellfish. Call before delivery.",
+    "by": "Mei Ling",
+    "at": "2026-11-23T10:15:00+08:00",
+    "visibleTo": "staff"
+   }
+  },
+  "admin.customers.deleteNote": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "usr_1001",
+     "index": 0
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "admin.customers.wallet": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "usr_1001"
+    },
+    "body": {
+     "amount": "10.00 (add) or -5.00 (remove)",
+     "note": "Sorry your delivery was late (shown to the customer)"
+    }
+   },
+   "status": 201,
+   "res": {
+    "balance": 25,
+    "txn": {
+     "id": "wt_9",
+     "type": "credit | debit",
+     "amount": 10,
+     "note": "Sorry your delivery was late",
+     "at": "2026-11-23T10:15:00+08:00"
+    },
+    "notified": true
+   },
+   "errors": [
+    [
+     422,
+     "INSUFFICIENT_BALANCE",
+     "You can remove up to RM15.00."
+    ],
+    [
+     400,
+     "REASON_REQUIRED",
+     "Add the reason the customer will see."
+    ]
+   ]
+  },
+  "admin.promotions.list": {
+   "auth": "admin",
+   "req": {},
+   "res": [
+    {
+     "id": "flash-shellfish",
+     "name": "Flash sale: 15% off shellfish",
+     "type": "percent",
+     "category": "shellfish",
+     "productIds": [],
+     "value": 15,
+     "min": 0,
+     "buy": 0,
+     "get": 0,
+     "startsAt": "2026-11-23",
+     "endsAt": "2026-11-26",
+     "active": true
+    }
+   ]
+  },
+  "admin.promotions.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "flash-shellfish (or \"new\")"
+    },
+    "body": {
+     "name": "Flash sale: 15% off shellfish",
+     "type": "percent | bxgy | threshold",
+     "category": "shellfish",
+     "productIds": [],
+     "value": 15,
+     "min": 0,
+     "buy": 2,
+     "get": 1,
+     "startsAt": "2026-11-23",
+     "endsAt": "2026-11-26",
+     "active": true
+    }
+   },
+   "res": {
+    "id": "flash-shellfish",
+    "name": "Flash sale: 15% off shellfish",
+    "type": "percent",
+    "active": true
+   }
+  },
+  "admin.promotions.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "spend-150"
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "admin.reports.sales": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "days": 30
+    }
+   },
+   "res": {
+    "revenue": 964.01,
+    "orders": 17,
+    "aov": 56.71,
+    "refunds": 36.49,
+    "sst": 0.45,
+    "byDay": [
+     {
+      "date": "2026-11-23",
+      "revenue": 120.5,
+      "orders": 3
+     }
+    ],
+    "topProducts": [
+     {
+      "productId": "wild-grouper",
+      "name": "Wild Grouper",
+      "qty": 4,
+      "sales": 156
+     }
+    ],
+    "coupons": [
+     {
+      "code": "SAVE10",
+      "uses": 2
+     }
+    ]
+   }
+  },
+  "admin.reports.export": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "type": "orders | products"
+    },
+    "query": {
+     "days": 30
+    }
+   },
+   "res": {
+    "url": "https://cdn.dailymarket.com.my/exports/orders-30d.csv"
+   }
+  },
+  "admin.content.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "slug": "refunds"
+    },
+    "body": {
+     "title": "Returns & refunds",
+     "body": "Fresh food can't be returned, but…"
+    }
+   },
+   "res": {
+    "slug": "refunds",
+    "title": "Returns & refunds",
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "admin.faq.save": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "items": [
+      {
+       "q": "How do points work?",
+       "a": "Earn 1 point per RM1…"
+      }
+     ]
+    }
+   },
+   "res": {
+    "count": 5,
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   }
+  },
+  "admin.staff.list": {
+   "auth": "admin",
+   "req": {},
+   "res": [
+    {
+     "id": "stf_mgr",
+     "name": "Aina Rahman",
+     "email": "aina@dailymarket.com.my",
+     "role": "manager",
+     "active": true
+    }
+   ]
+  },
+  "admin.staff.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "stf_mgr (or \"new\" to invite)"
+    },
+    "body": {
+     "name": "Aina Rahman",
+     "email": "aina@dailymarket.com.my",
+     "role": "owner | manager | packer | support | marketing",
+     "active": true
+    }
+   },
+   "res": {
+    "id": "stf_mgr",
+    "name": "Aina Rahman",
+    "role": "manager",
+    "invited": false
+   },
+   "errors": [
+    [
+     409,
+     "EMAIL_TAKEN",
+     "That e-mail is already a staff member."
+    ]
+   ]
+  },
+  "admin.staff.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "stf_pack"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "OWNER",
+     "The owner can't be removed."
+    ]
+   ]
+  },
+  "admin.roles.list": {
+   "auth": "admin",
+   "req": {},
+   "res": {
+    "permissions": [
+     {
+      "id": "orders",
+      "label": "Orders: view, move stages, adjust, refund"
+     },
+     {
+      "id": "catalog",
+      "label": "Products, categories, options, inventory"
+     },
+     {
+      "id": "marketing",
+      "label": "Coupons, promotions, banners"
+     },
+     {
+      "id": "customers",
+      "label": "Customers, wallet credit, reviews"
+     },
+     {
+      "id": "reports",
+      "label": "Reports & exports"
+     },
+     {
+      "id": "settings",
+      "label": "Delivery, content, staff, API settings"
+     }
+    ],
+    "roles": [
+     {
+      "id": "owner",
+      "label": "Owner",
+      "permissions": [
+       "orders",
+       "catalog",
+       "marketing",
+       "customers",
+       "reports",
+       "settings"
+      ],
+      "locked": true,
+      "staffCount": 1
+     },
+     {
+      "id": "packer",
+      "label": "Packer",
+      "permissions": [
+       "orders"
+      ],
+      "locked": false,
+      "staffCount": 1
+     }
+    ]
+   }
+  },
+  "admin.roles.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "packer (or \"new\")"
+    },
+    "body": {
+     "label": "Packer",
+     "permissions": [
+      "orders"
+     ],
+     "copyFrom": "manager (optional, new roles only)"
+    }
+   },
+   "res": {
+    "id": "packer",
+    "label": "Packer",
+    "permissions": [
+     "orders"
+    ],
+    "locked": false
+   },
+   "errors": [
+    [
+     403,
+     "LOCKED",
+     "The Owner role always has full access."
+    ],
+    [
+     409,
+     "NAME_TAKEN",
+     "“Packer” already exists."
+    ]
+   ]
+  },
+  "admin.roles.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "driver-dispatcher"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "IN_USE",
+     "2 staff member(s) still have this role. Change their role first."
+    ]
+   ]
+  },
+  "admin.audit.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "staff": "stf_mgr (optional)",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "au_9",
+     "at": "2026-11-23T10:15:00+08:00",
+     "staff": "Aina Rahman",
+     "action": "Refund RM5.00 on DM-888805",
+     "detail": "wallet · Goodwill"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 42
+   }
+  },
+  "admin.products.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "q": "grouper (name in any language or ID)",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "stock": "in | low | out",
+     "source": "demo | edited | added",
+     "flag": "deal | new | promo | nophoto",
+     "sort": "name | price-asc | price-desc | stock-asc | newest",
+     "page": 1,
+     "pageSize": 50
+    }
+   },
+   "res": [
+    {
+     "id": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "price": 39,
+     "compareAt": 44,
+     "unitLabel": "500 g",
+     "pricePer100g": 7.8,
+     "inStock": true,
+     "isNew": false,
+     "rating": 4.8,
+     "reviewCount": 64,
+     "hasOptions": true,
+     "stock": 120,
+     "variants": 20,
+     "source": "demo | edited | added",
+     "onPromotion": true,
+     "hasPhoto": true
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 103,
+    "filtered": 12
+   }
+  },
+  "admin.products.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "wild-grouper (or \"new\")"
+    },
+    "body": {
+     "id": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "i18n": {
+      "zh": {
+       "name": "野生石斑"
+      },
+      "ms": {
+       "name": "Kerapu Liar"
+      }
+     },
+     "description": "Wild-caught grouper with firm, sweet flesh.",
+     "category": "fish",
+     "subcategory": "whole-fish",
+     "images": [
+      "https://cdn.dailymarket.com.my/products/wild-grouper.png"
+     ],
+     "weighed": true,
+     "maxOptions": 20,
+     "variants": [
+      {
+       "id": "500g",
+       "label": "500 g",
+       "price": 39,
+       "stock": 12
+      },
+      {
+       "id": "1kg",
+       "label": "1 kg",
+       "price": 74,
+       "stock": 6
+      }
+     ],
+     "compareAt": 44,
+     "specs": {
+      "Origin": "Local coast",
+      "Storage": "Keep chilled 0–4 °C"
+     },
+     "tags": [
+      "Wild Caught"
+     ],
+     "isNew": false,
+     "optionGroups": [
+      {
+       "id": "cutting",
+       "label": "Cutting Type",
+       "type": "single",
+       "choices": [
+        {
+         "label": "Whole Fish",
+         "price": 2
+        },
+        {
+         "label": "Fillet",
+         "price": 6
+        },
+        {
+         "label": "Slice",
+         "price": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "res": {
+    "id": "wild-grouper",
+    "name": "Wild Grouper | Kerapu Liar",
+    "category": "fish",
+    "subcategory": "whole-fish",
+    "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+    "price": 39,
+    "compareAt": 44,
+    "unitLabel": "500 g",
+    "pricePer100g": 7.8,
+    "inStock": true,
+    "isNew": false,
+    "rating": 4.8,
+    "reviewCount": 64,
+    "hasOptions": true,
+    "description": "Wild-caught grouper with firm, sweet flesh. Pick whole, cutlet, fillet, slice or baby cut.",
+    "images": [
+     "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+    ],
+    "cutImages": {
+     "Cutlet": "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+    },
+    "tags": [
+     "Wild Caught",
+     "Local coast"
+    ],
+    "specs": {
+     "Origin": "Local coast",
+     "Storage": "Keep chilled 0–4 °C",
+     "Shelf life": "1 day",
+     "Packing": "Chilled tray"
+    },
+    "info": {
+     "nutrition": "High in protein and omega-3 fatty acids.",
+     "served": "Steamed with ginger and soy."
+    },
+    "variants": [
+     {
+      "id": "500g",
+      "label": "500 g",
+      "grams": 500,
+      "price": 39,
+      "stock": 12
+     },
+     {
+      "id": "550g",
+      "label": "550 g",
+      "grams": 550,
+      "price": 42.9,
+      "stock": 12
+     }
+    ],
+    "optionGroups": [
+     {
+      "id": "cutting",
+      "label": "Cutting Type",
+      "type": "single",
+      "choices": [
+       {
+        "label": "Whole Fish",
+        "price": 2
+       },
+       {
+        "label": "Fillet",
+        "price": 6
+       },
+       {
+        "label": "Slice",
+        "price": 0
+       }
+      ]
+     },
+     {
+      "id": "packaging",
+      "label": "Packaging Type",
+      "type": "multi",
+      "choices": [
+       {
+        "label": "Vacuum Pack",
+        "price": 0
+       }
+      ]
+     }
+    ],
+    "vendorId": "v-daily"
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Add at least one product photo."
+    ],
+    [
+     409,
+     "ID_TAKEN",
+     "A product with ID “wild-grouper” already exists."
+    ]
+   ]
+  },
+  "admin.products.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "test-barramundi"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "BUILT_IN",
+     "Demo catalogue products can be edited but not deleted."
+    ]
+   ]
+  },
+  "admin.products.bulkImport": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "updateExisting": true,
+     "csv": "id,name,name_zh,...\\npomfret,Fresh Pomfret,..."
+    }
+   },
+   "res": {
+    "created": 2,
+    "updated": 0,
+    "failed": [
+     {
+      "line": 5,
+      "errors": [
+       "Unknown category “meat”.",
+       "Price must be more than 0."
+      ]
+     }
+    ]
+   }
+  },
+  "admin.media.upload": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "file (multipart)": "<image/jpeg|png|webp, max 5 MB>",
+     "for": "product | banner"
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "med_93kd",
+    "url": "https://cdn.dailymarket.com.my/products/med_93kd.jpg",
+    "width": 900,
+    "height": 675,
+    "size": 81234
+   }
+  },
+  "admin.categories.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "fish (or \"new\")"
+    },
+    "body": {
+     "label": "Fish",
+     "emoji": "🐟",
+     "subcategories": [
+      "Whole fish",
+      "Fish cuts & fillets"
+     ]
+    }
+   },
+   "res": {
+    "id": "fish",
+    "label": "Fish",
+    "emoji": "🐟",
+    "image": "https://cdn.dailymarket.com.my/categories/fish.png",
+    "subcategories": [
+     {
+      "id": "whole-fish",
+      "label": "Whole fish",
+      "productCount": 24
+     }
+    ]
+   },
+   "errors": [
+    [
+     409,
+     "NAME_TAKEN",
+     "“Fish” already exists."
+    ]
+   ]
+  },
+  "admin.categories.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "dry"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "NOT_EMPTY",
+     "Dry Products still has 2 product(s). Move or delete them first."
+    ]
+   ]
+  },
+  "admin.subcategories.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "fish"
+    },
+    "body": {
+     "label": "Smoked fish"
+    }
+   },
+   "status": 201,
+   "res": {
+    "id": "smoked-fish",
+    "label": "Smoked fish",
+    "productCount": 0
+   }
+  },
+  "admin.subcategories.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "fish",
+     "subId": "smoked-fish"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "NOT_EMPTY",
+     "Smoked fish still has 1 product(s). Move them first."
+    ]
+   ]
+  },
+  "admin.banners.list": {
+   "auth": "admin",
+   "req": {},
+   "res": [
+    {
+     "id": "fresh-catch",
+     "title": "Fresh catch, delivered today",
+     "text": "Order before 4 pm for same-day express in KL.",
+     "cta": "Shop fish",
+     "href": "#/shop?cat=fish",
+     "theme": "teal",
+     "image": "https://cdn.dailymarket.com.my/banners/fresh-catch.png",
+     "active": true,
+     "startsAt": "",
+     "endsAt": "",
+     "sort": 1
+    }
+   ]
+  },
+  "admin.banners.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "fresh-catch (or \"new\")"
+    },
+    "body": {
+     "title": "Fresh catch, delivered today",
+     "text": "Order before 4 pm for same-day express in KL.",
+     "cta": "Shop fish",
+     "href": "#/shop?cat=fish",
+     "theme": "teal",
+     "image": "https://cdn.dailymarket.com.my/banners/fresh-catch.png",
+     "active": true,
+     "startsAt": "",
+     "endsAt": "",
+     "sort": 1
+    }
+   },
+   "res": {
+    "id": "fresh-catch",
+    "title": "Fresh catch, delivered today",
+    "text": "Order before 4 pm for same-day express in KL.",
+    "cta": "Shop fish",
+    "href": "#/shop?cat=fish",
+    "theme": "teal",
+    "image": "https://cdn.dailymarket.com.my/banners/fresh-catch.png",
+    "active": true,
+    "startsAt": "",
+    "endsAt": "",
+    "sort": 1
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "End date must be after the start date."
+    ]
+   ]
+  },
+  "admin.banners.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "fresh-catch"
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "admin.banners.reorder": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "order": [
+      "fresh-catch",
+      "weekly-deals",
+      "newbie10"
+     ]
+    }
+   },
+   "res": {
+    "order": [
+     "fresh-catch",
+     "weekly-deals",
+     "newbie10"
+    ]
+   }
+  },
+  "admin.options.get": {
+   "auth": "admin",
+   "req": {},
+   "res": [
+    {
+     "id": "cutting",
+     "label": "Cutting Type",
+     "type": "single",
+     "choices": [
+      {
+       "label": "Whole Fish",
+       "price": 2
+      },
+      {
+       "label": "Fillet",
+       "price": 6
+      },
+      {
+       "label": "Slice",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "sauces",
+     "label": "Sauces",
+     "type": "multi",
+     "choices": [
+      {
+       "label": "Chilli Sauce",
+       "price": 0
+      }
+     ]
+    }
+   ]
+  },
+  "admin.options.save": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "groups": [
+      {
+       "id": "cutting",
+       "label": "Cutting Type",
+       "type": "single",
+       "choices": [
+        {
+         "label": "Whole Fish",
+         "price": 2
+        },
+        {
+         "label": "Fillet",
+         "price": 6
+        },
+        {
+         "label": "Slice",
+         "price": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "res": [
+    {
+     "id": "cutting",
+     "label": "Cutting Type",
+     "type": "single",
+     "choices": [
+      {
+       "label": "Whole Fish",
+       "price": 2
+      },
+      {
+       "label": "Fillet",
+       "price": 6
+      },
+      {
+       "label": "Slice",
+       "price": 0
+      }
+     ]
+    }
+   ],
+   "errors": [
+    [
+     409,
+     "IN_USE",
+     "Fillet is offered on 6 product(s). Untick it on those products first."
+    ]
+   ]
+  },
+  "admin.coupons.list": {
+   "auth": "admin",
+   "req": {},
+   "res": [
+    {
+     "code": "SAVE10",
+     "title": "10% Off. Weekly Saver",
+     "label": "10% off your basket",
+     "type": "percent",
+     "value": 10,
+     "min": 0,
+     "maxUses": 5,
+     "used": 3,
+     "remaining": 2,
+     "expiresAt": "2026-12-31",
+     "state": "active",
+     "custom": false
+    }
+   ]
+  },
+  "admin.coupons.save": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "code": "RAYA20"
+    },
+    "body": {
+     "title": "20% Off. Raya Feast!",
+     "label": "20% off orders over RM80",
+     "type": "percent | fixed | freeship",
+     "value": 20,
+     "min": 80,
+     "maxUses": 1,
+     "expiresAt": "2027-04-15"
+    }
+   },
+   "res": {
+    "code": "RAYA20",
+    "title": "20% Off. Raya Feast!",
+    "label": "20% off orders over RM80",
+    "type": "percent",
+    "value": 20,
+    "min": 80,
+    "maxUses": 1,
+    "expiresAt": "2027-04-15",
+    "used": 0,
+    "custom": true
+   },
+   "errors": [
+    [
+     409,
+     "CODE_TAKEN",
+     "RAYA20 already exists."
+    ]
+   ]
+  },
+  "admin.coupons.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "code": "RAYA20"
+    }
+   },
+   "status": 204,
+   "res": null,
+   "errors": [
+    [
+     409,
+     "BUILT_IN",
+     "Built-in demo coupons cannot be deleted."
+    ]
+   ]
+  },
+  "admin.delivery.get": {
+   "auth": "admin",
+   "req": {},
+   "res": {
+    "methods": [
+     {
+      "id": "standard",
+      "label": "Normal Delivery",
+      "detail": "Next day, 9 am – 6 pm",
+      "fee": 12,
+      "enabled": true
+     },
+     {
+      "id": "pickup",
+      "label": "Self Pickup",
+      "detail": "Ambil Sendiri",
+      "fee": 0,
+      "enabled": true
+     }
+    ],
+    "zones": [
+     {
+      "id": "A",
+      "name": "KL City Centre",
+      "ranges": [
+       [
+        50000,
+        50999
+       ]
+      ],
+      "fees": {
+       "standard": 8,
+       "express": 18,
+       "scheduled": 10,
+       "special": 15
+      },
+      "freeOver": 120,
+      "days": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "leadDays": 1
+     }
+    ],
+    "config": {
+     "windowDays": 45,
+     "orderCutoffHour": 14,
+     "expressCutoffHour": 16,
+     "scheduledWindows": [
+      "Morning (9 am – 1 pm)",
+      "Afternoon (1 pm – 6 pm)"
+     ],
+     "holidays": {
+      "2026-12-25": "Christmas Day"
+     },
+     "closures": {}
+    },
+    "special": {
+     "slots": [
+      "8 am – 10 am",
+      "10 am – 12 pm"
+     ],
+     "handling": [
+      {
+       "id": "clean",
+       "label": "Clean, scale & cut"
+      }
+     ]
+    },
+    "pickupStores": [
+     {
+      "id": "ara-damansara",
+      "name": "DailyMart Ara Damansara",
+      "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+      "hours": "Mon – Sun, 10am – 8pm"
+     }
+    ],
+    "pickupSlots": [
+     "10am – 12pm",
+     "12pm – 2pm"
+    ]
+   }
+  },
+  "admin.delivery.save": {
+   "auth": "admin",
+   "req": {
+    "body": {
+     "methods": [
+      {
+       "id": "standard",
+       "label": "Normal Delivery",
+       "detail": "Next day, 9 am – 6 pm",
+       "fee": 12,
+       "enabled": true
+      },
+      {
+       "id": "pickup",
+       "label": "Self Pickup",
+       "detail": "Ambil Sendiri",
+       "fee": 0,
+       "enabled": true
+      }
+     ],
+     "zones": [
+      {
+       "id": "A",
+       "name": "KL City Centre",
+       "ranges": [
+        [
+         50000,
+         50999
+        ]
+       ],
+       "fees": {
+        "standard": 8,
+        "express": 18,
+        "scheduled": 10,
+        "special": 15
+       },
+       "freeOver": 120,
+       "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "leadDays": 1
+      }
+     ],
+     "config": {
+      "windowDays": 45,
+      "orderCutoffHour": 14,
+      "expressCutoffHour": 16,
+      "scheduledWindows": [
+       "Morning (9 am – 1 pm)",
+       "Afternoon (1 pm – 6 pm)"
+      ],
+      "holidays": {
+       "2026-12-25": "Christmas Day"
+      },
+      "closures": {}
+     },
+     "special": {
+      "slots": [
+       "8 am – 10 am",
+       "10 am – 12 pm"
+      ],
+      "handling": [
+       {
+        "id": "clean",
+        "label": "Clean, scale & cut"
+       }
+      ]
+     },
+     "pickupStores": [
+      {
+       "id": "ara-damansara",
+       "name": "DailyMart Ara Damansara",
+       "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+       "hours": "Mon – Sun, 10am – 8pm"
+      }
+     ],
+     "pickupSlots": [
+      "10am – 12pm",
+      "12pm – 2pm"
+     ]
+    }
+   },
+   "res": {
+    "methods": [
+     {
+      "id": "standard",
+      "label": "Normal Delivery",
+      "detail": "Next day, 9 am – 6 pm",
+      "fee": 12,
+      "enabled": true
+     },
+     {
+      "id": "pickup",
+      "label": "Self Pickup",
+      "detail": "Ambil Sendiri",
+      "fee": 0,
+      "enabled": true
+     }
+    ],
+    "zones": [
+     {
+      "id": "A",
+      "name": "KL City Centre",
+      "ranges": [
+       [
+        50000,
+        50999
+       ]
+      ],
+      "fees": {
+       "standard": 8,
+       "express": 18,
+       "scheduled": 10,
+       "special": 15
+      },
+      "freeOver": 120,
+      "days": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "leadDays": 1
+     }
+    ],
+    "config": {
+     "windowDays": 45,
+     "orderCutoffHour": 14,
+     "expressCutoffHour": 16,
+     "scheduledWindows": [
+      "Morning (9 am – 1 pm)",
+      "Afternoon (1 pm – 6 pm)"
+     ],
+     "holidays": {
+      "2026-12-25": "Christmas Day"
+     },
+     "closures": {}
+    },
+    "special": {
+     "slots": [
+      "8 am – 10 am",
+      "10 am – 12 pm"
+     ],
+     "handling": [
+      {
+       "id": "clean",
+       "label": "Clean, scale & cut"
+      }
+     ]
+    },
+    "pickupStores": [
+     {
+      "id": "ara-damansara",
+      "name": "DailyMart Ara Damansara",
+      "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+      "hours": "Mon – Sun, 10am – 8pm"
+     }
+    ],
+    "pickupSlots": [
+     "10am – 12pm",
+     "12pm – 2pm"
+    ]
+   },
+   "errors": [
+    [
+     400,
+     "VALIDATION_FAILED",
+     "Keep at least one delivery option on."
+    ]
+   ]
+  },
+  "admin.orders.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "q": "DM-888805 | customer name | e-mail | phone | product | tracking no.",
+     "stage": "ordered | confirmed | packed | in_transit | delivered | canceled | lagging",
+     "payment": "paid | unpaid | cod | refunded",
+     "method": "standard | express | scheduled | special | pickup",
+     "from": "2026-11-01",
+     "to": "2026-11-23",
+     "sort": "lagging | newest | oldest | total-desc",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "DM-888801",
+     "createdAt": "2026-11-23T10:15:00+08:00",
+     "status": "delivered",
+     "customerStatus": "delivered",
+     "payment": {
+      "status": "paid"
+     },
+     "itemCount": 3,
+     "total": 84.9,
+     "deliveredAt": "2026-11-15T15:20:00+08:00",
+     "customer": "Nur Aina",
+     "phone": "0123456789",
+     "method": "standard",
+     "trackingNumber": "DMX00510231",
+     "hoursInStage": 0.5,
+     "lagging": false
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 16
+   }
+  },
+  "admin.orders.updateStatus": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-510231"
+    },
+    "body": {
+     "status": "confirmed | packed | in_transit | delivered | canceled",
+     "note": "Optional, shown to the customer (e.g. cancel reason)",
+     "driverId": "drv_12 (optional, when moving to in_transit)"
+    }
+   },
+   "res": {
+    "id": "DM-510231",
+    "status": "packed",
+    "statusLabel": "Packed",
+    "tracking": null,
+    "history": [
+     {
+      "status": "ordered",
+      "at": "2026-11-23T10:15:00+08:00",
+      "by": "customer"
+     },
+     {
+      "status": "confirmed",
+      "at": "2026-11-23T10:15:00+08:00",
+      "by": "staff"
+     },
+     {
+      "status": "packed",
+      "at": "2026-11-23T10:15:00+08:00",
+      "by": "staff"
+     }
+    ]
+   },
+   "errors": [
+    [
+     409,
+     "BAD_TRANSITION",
+     "That status change is not allowed."
+    ]
+   ]
+  },
+  "admin.orders.assignDriver": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "DM-510231"
+    },
+    "body": {
+     "driverId": "drv_12"
+    }
+   },
+   "res": {
+    "id": "DM-510231",
+    "tracking": {
+     "number": "DMX00888805",
+     "carrier": "DailyMarket Fleet",
+     "driver": {
+      "name": "Ahmad Faizal",
+      "phone": "012-338 4471",
+      "vehicle": "Van · VKL 4821",
+      "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+     },
+     "collectionCode": null
+    }
+   }
+  },
+  "admin.reviews.list": {
+   "auth": "admin",
+   "req": {
+    "query": {
+     "show": "unreplied | low | photos | hidden (optional)",
+     "q": "fresh",
+     "page": 1
+    }
+   },
+   "res": [
+    {
+     "id": "rev_2001",
+     "productId": "wild-grouper",
+     "author": "Priya S.",
+     "rating": 5,
+     "title": "Very fresh",
+     "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+     "photos": [
+      "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+     ],
+     "date": "2026-11-23T10:15:00+08:00",
+     "verified": true,
+     "helpful": 7,
+     "status": "published",
+     "reply": {
+      "text": "Thank you, Priya! Enjoy your meal.",
+      "at": "2026-11-23T10:15:00+08:00",
+      "by": "DailyMarket"
+     },
+     "comments": [
+      {
+       "id": "cmt_1795",
+       "author": "Mei L.",
+       "text": "Did you steam it whole?",
+       "at": "2026-11-23T10:15:00+08:00",
+       "staff": false
+      }
+     ],
+     "mine": false,
+     "votedHelpful": false,
+     "productName": "Wild Grouper | Kerapu Liar"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 96
+   }
+  },
+  "admin.reviews.update": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "rev_2001"
+    },
+    "body": {
+     "status": "published | hidden"
+    }
+   },
+   "res": {
+    "id": "rev_2001",
+    "productId": "wild-grouper",
+    "author": "Priya S.",
+    "rating": 5,
+    "title": "Very fresh",
+    "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+    "photos": [
+     "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+    ],
+    "date": "2026-11-23T10:15:00+08:00",
+    "verified": true,
+    "helpful": 7,
+    "status": "hidden",
+    "reply": {
+     "text": "Thank you, Priya! Enjoy your meal.",
+     "at": "2026-11-23T10:15:00+08:00",
+     "by": "DailyMarket"
+    },
+    "comments": [
+     {
+      "id": "cmt_1795",
+      "author": "Mei L.",
+      "text": "Did you steam it whole?",
+      "at": "2026-11-23T10:15:00+08:00",
+      "staff": false
+     }
+    ],
+    "mine": false,
+    "votedHelpful": false
+   }
+  },
+  "admin.reviews.reply": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "rev_2001"
+    },
+    "body": {
+     "text": "Thanks for the feedback! We've shared it with our store team."
+    }
+   },
+   "res": {
+    "id": "rev_2001",
+    "productId": "wild-grouper",
+    "author": "Priya S.",
+    "rating": 5,
+    "title": "Very fresh",
+    "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+    "photos": [
+     "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+    ],
+    "date": "2026-11-23T10:15:00+08:00",
+    "verified": true,
+    "helpful": 7,
+    "status": "published",
+    "reply": {
+     "text": "Thanks for the feedback! We've shared it with our store team.",
+     "at": "2026-11-23T10:15:00+08:00",
+     "by": "DailyMarket"
+    },
+    "comments": [
+     {
+      "id": "cmt_1795",
+      "author": "Mei L.",
+      "text": "Did you steam it whole?",
+      "at": "2026-11-23T10:15:00+08:00",
+      "staff": false
+     }
+    ],
+    "mine": false,
+    "votedHelpful": false
+   }
+  },
+  "admin.reviews.delete": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "rev_2001"
+    }
+   },
+   "status": 204,
+   "res": null
+  },
+  "admin.reviews.deleteComment": {
+   "auth": "admin",
+   "req": {
+    "params": {
+     "id": "rev_2001",
+     "commentId": "cmt_1795"
+    }
+   },
+   "status": 204,
+   "res": null
+  }
+ },
+ "models": {
+  "User": {
+   "id": "usr_1001",
+   "name": "John Daily",
+   "email": "dailymart@gmail.com",
+   "phone": "0102486720",
+   "lang": "en",
+   "createdAt": "2026-01-12T09:00:00+08:00"
+  },
+  "Session": {
+   "user": {
+    "id": "usr_1001",
+    "name": "John Daily",
+    "email": "dailymart@gmail.com",
+    "phone": "0102486720",
+    "lang": "en",
+    "createdAt": "2026-01-12T09:00:00+08:00"
+   },
+   "token": "eyJhbGciOiJIUzI1NiJ9.placeholder.signature",
+   "expiresAt": "2026-12-23T10:15:00+08:00"
+  },
+  "Address": {
+   "id": "home",
+   "label": "My Home",
+   "fullName": "John Daily",
+   "phone": "0102486720",
+   "line1": "D10, Daily Residences",
+   "line2": "Jalan Sri Daily 1",
+   "city": "Kuala Lumpur",
+   "state": "Kuala Lumpur",
+   "postcode": "50480",
+   "preferred": true,
+   "zone": {
+    "id": "A",
+    "name": "KL City Centre"
+   }
+  },
+  "AddressInput": {
+   "label": "My Home",
+   "fullName": "John Daily",
+   "phone": "0102486720",
+   "line1": "D10, Daily Residences",
+   "line2": "Jalan Sri Daily 1",
+   "city": "Kuala Lumpur",
+   "state": "Kuala Lumpur",
+   "postcode": "50480",
+   "preferred": true
+  },
+  "Category": {
+   "id": "fish",
+   "label": "Fish",
+   "emoji": "🐟",
+   "image": "https://cdn.dailymarket.com.my/categories/fish.png",
+   "subcategories": [
+    {
+     "id": "whole-fish",
+     "label": "Whole fish",
+     "productCount": 24
+    }
+   ]
+  },
+  "Subcategory": {
+   "id": "whole-fish",
+   "label": "Whole fish",
+   "productCount": 24
+  },
+  "OptionGroup": {
+   "id": "cutting",
+   "label": "Cutting Type",
+   "type": "single",
+   "choices": [
+    {
+     "label": "Whole Fish",
+     "price": 2
+    },
+    {
+     "label": "Fillet",
+     "price": 6
+    },
+    {
+     "label": "Slice",
+     "price": 0
+    }
+   ]
+  },
+  "Variant": {
+   "id": "500g",
+   "label": "500 g",
+   "grams": 500,
+   "price": 39,
+   "stock": 12
+  },
+  "ProductSummary": {
+   "id": "wild-grouper",
+   "name": "Wild Grouper | Kerapu Liar",
+   "category": "fish",
+   "subcategory": "whole-fish",
+   "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+   "price": 39,
+   "compareAt": 44,
+   "unitLabel": "500 g",
+   "pricePer100g": 7.8,
+   "inStock": true,
+   "isNew": false,
+   "rating": 4.8,
+   "reviewCount": 64,
+   "hasOptions": true
+  },
+  "Product": {
+   "id": "wild-grouper",
+   "name": "Wild Grouper | Kerapu Liar",
+   "category": "fish",
+   "subcategory": "whole-fish",
+   "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+   "price": 39,
+   "compareAt": 44,
+   "unitLabel": "500 g",
+   "pricePer100g": 7.8,
+   "inStock": true,
+   "isNew": false,
+   "rating": 4.8,
+   "reviewCount": 64,
+   "hasOptions": true,
+   "description": "Wild-caught grouper with firm, sweet flesh. Pick whole, cutlet, fillet, slice or baby cut.",
+   "images": [
+    "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+    "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+   ],
+   "cutImages": {
+    "Cutlet": "https://cdn.dailymarket.com.my/products/wild-grouper-cutlet.png"
+   },
+   "tags": [
+    "Wild Caught",
+    "Local coast"
+   ],
+   "specs": {
+    "Origin": "Local coast",
+    "Storage": "Keep chilled 0–4 °C",
+    "Shelf life": "1 day",
+    "Packing": "Chilled tray"
+   },
+   "info": {
+    "nutrition": "High in protein and omega-3 fatty acids.",
+    "served": "Steamed with ginger and soy."
+   },
+   "variants": [
+    {
+     "id": "500g",
+     "label": "500 g",
+     "grams": 500,
+     "price": 39,
+     "stock": 12
+    },
+    {
+     "id": "550g",
+     "label": "550 g",
+     "grams": 550,
+     "price": 42.9,
+     "stock": 12
+    }
+   ],
+   "optionGroups": [
+    {
+     "id": "cutting",
+     "label": "Cutting Type",
+     "type": "single",
+     "choices": [
+      {
+       "label": "Whole Fish",
+       "price": 2
+      },
+      {
+       "label": "Fillet",
+       "price": 6
+      },
+      {
+       "label": "Slice",
+       "price": 0
+      }
+     ]
+    },
+    {
+     "id": "packaging",
+     "label": "Packaging Type",
+     "type": "multi",
+     "choices": [
+      {
+       "label": "Vacuum Pack",
+       "price": 0
+      }
+     ]
+    }
+   ],
+   "vendorId": "v-daily"
+  },
+  "ProductInput": {
+   "id": "wild-grouper",
+   "name": "Wild Grouper | Kerapu Liar",
+   "i18n": {
+    "zh": {
+     "name": "野生石斑"
+    },
+    "ms": {
+     "name": "Kerapu Liar"
+    }
+   },
+   "description": "Wild-caught grouper with firm, sweet flesh.",
+   "category": "fish",
+   "subcategory": "whole-fish",
+   "images": [
+    "https://cdn.dailymarket.com.my/products/wild-grouper.png"
+   ],
+   "weighed": true,
+   "maxOptions": 20,
+   "variants": [
+    {
+     "id": "500g",
+     "label": "500 g",
+     "price": 39,
+     "stock": 12
+    },
+    {
+     "id": "1kg",
+     "label": "1 kg",
+     "price": 74,
+     "stock": 6
+    }
+   ],
+   "compareAt": 44,
+   "specs": {
+    "Origin": "Local coast",
+    "Storage": "Keep chilled 0–4 °C"
+   },
+   "tags": [
+    "Wild Caught"
+   ],
+   "isNew": false,
+   "optionGroups": [
+    {
+     "id": "cutting",
+     "label": "Cutting Type",
+     "type": "single",
+     "choices": [
+      {
+       "label": "Whole Fish",
+       "price": 2
+      },
+      {
+       "label": "Fillet",
+       "price": 6
+      },
+      {
+       "label": "Slice",
+       "price": 0
+      }
+     ]
+    }
+   ]
+  },
+  "CartLine": {
+   "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+   "productId": "wild-grouper",
+   "variantId": "500g",
+   "cut": "Fillet",
+   "addons": [
+    "Vacuum Pack"
+   ],
+   "qty": 2,
+   "selected": true,
+   "unitPrice": 45,
+   "optionsExtra": 6,
+   "lineTotal": 90,
+   "soldByWeight": true,
+   "estGrams": 1000,
+   "substitution": "similar | call | refund",
+   "promotion": null,
+   "stock": 12,
+   "product": {
+    "id": "wild-grouper",
+    "name": "Wild Grouper | Kerapu Liar",
+    "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+    "variantLabel": "500 g",
+    "maxQty": 10
+   }
+  },
+  "Cart": {
+   "id": "cart_7f3a",
+   "lines": [
+    {
+     "key": "wild-grouper|500g|Fillet|Vacuum Pack",
+     "productId": "wild-grouper",
+     "variantId": "500g",
+     "cut": "Fillet",
+     "addons": [
+      "Vacuum Pack"
+     ],
+     "qty": 2,
+     "selected": true,
+     "unitPrice": 45,
+     "optionsExtra": 6,
+     "lineTotal": 90,
+     "soldByWeight": true,
+     "estGrams": 1000,
+     "substitution": "similar | call | refund",
+     "promotion": null,
+     "stock": 12,
+     "product": {
+      "id": "wild-grouper",
+      "name": "Wild Grouper | Kerapu Liar",
+      "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+      "variantLabel": "500 g",
+      "maxQty": 10
+     }
+    }
+   ],
+   "coupon": "SAVE10",
+   "totals": {
+    "itemCount": 3,
+    "subtotal": 108.8,
+    "discount": 10.88,
+    "promotions": [
+     {
+      "id": "flash-shellfish",
+      "name": "Flash sale: 15% off shellfish",
+      "amount": 4.35
+     }
+    ],
+    "promoTotal": 4.35,
+    "shipping": 0,
+    "shippingSaved": 0,
+    "sst": 0.45,
+    "taxRate": 0.05,
+    "pointsUsed": 1200,
+    "pointsAmount": 12,
+    "walletAmount": 15,
+    "total": 67.02,
+    "weightHold": 7.67,
+    "pointsToEarn": 67,
+    "freeOver": 120,
+    "amountToFreeShipping": 0,
+    "currency": "MYR"
+   },
+   "updatedAt": "2026-11-23T10:15:00+08:00"
+  },
+  "Totals": {
+   "itemCount": 3,
+   "subtotal": 108.8,
+   "discount": 10.88,
+   "promotions": [
+    {
+     "id": "flash-shellfish",
+     "name": "Flash sale: 15% off shellfish",
+     "amount": 4.35
+    }
+   ],
+   "promoTotal": 4.35,
+   "shipping": 0,
+   "shippingSaved": 0,
+   "sst": 0.45,
+   "taxRate": 0.05,
+   "pointsUsed": 1200,
+   "pointsAmount": 12,
+   "walletAmount": 15,
+   "total": 67.02,
+   "weightHold": 7.67,
+   "pointsToEarn": 67,
+   "freeOver": 120,
+   "amountToFreeShipping": 0,
+   "currency": "MYR"
+  },
+  "Promo": {
+   "code": "SAVE10",
+   "title": "10% Off. Weekly Saver",
+   "label": "10% off your basket",
+   "type": "percent",
+   "value": 10,
+   "min": 0,
+   "maxUses": 5,
+   "used": 3,
+   "remaining": 2,
+   "expiresAt": "2026-12-31",
+   "state": "active"
+  },
+  "Method": {
+   "id": "standard",
+   "label": "Normal Delivery",
+   "group": "delivery",
+   "fee": 8,
+   "available": true,
+   "freeOver": 120,
+   "note": "Arrives Tue 24 Nov, 9 am – 6 pm"
+  },
+  "PaymentMethod": {
+   "type": "fpx | card | ewallet | cod",
+   "bank": "Maybank2u (fpx)",
+   "card": "Visa •••• 4242 | new (card)",
+   "wallet": "tng | grabpay | shopeepay | boost (ewallet)"
+  },
+  "Order": {
+   "id": "DM-888805",
+   "status": "in_transit",
+   "statusLabel": "Out for delivery",
+   "customerStatus": "shipping",
+   "payment": {
+    "status": "paid",
+    "method": "iPay88 · Online Banking",
+    "paidAt": "2026-11-23T10:15:00+08:00"
+   },
+   "createdAt": "2026-11-23T10:15:00+08:00",
+   "items": [
+    {
+     "productId": "wild-grouper",
+     "name": "Wild Grouper | Kerapu Liar",
+     "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+     "variant": "500 g",
+     "cut": "Fillet",
+     "addons": [
+      "Vacuum Pack"
+     ],
+     "qty": 2,
+     "unitPrice": 45,
+     "unitExtra": 6,
+     "lineTotal": 90,
+     "weighed": true,
+     "estGrams": 1000,
+     "actualGrams": 960,
+     "substitution": "similar",
+     "outcome": "as-ordered | substituted | unavailable",
+     "substituteName": "",
+     "finalTotal": 86.4
+    }
+   ],
+   "totals": {
+    "itemCount": 3,
+    "subtotal": 108.8,
+    "discount": 10.88,
+    "promotions": [
+     {
+      "id": "flash-shellfish",
+      "name": "Flash sale: 15% off shellfish",
+      "amount": 4.35
+     }
+    ],
+    "promoTotal": 4.35,
+    "shipping": 10,
+    "shippingSaved": 0,
+    "sst": 0.45,
+    "taxRate": 0.05,
+    "pointsUsed": 1200,
+    "pointsAmount": 12,
+    "walletAmount": 15,
+    "total": 67.02,
+    "weightHold": 7.67,
+    "pointsToEarn": 67,
+    "freeOver": 120,
+    "amountToFreeShipping": 0,
+    "currency": "MYR"
+   },
+   "coupon": "SAVE10",
+   "fulfilment": {
+    "type": "delivery",
+    "method": "scheduled",
+    "date": "2026-11-25",
+    "slot": "Morning (9 am – 1 pm)",
+    "address": {
+     "id": "home",
+     "label": "My Home",
+     "fullName": "John Daily",
+     "phone": "0102486720",
+     "line1": "D10, Daily Residences",
+     "line2": "Jalan Sri Daily 1",
+     "city": "Kuala Lumpur",
+     "state": "Kuala Lumpur",
+     "postcode": "50480",
+     "preferred": true,
+     "zone": {
+      "id": "A",
+      "name": "KL City Centre"
+     }
+    },
+    "zone": {
+     "id": "A",
+     "name": "KL City Centre"
+    },
+    "handling": [],
+    "notes": "",
+    "note": "Call me at the lobby"
+   },
+   "contact": {
+    "fullName": "John Daily",
+    "email": "dailymart@gmail.com",
+    "phone": "0102486720"
+   },
+   "tracking": {
+    "number": "DMX00888805",
+    "carrier": "DailyMarket Fleet",
+    "driver": {
+     "name": "Ahmad Faizal",
+     "phone": "012-338 4471",
+     "vehicle": "Van · VKL 4821",
+     "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+    },
+    "collectionCode": null
+   },
+   "canCancel": false,
+   "refund": null,
+   "paymentMethod": {
+    "type": "fpx",
+    "bank": "Maybank2u"
+   },
+   "hold": 7.67,
+   "holdReleased": false,
+   "pointsToEarn": 67,
+   "pointsCredited": 0,
+   "einvoice": {
+    "name": "Daily Trading Sdn Bhd",
+    "tin": "C1234567890",
+    "idNo": "202301012345",
+    "email": "accounts@daily.com.my",
+    "address": "D10, Daily Residences, 50480 KL",
+    "status": "requested | issued",
+    "uin": "LHDN-1795466123",
+    "issuedAt": null
+   },
+   "adjustments": [
+    {
+     "at": "2026-11-23T10:15:00+08:00",
+     "amount": -3.6,
+     "by": "Kumar S.",
+     "note": "Weighed / items changed: refund",
+     "charged": 0
+    }
+   ],
+   "refunds": [
+    {
+     "id": "RF-466123",
+     "amount": 3.6,
+     "to": "original | wallet",
+     "reason": "Weight / item adjustment",
+     "at": "2026-11-23T10:15:00+08:00",
+     "status": "processing | completed"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Customer asked for extra ice.",
+     "by": "Mei Ling",
+     "at": "2026-11-23T10:15:00+08:00"
+    }
+   ],
+   "consent": {
+    "pdpa": true,
+    "marketing": false
+   },
+   "history": [
+    {
+     "status": "ordered",
+     "at": "2026-11-23T08:02:00+08:00",
+     "by": "customer"
+    },
+    {
+     "status": "confirmed",
+     "at": "2026-11-23T08:20:00+08:00",
+     "by": "staff"
+    },
+    {
+     "status": "packed",
+     "at": "2026-11-23T09:05:00+08:00",
+     "by": "staff"
+    },
+    {
+     "status": "in_transit",
+     "at": "2026-11-23T09:40:00+08:00",
+     "by": "staff"
+    }
+   ]
+  },
+  "OrderItem": {
+   "productId": "wild-grouper",
+   "name": "Wild Grouper | Kerapu Liar",
+   "image": "https://cdn.dailymarket.com.my/products/wild-grouper.png",
+   "variant": "500 g",
+   "cut": "Fillet",
+   "addons": [
+    "Vacuum Pack"
+   ],
+   "qty": 2,
+   "unitPrice": 45,
+   "unitExtra": 6,
+   "lineTotal": 90,
+   "weighed": true,
+   "estGrams": 1000,
+   "actualGrams": 960,
+   "substitution": "similar",
+   "outcome": "as-ordered | substituted | unavailable",
+   "substituteName": "",
+   "finalTotal": 86.4
+  },
+  "OrderSummary": {
+   "id": "DM-888801",
+   "createdAt": "2026-11-23T10:15:00+08:00",
+   "status": "delivered",
+   "customerStatus": "delivered",
+   "payment": {
+    "status": "paid"
+   },
+   "itemCount": 3,
+   "total": 84.9,
+   "deliveredAt": "2026-11-15T15:20:00+08:00"
+  },
+  "Fulfilment": {
+   "type": "delivery",
+   "method": "scheduled",
+   "date": "2026-11-25",
+   "slot": "Morning (9 am – 1 pm)",
+   "address": {
+    "id": "home",
+    "label": "My Home",
+    "fullName": "John Daily",
+    "phone": "0102486720",
+    "line1": "D10, Daily Residences",
+    "line2": "Jalan Sri Daily 1",
+    "city": "Kuala Lumpur",
+    "state": "Kuala Lumpur",
+    "postcode": "50480",
+    "preferred": true,
+    "zone": {
+     "id": "A",
+     "name": "KL City Centre"
+    }
+   },
+   "zone": {
+    "id": "A",
+    "name": "KL City Centre"
+   },
+   "handling": [],
+   "notes": "",
+   "note": "Call me at the lobby"
+  },
+  "Driver": {
+   "name": "Ahmad Faizal",
+   "phone": "012-338 4471",
+   "vehicle": "Van · VKL 4821",
+   "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+  },
+  "Tracking": {
+   "number": "DMX00888805",
+   "carrier": "DailyMarket Fleet",
+   "driver": {
+    "name": "Ahmad Faizal",
+    "phone": "012-338 4471",
+    "vehicle": "Van · VKL 4821",
+    "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+   },
+   "collectionCode": null
+  },
+  "TrackingInfo": {
+   "orderId": "DM-888805",
+   "status": "in_transit",
+   "fulfilmentType": "delivery",
+   "estimate": {
+    "title": "Arriving today",
+    "date": "2026-11-23",
+    "window": "9 am – 1 pm"
+   },
+   "steps": [
+    {
+     "id": "ordered",
+     "label": "Order placed",
+     "done": true,
+     "at": "2026-11-23T08:02:00+08:00"
+    },
+    {
+     "id": "confirmed",
+     "label": "Confirmed",
+     "done": true,
+     "at": "2026-11-23T08:20:00+08:00"
+    },
+    {
+     "id": "packed",
+     "label": "Packed",
+     "done": true,
+     "at": "2026-11-23T09:05:00+08:00"
+    },
+    {
+     "id": "in_transit",
+     "label": "Out for delivery",
+     "done": true,
+     "current": true,
+     "at": "2026-11-23T09:40:00+08:00"
+    },
+    {
+     "id": "delivered",
+     "label": "Delivered",
+     "done": false,
+     "at": null
+    }
+   ],
+   "tracking": {
+    "number": "DMX00888805",
+    "carrier": "DailyMarket Fleet",
+    "driver": {
+     "name": "Ahmad Faizal",
+     "phone": "012-338 4471",
+     "vehicle": "Van · VKL 4821",
+     "photo": "https://cdn.dailymarket.com.my/drivers/ahmad.jpg"
+    },
+    "collectionCode": null
+   },
+   "live": {
+    "lat": 3.1706,
+    "lng": 101.6542,
+    "distanceKm": 2.4,
+    "etaMinutes": 10,
+    "updatedAt": "2026-11-23T10:15:00+08:00"
+   },
+   "events": [
+    {
+     "status": "in_transit",
+     "title": "Out for delivery",
+     "text": "Ahmad Faizal (Van · VKL 4821) is on the way.",
+     "at": "2026-11-23T09:40:00+08:00"
+    },
+    {
+     "status": "packed",
+     "title": "Packed",
+     "text": "Your items were cut, cleaned and packed at DailyMart Mont Kiara.",
+     "at": "2026-11-23T09:05:00+08:00"
+    }
+   ],
+   "canCancel": false,
+   "help": {
+    "whatsapp": "https://wa.me/60123456789",
+    "phone": "+60 3-1234 5678"
+   }
+  },
+  "Refund": {
+   "status": "pending",
+   "amount": 97.92,
+   "method": "Original payment method",
+   "requestedAt": "2026-11-23T10:15:00+08:00"
+  },
+  "RefundRecord": {
+   "id": "RF-466123",
+   "amount": 3.6,
+   "to": "original | wallet",
+   "reason": "Weight / item adjustment",
+   "at": "2026-11-23T10:15:00+08:00",
+   "status": "processing | completed"
+  },
+  "Adjustment": {
+   "at": "2026-11-23T10:15:00+08:00",
+   "amount": -3.6,
+   "by": "Kumar S.",
+   "note": "Weighed / items changed: refund",
+   "charged": 0
+  },
+  "EInvoice": {
+   "name": "Daily Trading Sdn Bhd",
+   "tin": "C1234567890",
+   "idNo": "202301012345",
+   "email": "accounts@daily.com.my",
+   "address": "D10, Daily Residences, 50480 KL",
+   "status": "requested | issued",
+   "uin": "LHDN-1795466123",
+   "issuedAt": null
+  },
+  "Review": {
+   "id": "rev_2001",
+   "productId": "wild-grouper",
+   "author": "Priya S.",
+   "rating": 5,
+   "title": "Very fresh",
+   "text": "Very fresh, no fishy smell at all. Cleaned and cut exactly as I asked.",
+   "photos": [
+    "https://cdn.dailymarket.com.my/reviews/rev_2001_1.jpg"
+   ],
+   "date": "2026-11-23T10:15:00+08:00",
+   "verified": true,
+   "helpful": 7,
+   "status": "published",
+   "reply": {
+    "text": "Thank you, Priya! Enjoy your meal.",
+    "at": "2026-11-23T10:15:00+08:00",
+    "by": "DailyMarket"
+   },
+   "comments": [
+    {
+     "id": "cmt_1795",
+     "author": "Mei L.",
+     "text": "Did you steam it whole?",
+     "at": "2026-11-23T10:15:00+08:00",
+     "staff": false
+    }
+   ],
+   "mine": false,
+   "votedHelpful": false
+  },
+  "ReviewComment": {
+   "id": "cmt_1795",
+   "author": "Mei L.",
+   "text": "Did you steam it whole?",
+   "at": "2026-11-23T10:15:00+08:00",
+   "staff": false
+  },
+  "ReviewSummary": {
+   "count": 12,
+   "avg": 4.6,
+   "dist": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 3,
+    "5": 8
+   },
+   "withPhotos": 2
+  },
+  "Banner": {
+   "id": "fresh-catch",
+   "title": "Fresh catch, delivered today",
+   "text": "Order before 4 pm for same-day express in KL.",
+   "cta": "Shop fish",
+   "href": "#/shop?cat=fish",
+   "theme": "teal",
+   "image": "https://cdn.dailymarket.com.my/banners/fresh-catch.png",
+   "active": true,
+   "startsAt": "",
+   "endsAt": "",
+   "sort": 1
+  },
+  "Store": {
+   "id": "ara-damansara",
+   "name": "DailyMart Ara Damansara",
+   "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+   "hours": "Mon – Sun, 10am – 8pm"
+  },
+  "DeliverySettings": {
+   "methods": [
+    {
+     "id": "standard",
+     "label": "Normal Delivery",
+     "detail": "Next day, 9 am – 6 pm",
+     "fee": 12,
+     "enabled": true
+    },
+    {
+     "id": "pickup",
+     "label": "Self Pickup",
+     "detail": "Ambil Sendiri",
+     "fee": 0,
+     "enabled": true
+    }
+   ],
+   "zones": [
+    {
+     "id": "A",
+     "name": "KL City Centre",
+     "ranges": [
+      [
+       50000,
+       50999
+      ]
+     ],
+     "fees": {
+      "standard": 8,
+      "express": 18,
+      "scheduled": 10,
+      "special": 15
+     },
+     "freeOver": 120,
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "leadDays": 1
+    }
+   ],
+   "config": {
+    "windowDays": 45,
+    "orderCutoffHour": 14,
+    "expressCutoffHour": 16,
+    "scheduledWindows": [
+     "Morning (9 am – 1 pm)",
+     "Afternoon (1 pm – 6 pm)"
+    ],
+    "holidays": {
+     "2026-12-25": "Christmas Day"
+    },
+    "closures": {}
+   },
+   "special": {
+    "slots": [
+     "8 am – 10 am",
+     "10 am – 12 pm"
+    ],
+    "handling": [
+     {
+      "id": "clean",
+      "label": "Clean, scale & cut"
+     }
+    ]
+   },
+   "pickupStores": [
+    {
+     "id": "ara-damansara",
+     "name": "DailyMart Ara Damansara",
+     "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya",
+     "hours": "Mon – Sun, 10am – 8pm"
+    }
+   ],
+   "pickupSlots": [
+    "10am – 12pm",
+    "12pm – 2pm"
+   ]
+  },
+  "Coupon": {
+   "code": "RAYA20",
+   "title": "20% Off. Raya Feast!",
+   "label": "20% off orders over RM80",
+   "type": "percent",
+   "value": 20,
+   "min": 80,
+   "maxUses": 1,
+   "expiresAt": "2027-04-15",
+   "used": 0,
+   "custom": true
+  },
+  "Zone": {
+   "id": "A",
+   "name": "KL City Centre"
+  }
+ },
+ "errorShape": {
+  "error": {
+   "code": "VALIDATION_FAILED",
+   "message": "Please fix the highlighted fields.",
+   "fields": {
+    "postcode": "Postcode should be 5 digits"
+   }
+  }
+ }
+}

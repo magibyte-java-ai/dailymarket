@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: dm-loyalty-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_loyalty}
+    username: ${DB_USERNAME:dm_loyalty_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3                     # database/setup.ps1 applied V1–V3 (V3 = loyalty_settings row)
+  mvc:
+    problemdetails:
+      # Boot's ProblemDetailsExceptionHandler would otherwise win over the platform's GlobalExceptionHandler
+      # for MVC exceptions (validation errors lost code/fields). Platform issue, worked around here.
+      enabled: false
+
+server:
+  port: 8090
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_loyalty_app}
+  security:
+    public-paths: []                         # every loyalty endpoint needs a customer or staff token
+  clients: {}                                # loyalty calls no other service synchronously
+  loyalty:
+    storefront-url: ${STOREFRONT_URL:http://localhost:5173}   # referral share links: <url>/?ref=CODE
+  errors:
+    constraints:
+      referrals_referee_customer_id_key: "ALREADY_REDEEMED|You already used a referral code."
+      uq_referral_invites_contact: "ALREADY_INVITED|You already invited this friend."
+      uq_wallet_transactions_reference: "ALREADY_APPLIED|This wallet entry was already recorded."
+      uq_points_transactions_reference: "ALREADY_APPLIED|This points entry was already recorded."
+      referral_codes_code_key: "CODE_TAKEN|That referral code is taken."

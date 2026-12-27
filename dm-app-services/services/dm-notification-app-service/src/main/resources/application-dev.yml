@@ -1,0 +1,16 @@
+logging:
+  level:
+    com.dailymarket.notification: DEBUG
+
+dm:
+  notification:
+    # dev: every channel only logs unless NOTIFY_<CHANNEL>_PROVIDER says otherwise
+    channels:
+      push:
+        provider: ${NOTIFY_PUSH_PROVIDER:log}
+      email:
+        provider: ${NOTIFY_EMAIL_PROVIDER:log}
+      sms:
+        provider: ${NOTIFY_SMS_PROVIDER:log}
+      whatsapp:
+        provider: ${NOTIFY_WHATSAPP_PROVIDER:log}

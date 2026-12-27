@@ -1,0 +1,10 @@
+dm:
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+  pricing:
+    rules-cache-seconds: 30
+
+logging:
+  level:
+    com.dailymarket.pricing: INFO

@@ -1,0 +1,8 @@
+dm:
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+
+logging:
+  level:
+    com.dailymarket.inventory: INFO

@@ -1,0 +1,63 @@
+# dm-review-app-service: product reviews, photos, helpful votes, comments, moderation and rating summaries.
+spring:
+  application:
+    name: dm-review-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_review}
+    username: ${DB_USERNAME:dm_review_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2
+  mvc:
+    problemdetails:
+      enabled: false                    # let the platform's GlobalExceptionHandler format MVC errors (see report)
+  servlet:
+    multipart:
+      max-file-size: 6MB                # a bit above dm.storage.max-bytes so PhotoService answers "Photos can be up to 5 MB."
+      max-request-size: 7MB
+
+server:
+  port: ${PORT:8092}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_review_app}
+  security:
+    public-paths:
+      - "GET /products/*/reviews"
+      - "POST /reviews/*/helpful"       # shopper: guests vote with X-Device-Id (or X-Cart-Id)
+      - "GET /media/**"                 # MEDIA_STORAGE=local only: uploaded photos
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+  review:
+    product-cache-ttl: 10m
+  storage:
+    # local (dev: files served at /media/**) | s3 (S3PhotoStorage; credentials from the AWS default provider chain)
+    type: ${MEDIA_STORAGE:${DM_STORAGE_TYPE:local}}
+    local-dir: ${DM_STORAGE_LOCAL_DIR:${java.io.tmpdir}/dm-media}
+    # Public URL prefix of stored photos (the CDN in front of the bucket). Empty with s3 = the bucket's own URL.
+    public-base-url: ${MEDIA_CDN_URL:${DM_MEDIA_BASE_URL:https://cdn.dailymarket.com.my}}
+    max-bytes: 5242880
+    s3:
+      bucket: ${MEDIA_S3_BUCKET:}
+      region: ${MEDIA_S3_REGION:}
+      key-prefix: ${MEDIA_S3_KEY_PREFIX:}
+      endpoint: ${MEDIA_S3_ENDPOINT:}             # MinIO / LocalStack only
+      path-style-access: ${MEDIA_S3_PATH_STYLE:false}
+  errors:
+    constraints:
+      uq_reviews_one_per_customer: "ALREADY_REVIEWED|You already reviewed this product. Edit your review instead."
+      review_votes_pkey: "ALREADY_VOTED|You already found this helpful."
+      uq_review_photos_position: "PHOTO_POSITION_TAKEN|Photos must have different positions"
+      review_replies_pkey: "ALREADY_REPLIED|This review already has a reply"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalog:
+        base-config: default
+  retry:
+    instances:
+      catalog:
+        base-config: default

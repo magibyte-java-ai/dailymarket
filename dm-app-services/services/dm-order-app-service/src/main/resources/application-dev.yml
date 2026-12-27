@@ -1,0 +1,37 @@
+# Local development and docker-compose.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_order}
+    username: ${DB_USERNAME:dm_order_app}
+    password: ${DB_PASSWORD:dm_order_app}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+
+dm:
+  clients:
+    cart:
+      url: ${CART_SERVICE_URL:http://localhost:8087}
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://localhost:8083}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://localhost:8085}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://localhost:8086}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://localhost:8091}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://localhost:8090}
+    payment:
+      url: ${PAYMENT_SERVICE_URL:http://localhost:8089}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+  order:
+    documents:
+      public-base-url: ${DM_DOCUMENTS_PUBLIC_BASE_URL:http://localhost:8080/v1}
+      signing-key: ${DM_DOCUMENTS_SIGNING_KEY:dev-only-documents-signing-key}   # dev default ONLY here
+    pii-key: ${DM_ORDER_PII_KEY:ZGV2LW9ubHktb3JkZXItcGlpLWtleS0zMi1ieXRlcyE=}   # dev default ONLY here
+
+logging:
+  level:
+    com.dailymarket.order: DEBUG

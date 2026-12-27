@@ -1,0 +1,8 @@
+# Used by BuildKit for dm-app-services/Dockerfile (context = repository root). Only dm-app-services/ and database/ are needed.
+*
+!dm-app-services/
+!database/
+dm-app-services/**/target/
+dm-app-services/**/*.iml
+database/seed/demo/
+database/.env.local

@@ -1,0 +1,7 @@
+# Production (Kubernetes). Only what differs.
+dm:
+  content:
+    media-base-url: ${MEDIA_PUBLIC_BASE_URL:https://cdn.dailymarket.com.my/}
+logging:
+  level:
+    com.dailymarket: INFO

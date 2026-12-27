@@ -1,0 +1,14 @@
+# Staging: production-like. Structured JSON logs (Elastic Common Schema) with trace ids.
+logging:
+  structured:
+    format:
+      console: ecs
+
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:0.25}
+
+dm:
+  api:
+    public-url: ${DM_API_PUBLIC_URL:https://staging-api.dailymarket.com.my/v1}

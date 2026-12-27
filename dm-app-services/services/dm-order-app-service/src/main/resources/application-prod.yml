@@ -1,0 +1,30 @@
+# Production (Kubernetes). DM_ORDER_PII_KEY must be set (e-Invoice TIN / ID numbers are encrypted with it).
+dm:
+  clients:
+    cart:
+      url: ${CART_SERVICE_URL:http://dm-cart-app-service:8087}
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://dm-pricing-app-service:8085}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://dm-inventory-app-service:8086}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://dm-delivery-app-service:8091}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://dm-loyalty-app-service:8090}
+    payment:
+      url: ${PAYMENT_SERVICE_URL:http://dm-payment-app-service:8089}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+  order:
+    documents:
+      storage: ${DM_DOCUMENTS_STORAGE:s3}
+    myinvois:
+      base-url: ${MYINVOIS_BASE_URL:https://api.myinvois.hasil.gov.my}
+      identity-url: ${MYINVOIS_IDENTITY_URL:https://api.myinvois.hasil.gov.my}
+      portal-url: ${MYINVOIS_PORTAL_URL:https://myinvois.hasil.gov.my}
+
+logging:
+  level:
+    com.dailymarket.order: INFO

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.dailymarket</groupId>
+    <artifactId>dm-backend</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>dm-services</artifactId>
+  <packaging>pom</packaging>
+  <name>DM 2.0 services (parent)</name>
+  <description>Parent of the domain services. Copies each service's Flyway migrations from ../database at build time.</description>
+
+  <modules>
+    <module>dm-identity-app-service</module>
+    <module>dm-customer-app-service</module>
+    <module>dm-catalog-app-service</module>
+    <module>dm-content-app-service</module>
+    <module>dm-pricing-app-service</module>
+    <module>dm-inventory-app-service</module>
+    <module>dm-cart-app-service</module>
+    <module>dm-order-app-service</module>
+    <module>dm-payment-app-service</module>
+    <module>dm-loyalty-app-service</module>
+    <module>dm-delivery-app-service</module>
+    <module>dm-review-app-service</module>
+    <module>dm-care-app-service</module>
+    <module>dm-notification-app-service</module>
+    <module>dm-audit-app-service</module>
+  </modules>
+
+  <properties>
+    <!-- Set in each service to its folder under database/ (e.g. "order"). "none" = no database (cart). -->
+    <dm.service.db>none</dm.service.db>
+  </properties>
+
+  <build>
+    <plugins>
+      <!-- Single source of truth for the schema: database/common + database/<service> become classpath:db/migration -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-flyway-migrations</id>
+            <phase>generate-resources</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.outputDirectory}/db/migration</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${dm.database.dir}/common</directory>
+                  <includes><include>V*__*.sql</include></includes>
+                </resource>
+                <resource>
+                  <directory>${dm.database.dir}/${dm.service.db}</directory>
+                  <includes><include>V*__*.sql</include></includes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals><goal>repackage</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

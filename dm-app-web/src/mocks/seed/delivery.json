@@ -1,0 +1,423 @@
+{
+ "shipping": [
+  {
+   "id": "standard",
+   "group": "delivery",
+   "icon": "🚚",
+   "label": "Normal Delivery",
+   "detail": "Penghantaran Biasa · next day, 9 am – 6 pm · free over RM168",
+   "fee": 12,
+   "freeOver": 168
+  },
+  {
+   "id": "express",
+   "group": "delivery",
+   "icon": "⚡",
+   "label": "Express Delivery",
+   "detail": "Ekspres · same day, within 4 hours (order before 4 pm)",
+   "fee": 30,
+   "freeOver": null
+  },
+  {
+   "id": "scheduled",
+   "group": "delivery",
+   "icon": "📅",
+   "label": "Scheduled Delivery",
+   "detail": "Penghantaran Berjadual · pick a date and a morning or afternoon window",
+   "fee": 14,
+   "freeOver": null
+  },
+  {
+   "id": "special",
+   "group": "delivery",
+   "icon": "⭐",
+   "label": "Special Delivery",
+   "detail": "Penghantaran Khas · your chosen date and 2-hour slot, with handling requests",
+   "fee": 20,
+   "freeOver": null
+  },
+  {
+   "id": "pickup",
+   "group": "collect",
+   "icon": "🏪",
+   "label": "Self Pickup",
+   "detail": "Ambil Sendiri @DM Ara Damansara",
+   "fee": 0,
+   "freeOver": null
+  }
+ ],
+ "shippingAliases": {},
+ "specialDelivery": {
+  "daysAhead": 7,
+  "slots": [
+   "8 am – 10 am",
+   "10 am – 12 pm",
+   "12 pm – 2 pm",
+   "2 pm – 4 pm",
+   "4 pm – 6 pm",
+   "6 pm – 8 pm"
+  ],
+  "handling": [
+   {
+    "id": "clean",
+    "label": "Clean, scale & cut"
+   },
+   {
+    "id": "ice",
+    "label": "Extra ice packs"
+   },
+   {
+    "id": "call",
+    "label": "Call before arrival"
+   },
+   {
+    "id": "gift",
+    "label": "Festive / gift packing"
+   }
+  ]
+ },
+ "locations": [
+  {
+   "name": "Mont Kiara",
+   "area": "Kuala Lumpur",
+   "postcode": "50480",
+   "popular": true
+  },
+  {
+   "name": "Mont' Kiara Bayu",
+   "area": "Kuala Lumpur",
+   "postcode": "50480"
+  },
+  {
+   "name": "Mont' Kiara International School",
+   "area": "Kuala Lumpur",
+   "postcode": "50480"
+  },
+  {
+   "name": "One Mont Kiara",
+   "area": "Kuala Lumpur",
+   "postcode": "50480"
+  },
+  {
+   "name": "Sri Hartamas",
+   "area": "Kuala Lumpur",
+   "postcode": "50480",
+   "popular": true
+  },
+  {
+   "name": "Tropicana",
+   "area": "Petaling Jaya",
+   "postcode": "47410",
+   "popular": true
+  },
+  {
+   "name": "Bangsar",
+   "area": "Kuala Lumpur",
+   "postcode": "59100",
+   "popular": true
+  },
+  {
+   "name": "KLCC",
+   "area": "Kuala Lumpur",
+   "postcode": "50088"
+  },
+  {
+   "name": "Bukit Bintang",
+   "area": "Kuala Lumpur",
+   "postcode": "55100"
+  },
+  {
+   "name": "Brickfields",
+   "area": "Kuala Lumpur",
+   "postcode": "50470"
+  },
+  {
+   "name": "Cheras",
+   "area": "Kuala Lumpur",
+   "postcode": "56000"
+  },
+  {
+   "name": "Kepong",
+   "area": "Kuala Lumpur",
+   "postcode": "52100"
+  },
+  {
+   "name": "Setapak",
+   "area": "Kuala Lumpur",
+   "postcode": "53300"
+  },
+  {
+   "name": "Wangsa Maju",
+   "area": "Kuala Lumpur",
+   "postcode": "53300"
+  },
+  {
+   "name": "Bukit Jalil",
+   "area": "Kuala Lumpur",
+   "postcode": "57000"
+  },
+  {
+   "name": "Taman Tun Dr Ismail (TTDI)",
+   "area": "Kuala Lumpur",
+   "postcode": "60000"
+  },
+  {
+   "name": "Damansara Utama",
+   "area": "Petaling Jaya",
+   "postcode": "47400"
+  },
+  {
+   "name": "Ara Damansara",
+   "area": "Petaling Jaya",
+   "postcode": "47301"
+  },
+  {
+   "name": "Subang Jaya",
+   "area": "Selangor",
+   "postcode": "47500"
+  },
+  {
+   "name": "Puchong",
+   "area": "Selangor",
+   "postcode": "47100"
+  },
+  {
+   "name": "Shah Alam",
+   "area": "Selangor",
+   "postcode": "40000"
+  },
+  {
+   "name": "Klang",
+   "area": "Selangor",
+   "postcode": "41000"
+  },
+  {
+   "name": "Kajang",
+   "area": "Selangor",
+   "postcode": "43000"
+  },
+  {
+   "name": "Cyberjaya",
+   "area": "Selangor",
+   "postcode": "63000"
+  },
+  {
+   "name": "Putrajaya",
+   "area": "Putrajaya",
+   "postcode": "62000"
+  },
+  {
+   "name": "Ampang",
+   "area": "Selangor",
+   "postcode": "68000"
+  },
+  {
+   "name": "Melaka",
+   "area": "Melaka",
+   "postcode": "75000"
+  },
+  {
+   "name": "Johor Bahru",
+   "area": "Johor",
+   "postcode": "80000"
+  },
+  {
+   "name": "George Town",
+   "area": "Penang",
+   "postcode": "10000"
+  },
+  {
+   "name": "Ipoh",
+   "area": "Perak",
+   "postcode": "30000"
+  }
+ ],
+ "pickupStores": [
+  {
+   "id": "mont-kiara",
+   "name": "DailyMart Mont Kiara",
+   "address": "D-G-08, 10 Mont Kiara, 50480 Kuala Lumpur, Malaysia",
+   "hours": "Mon – Sun, 10am – 8pm"
+  },
+  {
+   "id": "ara-damansara",
+   "name": "DailyMart Ara Damansara",
+   "address": "D-G-08, 10 Ara Damansara, 47301 Petaling Jaya, Malaysia",
+   "hours": "Mon – Sun, 10am – 8pm"
+  }
+ ],
+ "pickupSlots": [
+  "10am – 12pm",
+  "12pm – 2pm",
+  "2pm – 4pm",
+  "4pm – 6pm",
+  "6pm – 8pm"
+ ],
+ "states": [
+  "Kuala Lumpur",
+  "Selangor",
+  "Putrajaya",
+  "Negeri Sembilan",
+  "Melaka",
+  "Johor",
+  "Pahang",
+  "Perak",
+  "Penang",
+  "Kedah",
+  "Perlis",
+  "Kelantan",
+  "Terengganu"
+ ],
+ "zones": [
+  {
+   "id": "A",
+   "name": "KL City Centre",
+   "areas": "KLCC, Bukit Bintang, Chow Kit, Bangsar, Brickfields, Mont Kiara",
+   "ranges": [
+    [
+     50000,
+     50999
+    ],
+    [
+     55000,
+     55999
+    ],
+    [
+     59000,
+     59999
+    ]
+   ],
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fees": {
+    "standard": 8,
+    "express": 18,
+    "scheduled": 10,
+    "special": 15
+   },
+   "freeOver": 120,
+   "leadDays": 1
+  },
+  {
+   "id": "B",
+   "name": "Greater Kuala Lumpur",
+   "areas": "Sentul, Kepong, Setapak, Wangsa Maju, Cheras, Bukit Jalil, Old Klang Road, TTDI",
+   "ranges": [
+    [
+     51000,
+     54999
+    ],
+    [
+     56000,
+     58999
+    ],
+    [
+     60000,
+     60999
+    ]
+   ],
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fees": {
+    "standard": 10,
+    "express": 25,
+    "scheduled": 12,
+    "special": 18
+   },
+   "freeOver": 150,
+   "leadDays": 1
+  },
+  {
+   "id": "C",
+   "name": "Petaling Jaya & Subang",
+   "areas": "Petaling Jaya, Damansara, Ara Damansara, Subang Jaya, Puchong",
+   "ranges": [
+    [
+     46000,
+     47999
+    ]
+   ],
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "fees": {
+    "standard": 12,
+    "express": 30,
+    "scheduled": 14,
+    "special": 20
+   },
+   "freeOver": 168,
+   "leadDays": 1
+  },
+  {
+   "id": "D",
+   "name": "Outer Klang Valley",
+   "areas": "Shah Alam, Klang, Kajang, Bangi, Seri Kembangan, Rawang, Ampang, Putrajaya, Cyberjaya",
+   "ranges": [
+    [
+     40000,
+     45999
+    ],
+    [
+     48000,
+     48999
+    ],
+    [
+     62000,
+     63999
+    ],
+    [
+     68000,
+     68999
+    ]
+   ],
+   "days": [
+    2,
+    4,
+    6
+   ],
+   "fees": {
+    "standard": 18,
+    "express": null,
+    "scheduled": 20,
+    "special": 28
+   },
+   "freeOver": 250,
+   "leadDays": 2
+  }
+ ],
+ "config": {
+  "windowDays": 45,
+  "orderCutoffHour": 14,
+  "expressCutoffHour": 16,
+  "holidays": {
+   "2026-12-25": "Christmas Day",
+   "2027-01-01": "New Year's Day"
+  },
+  "closures": {
+   "2026-12-08": "Stocktake: no deliveries"
+  },
+  "scheduledWindows": [
+   "Morning (9 am – 1 pm)",
+   "Afternoon (1 pm – 6 pm)"
+  ]
+ }
+}

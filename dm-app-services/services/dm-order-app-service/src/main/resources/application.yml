@@ -1,0 +1,122 @@
+# dm-order-app-service: checkout, orders, status history, adjustments, notes, e-Invoice, admin orders, dashboard and reports.
+# Shared defaults: platform-core dm-platform*.yml. Secrets come only from the environment.
+spring:
+  application:
+    name: dm-order-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_order}
+    username: ${DB_USERNAME:dm_order_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2
+  jpa:
+    properties:
+      hibernate:
+        hbm2ddl:
+          extra_physical_table_types: "PARTITIONED TABLE"   # order_status_history is partitioned
+
+server:
+  port: 8088
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_order_app}
+  security:
+    public-paths:                       # "shopper" endpoints: guests too (X-Cart-Id)
+      - "POST /checkout/validate"
+      - "POST /orders"
+      - "GET /documents/**"             # signed, expiring receipt / packing-slip links (local storage)
+  clients:
+    cart:
+      url: ${CART_SERVICE_URL:http://dm-cart-app-service:8087}
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://dm-pricing-app-service:8085}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://dm-inventory-app-service:8086}
+    delivery:
+      url: ${DELIVERY_SERVICE_URL:http://dm-delivery-app-service:8091}
+    loyalty:
+      url: ${LOYALTY_SERVICE_URL:http://dm-loyalty-app-service:8090}
+    payment:
+      url: ${PAYMENT_SERVICE_URL:http://dm-payment-app-service:8089}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+  order:
+    cod-max-amount: 300.00
+    weight-hold-rate: 0.10              # extra authorised for items sold by weight
+    points-per-ringgit: 1
+    saga-timeout-minutes: 15
+    pii-key: ${DM_ORDER_PII_KEY:}       # base64 AES-256 key for e-Invoice TIN / ID numbers
+    lagging-hours:                      # ops board: hours in a stage before it is "lagging" (prototype 2 / 12 / 6 / 8)
+      "[ordered]": 2
+      "[confirmed]": 12
+      "[packed]": 6
+      "[in_transit]": 8
+    documents:                          # receipts and packing slips (PDF, OpenPDF)
+      storage: ${DM_DOCUMENTS_STORAGE:local}            # local | s3
+      local-dir: ${DM_DOCUMENTS_DIR:}
+      public-base-url: ${DM_DOCUMENTS_PUBLIC_BASE_URL:https://api.dailymarket.com.my/v1}
+      signing-key: ${DM_DOCUMENTS_SIGNING_KEY:}
+      url-ttl-minutes: ${DM_DOCUMENTS_URL_TTL_MINUTES:60}
+      s3:
+        bucket: ${DM_DOCUMENTS_S3_BUCKET:}
+        region: ${DM_DOCUMENTS_S3_REGION:ap-southeast-1}
+        endpoint: ${DM_DOCUMENTS_S3_ENDPOINT:}           # MinIO / LocalStack only
+        path-style: ${DM_DOCUMENTS_S3_PATH_STYLE:false}
+        prefix: ${DM_DOCUMENTS_S3_PREFIX:order-documents}
+    myinvois:                           # LHDN MyInvois e-Invoice (off = staff mark e-Invoices issued by hand)
+      enabled: ${MYINVOIS_ENABLED:false}
+      base-url: ${MYINVOIS_BASE_URL:https://preprod-api.myinvois.hasil.gov.my}
+      identity-url: ${MYINVOIS_IDENTITY_URL:https://preprod-api.myinvois.hasil.gov.my}
+      portal-url: ${MYINVOIS_PORTAL_URL:https://preprod.myinvois.hasil.gov.my}
+      client-id: ${MYINVOIS_CLIENT_ID:}
+      client-secret: ${MYINVOIS_CLIENT_SECRET:}
+      on-behalf-of: ${MYINVOIS_ON_BEHALF_OF:}           # taxpayer TIN when DailyMarket submits as an intermediary
+      seller-tin: ${MYINVOIS_SELLER_TIN:}
+      seller-brn: ${MYINVOIS_SELLER_BRN:}
+      seller-sst: ${MYINVOIS_SELLER_SST:NA}
+      seller-msic: ${MYINVOIS_SELLER_MSIC:47211}
+      seller-name: ${MYINVOIS_SELLER_NAME:DailyMarket Sdn Bhd}
+      seller-phone: ${MYINVOIS_SELLER_PHONE:+60300000000}
+      seller-email: ${MYINVOIS_SELLER_EMAIL:hello@dailymarket.com.my}
+      seller-address: ${MYINVOIS_SELLER_ADDRESS:D-G-08, 10 Ara Damansara}
+      seller-city: ${MYINVOIS_SELLER_CITY:Petaling Jaya}
+      seller-postcode: ${MYINVOIS_SELLER_POSTCODE:47301}
+      seller-state-code: ${MYINVOIS_SELLER_STATE_CODE:10}
+      poll-delay-ms: ${MYINVOIS_POLL_DELAY_MS:300000}
+  errors:
+    constraints:
+      orders_order_number_key: "RETRY|Please place the order again"
+      orders_idempotency_key_key: "DUPLICATE_ORDER|This order was already placed"
+      chk_orders_total: "TOTAL_MISMATCH|The order total doesn't add up. Please review your cart."
+      orders_pdpa_consent_check: "CONSENT_REQUIRED|Please agree to the Terms and Privacy policy to place your order."
+      chk_order_fulfillments_address: "ADDRESS_REQUIRED|Add a delivery address"
+      chk_order_fulfillments_pickup: "STORE_REQUIRED|Choose a pickup store"
+      chk_order_fulfillments_slot: "SLOT_REQUIRED|Choose a date and time slot"
+      einvoice_requests_order_id_key: "ALREADY_EXISTS|This order already has an e-Invoice request"
+      uq_order_documents_type: "ALREADY_EXISTS|This document already exists"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      cart: { base-config: default }
+      catalog: { base-config: default }
+      pricing: { base-config: default }
+      inventory: { base-config: default }
+      delivery: { base-config: default }
+      loyalty: { base-config: default }
+      payment: { base-config: default }
+      customer: { base-config: default }
+      myinvois: { base-config: default }
+  retry:
+    instances:
+      cart: { base-config: default }
+      catalog: { base-config: default }
+      pricing: { base-config: default }
+      inventory: { base-config: default }
+      delivery: { base-config: default }
+      loyalty: { base-config: default }
+      payment: { base-config: default }
+      customer: { base-config: default }

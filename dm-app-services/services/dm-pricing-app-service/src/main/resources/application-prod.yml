@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:30}
+
+dm:
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://dm-catalog-app-service:8083}
+  pricing:
+    rules-cache-seconds: 60
+
+logging:
+  level:
+    com.dailymarket.pricing: INFO

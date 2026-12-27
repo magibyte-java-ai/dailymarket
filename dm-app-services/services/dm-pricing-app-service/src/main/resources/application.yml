@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: dm-pricing-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_pricing}
+    username: ${DB_USERNAME:dm_pricing_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3
+
+server:
+  port: ${SERVER_PORT:8085}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_pricing_app}
+  security:
+    public-paths:
+      - "GET /promotions"
+      - "GET /promotions/automatic"
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://localhost:8083}
+  errors:
+    constraints:
+      coupons_code_key: "CODE_TAKEN|That promo code already exists."
+      promotions_slug_key: "SLUG_TAKEN|A promotion with this id already exists."
+      chk_coupons_value: "INVALID_VALUE|Percent coupons need 1–100, fixed coupons more than 0, free-shipping coupons 0."
+      chk_coupons_dates: "INVALID_DATES|The expiry date must be on or after the start date."
+      chk_promotions_window: "INVALID_DATES|The promotion must end after it starts."
+      chk_promotions_shape: "INVALID_SHAPE|Percent needs a value, buy X get Y needs buy and get, threshold needs an amount and a minimum spend."
+      coupon_redemptions_coupon_id_fkey: "IN_USE|This coupon has been used on orders."
+  pricing:
+    zone: Asia/Kuala_Lumpur
+    rules-cache-seconds: 30
+    # Catalog category slug -> catalog id and tax class. Quote lines carry categorySlug only (CONVENTIONS §4),
+    # promotions store category_id, and SST depends on the category's tax class (dm_catalog.categories).
+    categories:
+      fish: { id: 1, tax-class: exempt }
+      shellfish: { id: 2, tax-class: exempt }
+      chicken: { id: 3, tax-class: exempt }
+      ready: { id: 4, tax-class: sst }
+      frozen: { tax-class: sst }
+      dry: { tax-class: sst }
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalog:
+        base-config: default
+  retry:
+    instances:
+      catalog:
+        base-config: default

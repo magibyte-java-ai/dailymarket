@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: dm-inventory-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_inventory}
+    username: ${DB_USERNAME:dm_inventory_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3
+
+server:
+  port: ${SERVER_PORT:8086}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_inventory_app}
+  security:
+    public-paths: []          # stock alerts are customer-only, admin endpoints need staff; /internal/** is open
+  clients:
+    catalog:
+      url: ${CATALOG_SERVICE_URL:http://localhost:8083}
+  errors:
+    constraints:
+      uq_stock_alerts_subscription: "ALREADY_SUBSCRIBED|You will already be notified when this is back in stock."
+      chk_stock_levels_reserved: "BELOW_RESERVED|Stock can't go below what is reserved for open orders."
+      uq_stock_levels_item: "ALREADY_EXISTS|This store already has a stock row for this item."
+  inventory:
+    default-store: ${INVENTORY_DEFAULT_STORE:mont-kiara}
+    expiry-sweep-ms: 60000
+    notification-template: stock.back_in_stock
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalog:
+        base-config: default
+  retry:
+    instances:
+      catalog:
+        base-config: default

@@ -1,0 +1,65 @@
+# dm-delivery-app-service: locations, zones and fees, calendar and slots, pickup stores, shipments and tracking.
+spring:
+  application:
+    name: dm-delivery-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_delivery}
+    username: ${DB_USERNAME:dm_delivery_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 3                 # database/delivery has V3__reference_data.sql
+  mvc:
+    problemdetails:
+      # Boot's own ProblemDetailsExceptionHandler would otherwise win over the platform's GlobalExceptionHandler
+      # for Spring MVC exceptions (validation errors lost their code/reason/fields). Reported as a platform fix.
+      enabled: false
+
+server:
+  port: ${PORT:8091}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_delivery_app}
+  security:
+    public-paths:
+      - "GET /locations"
+      - "PUT /me/location"              # shopper: guests get the zone back, customers also have it saved
+      - "GET /delivery/quote"
+      - "GET /delivery/calendar"
+      - "GET /delivery/slots"
+      - "GET /pickup-stores"
+      - "GET /orders/*/tracking"        # shopper: owner, or guest with ?contact=
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://dm-customer-app-service:8082}
+  delivery:
+    pickup-dates: 7
+    location-results: 20
+    help:
+      whatsapp: ${DM_HELP_WHATSAPP:https://wa.me/60123456789}
+      phone: ${DM_HELP_PHONE:+60 3-1234 5678}
+  errors:
+    constraints:
+      excl_zone_postcode_ranges_overlap: "POSTCODE_IN_TWO_ZONES|A postcode can only belong to one zone"
+      chk_slot_capacities_full: "SLOT_FULL|That time slot is fully booked"
+      uq_time_slots_label: "SLOT_LABEL_TAKEN|A time slot with that name already exists"
+      blackout_dates_blackout_date_key: "DATE_TAKEN|That date is already a holiday or closure"
+      uq_locations_name_postcode: "LOCATION_TAKEN|That location already exists"
+      slot_bookings_order_id_key: "ALREADY_BOOKED|This order already has a slot"
+      shipments_order_id_key: "SHIPMENT_EXISTS|This order already has a shipment"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      order:
+        base-config: default
+      customer:
+        base-config: default
+  retry:
+    instances:
+      order:
+        base-config: default
+      customer:
+        base-config: default

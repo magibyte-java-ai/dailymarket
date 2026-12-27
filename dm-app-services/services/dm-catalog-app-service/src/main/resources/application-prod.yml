@@ -1,0 +1,21 @@
+# Production (Kubernetes). Only what differs from application.yml. GraphiQL and the schema printer stay off.
+dm:
+  clients:
+    review:
+      url: ${REVIEW_SERVICE_URL:http://dm-review-app-service:8092}
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://dm-inventory-app-service:8086}
+    pricing:
+      url: ${PRICING_SERVICE_URL:http://dm-pricing-app-service:8085}
+  media:
+    storage: ${MEDIA_STORAGE:s3}            # S3MediaStorage: MEDIA_S3_BUCKET, MEDIA_S3_REGION, CDN at MEDIA_PUBLIC_BASE_URL
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:https://cdn.dailymarket.com.my/}
+    s3:
+      bucket: ${MEDIA_S3_BUCKET:dm-media-prod}
+  graphql:
+    max-depth: 8
+    max-complexity: 300
+
+logging:
+  level:
+    com.dailymarket: INFO

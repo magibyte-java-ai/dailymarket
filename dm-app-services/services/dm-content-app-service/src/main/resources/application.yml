@@ -1,0 +1,34 @@
+# dm-content-app-service: home banners, FAQ and policy pages.
+spring:
+  application:
+    name: dm-content-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_content}
+    username: ${DB_USERNAME:dm_content_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2
+  mvc:
+    problemdetails:
+      enabled: false              # let the platform GlobalExceptionHandler render MVC errors (see report)
+
+server:
+  port: ${PORT:8084}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_content_app}
+  security:
+    public-paths:
+      - "GET /banners"
+      - "GET /faq"
+      - "GET /pages/*"
+  content:
+    media-base-url: ${MEDIA_PUBLIC_BASE_URL:https://cdn.dailymarket.com.my/}
+  errors:
+    constraints:
+      banners_slug_key: "ID_TAKEN|A banner with this ID already exists."
+      chk_banners_dates: "VALIDATION_FAILED|End date must be after the start date."
+      pages_slug_key: "ID_TAKEN|This page already exists."
+      uq_page_versions_one_current: "RETRY|Someone else published this page at the same time. Please retry."
+      uq_page_versions_number: "RETRY|Someone else published this page at the same time. Please retry."

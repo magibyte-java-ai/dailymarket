@@ -1,0 +1,29 @@
+# Local development and docker-compose.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_payment}
+    username: ${DB_USERNAME:dm_payment_app}
+    password: ${DB_PASSWORD:dm_payment_app}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://localhost:8088}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+  payment:
+    ipay88:
+      merchant-key: ${IPAY88_MERCHANT_KEY:dev-only-merchant-key}   # dev default ONLY here; real key from env
+      entry-url: ${IPAY88_ENTRY_URL:https://sandbox.ipay88.com.my/epayment/entry.asp}
+      response-url: ${IPAY88_RESPONSE_URL:http://localhost:8080/v1/payments/ipay88/response}
+      storefront-return-url: ${IPAY88_STOREFRONT_RETURN_URL:http://localhost:5173/payment/return}
+      requery-url: ${IPAY88_REQUERY_URL:https://sandbox.ipay88.com.my/epayment/enquiry.asp}
+      backend-url: ${IPAY88_BACKEND_URL:http://localhost:8080/v1/payments/ipay88/backend}
+      sandbox: ${IPAY88_SANDBOX:true}
+
+logging:
+  level:
+    com.dailymarket.payment: DEBUG

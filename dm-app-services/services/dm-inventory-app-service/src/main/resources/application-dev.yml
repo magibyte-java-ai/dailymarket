@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_inventory}
+    username: ${DB_USERNAME:dm_inventory_app}
+    password: ${DB_PASSWORD:dm_inventory_app}
+
+dm:
+  inventory:
+    expiry-sweep-ms: 30000
+
+logging:
+  level:
+    com.dailymarket.inventory: DEBUG

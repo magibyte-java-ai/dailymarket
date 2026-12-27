@@ -1,0 +1,15 @@
+# Local development (and docker-compose): other services on localhost.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_delivery}
+
+dm:
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://localhost:8088}
+    customer:
+      url: ${CUSTOMER_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    com.dailymarket.delivery: DEBUG

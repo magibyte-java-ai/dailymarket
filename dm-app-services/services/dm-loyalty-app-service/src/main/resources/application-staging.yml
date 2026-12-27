@@ -1,0 +1,4 @@
+# Kubernetes staging. Secrets (DB_*, DM_INTERNAL_TOKEN, DM_JWT_*) come from the environment only.
+logging:
+  level:
+    com.dailymarket.loyalty: INFO

@@ -1,0 +1,4 @@
+com.dailymarket.platform.config.PlatformWebConfiguration
+com.dailymarket.platform.config.PlatformClientConfiguration
+com.dailymarket.platform.config.PlatformKafkaConfiguration
+com.dailymarket.platform.security.PlatformSecurityConfiguration

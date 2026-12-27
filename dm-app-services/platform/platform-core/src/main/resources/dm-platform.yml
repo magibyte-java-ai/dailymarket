@@ -1,0 +1,185 @@
+# =====================================================================
+# Platform defaults shared by every DM 2.0 service (lowest precedence).
+# A service's application*.yml, environment variables and command-line
+# arguments override anything here. Secrets are NEVER set here.
+# =====================================================================
+spring:
+  main:
+    banner-mode: off
+  threads:
+    virtual:
+      enabled: true                    # Java 21 virtual threads for Tomcat, @Async, @Scheduled and Kafka listeners
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    mapper:
+      accept-case-insensitive-enums: true
+  http:
+    client:
+      connect-timeout: 1s
+      read-timeout: 3s
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}         # ≈ 2 × cores; PgBouncer (transaction mode) in front in production
+      minimum-idle: ${DB_POOL_MIN:5}
+      connection-timeout: 3000
+      validation-timeout: 1000
+      max-lifetime: 1800000
+      keepalive-time: 300000
+      pool-name: ${spring.application.name}-pool
+      data-source-properties:
+        reWriteBatchedInserts: true
+        ApplicationName: ${spring.application.name}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate                            # Flyway owns the schema; Hibernate only checks it
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+        query:
+          fail_on_pagination_over_collection_fetch: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration             # copied from ../database at build time
+    table: flyway_schema_history
+    baseline-on-migrate: true
+    baseline-version: 2                           # adopt databases created by database/setup.ps1: set to the highest
+                                                  # V<n> that setup.ps1 applied (3 where the service has V3__reference_data)
+    validate-on-migrate: true
+    user: ${DB_MIGRATION_USERNAME:${spring.datasource.username}}     # schema owner role (dm_<svc>); defaults to the app user
+    password: ${DB_MIGRATION_PASSWORD:${spring.datasource.password:}}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id: ${spring.application.name}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        compression.type: zstd
+        linger.ms: 5
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      isolation-level: read_committed
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      max-poll-records: 200
+    listener:
+      ack-mode: record                            # commit after each record's DB transaction
+      missing-topics-fatal: false
+      observation-enabled: true
+    template:
+      observation-enabled: true
+
+server:
+  shutdown: graceful
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: application/json,application/problem+json,application/graphql-response+json
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true                             # /actuator/health/liveness and /readiness for Kubernetes
+      show-details: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  observations:
+    key-values:
+      application: ${spring.application.name}
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:0.1}
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+logging:
+  level:
+    root: INFO
+    com.dailymarket: INFO
+    org.apache.kafka: WARN
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  default-produces-media-type: application/json
+
+# Resilience4j defaults for every synchronous client (instances without their own config use these)
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        slow-call-rate-threshold: 80
+        slow-call-duration-threshold: 2s
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+        register-health-indicator: true
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException   # 4xx = caller's fault, not an outage
+          - com.dailymarket.platform.error.ApiException
+  retry:
+    configs:
+      default:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException      # connect/read timeout
+          - org.springframework.web.client.HttpServerErrorException     # 5xx
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
+
+dm:
+  security:
+    internal-token: ${DM_INTERNAL_TOKEN:}
+    jwt:
+      issuer: ${DM_JWT_ISSUER:https://auth.dailymarket.com.my}
+      audience: ${DM_JWT_AUDIENCE:dm-api}
+      jwk-set-uri: ${DM_JWT_JWKS_URI:http://localhost:8081/.well-known/jwks.json}
+      public-key: ${DM_JWT_PUBLIC_KEY:}
+  api:
+    public-url: ${DM_API_PUBLIC_URL:https://api.dailymarket.com.my/v1}
+  kafka:
+    retry:
+      attempts: 3
+      initial-interval-ms: 1000

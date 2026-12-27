@@ -1,0 +1,19 @@
+# Local development and docker-compose: generous limits, every trace sampled.
+dm:
+  gateway:
+    rate-limit:
+      standard: { replenish-rate: 200, burst-capacity: 400 }
+      auth: { replenish-rate: 20, burst-capacity: 40 }
+      admin: { replenish-rate: 200, burst-capacity: 400 }
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

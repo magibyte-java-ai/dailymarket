@@ -1,0 +1,66 @@
+# dm-care-app-service: contact form, problem reports (claims) and their resolution.
+spring:
+  application:
+    name: dm-care-app-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dm_care}
+    username: ${DB_USERNAME:dm_care_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    baseline-version: 2
+  mvc:
+    problemdetails:
+      enabled: false                    # let the platform's GlobalExceptionHandler format MVC errors (see report)
+  servlet:
+    multipart:
+      max-file-size: 6MB                # a little above dm.storage.max-bytes so PhotoService answers 413 FILE_TOO_LARGE itself
+      max-request-size: 7MB
+
+server:
+  port: ${PORT:8093}
+
+dm:
+  db:
+    app-role: ${DB_APP_ROLE:dm_care_app}
+  security:
+    public-paths:
+      - "POST /contact"
+      - "GET /media/**"                 # local photo storage only (MEDIA_STORAGE=local); S3/CDN URLs don't hit the service
+  clients:
+    order:
+      url: ${ORDER_SERVICE_URL:http://dm-order-app-service:8088}
+  care:
+    contact-per-email-per10-min: 3
+    timezone: Asia/Kuala_Lumpur
+  # Claim photos. MEDIA_STORAGE=local (default: files on disk, served at /media/**) or s3 (AWS S3 / MinIO / LocalStack).
+  # Same variable names as dm-review-app-service. S3 credentials: AWS default provider chain (never in this file).
+  storage:
+    type: ${MEDIA_STORAGE:${DM_STORAGE_TYPE:local}}
+    local-dir: ${DM_STORAGE_LOCAL_DIR:${java.io.tmpdir}/dm-media}
+    public-base-url: ${DM_MEDIA_BASE_URL:https://cdn.dailymarket.com.my}
+    max-bytes: 5242880
+    s3:
+      bucket: ${MEDIA_S3_BUCKET:}
+      region: ${MEDIA_S3_REGION:ap-southeast-1}
+      cdn-url: ${MEDIA_CDN_URL:}
+      prefix: ${MEDIA_S3_PREFIX:}
+      endpoint: ${MEDIA_S3_ENDPOINT:}
+  errors:
+    constraints:
+      chk_claims_window: "WINDOW_CLOSED|Problems can be reported within 3 days of delivery."
+      claims_claim_number_key: "RETRY|Please try again."
+      uq_claim_items_line: "DUPLICATE_ITEM|Each item can be reported once per claim"
+      claim_items_reason_check: "INVALID_REASON|Choose a reason"
+      claim_resolutions_pkey: "ALREADY_RESOLVED|This claim is already resolved."
+      chk_claim_resolutions_refund: "INVALID_RESOLUTION|Approved claims need a refund amount and destination; rejected claims none"
+      contact_tickets_ticket_number_key: "RETRY|Please try again."
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      order:
+        base-config: default
+  retry:
+    instances:
+      order:
+        base-config: default

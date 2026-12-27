@@ -1,0 +1,23 @@
+# Local development and docker-compose.
+spring:
+  graphql:
+    graphiql:
+      enabled: true                     # http://localhost:8083/graphiql
+    schema:
+      printer:
+        enabled: true                   # GET /graphql/schema
+  jpa:
+    show-sql: false
+
+dm:
+  media:
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:http://localhost:8083/media/}
+  security:
+    public-paths:
+      - "GET /categories"
+      - "GET /categories/**"
+      - "GET /products"
+      - "GET /products/*"
+      - "GET /search"
+      - "GET /search/**"
+      - "GET /media/**"                 # local-disk uploads (dm.media.storage=local)
